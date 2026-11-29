@@ -153,6 +153,18 @@ def test_records_reported_cost_tokens_provider_and_latency() -> None:
     assert call.cost_usd == pytest.approx(0.0004)
     assert call.cost_method == "reported"
     assert call.latency_s >= 0.0
+    assert call.cached_tokens == 0  # the response reported no prompt-cache use
+
+
+def test_records_cached_prompt_tokens_when_reported() -> None:
+    usage = {**USAGE, "cost": 0.0002, "prompt_tokens_details": {"cached_tokens": 800}}
+    client, _ = stub_client(completion(usage))
+    llm = OpenRouterLLM(settings(), client=client)
+
+    call = llm.complete(MESSAGES, schema_name="r", json_schema=SCHEMA, temperature=0.0).call
+
+    assert call.cached_tokens == 800
+    assert call.input_tokens == 1000  # cached tokens are part of the prompt, not extra
 
 
 def test_falls_back_to_listed_token_price_when_cost_is_not_reported() -> None:

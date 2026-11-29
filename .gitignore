@@ -18,3 +18,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Field-test data: real public PRs, may contain real names (never commit)
+.fieldtest/

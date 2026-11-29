@@ -143,6 +143,8 @@ class OpenRouterLLM:
         input_tokens = usage.prompt_tokens if usage else 0
         output_tokens = usage.completion_tokens if usage else 0
         reported = (usage.model_extra or {}).get("cost") if usage else None
+        details = getattr(usage, "prompt_tokens_details", None) if usage else None
+        cached_tokens = getattr(details, "cached_tokens", None) or 0
 
         cost: float | None
         method: CostMethod
@@ -162,6 +164,7 @@ class OpenRouterLLM:
             provider=(response.model_extra or {}).get("provider"),
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            cached_tokens=cached_tokens,
             cost_usd=cost,
             cost_method=method,
             latency_s=latency,

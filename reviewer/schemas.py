@@ -47,6 +47,7 @@ class CallRecord(BaseModel):
     provider: str | None  # upstream provider that served the call, as OpenRouter reports it
     input_tokens: int = Field(default=0, ge=0)
     output_tokens: int = Field(default=0, ge=0)
+    cached_tokens: int = Field(default=0, ge=0)  # prompt tokens served from the prompt cache
     cost_usd: float | None = Field(default=None, ge=0.0)
     cost_method: CostMethod = "unknown"
     latency_s: float = Field(default=0.0, ge=0.0)

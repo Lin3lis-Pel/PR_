@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Protocol
 
 from benchmark.cases import Case, case_set_hash, load_cases
 from benchmark.results import CaseResult, ResultsFile, Run, save_results
@@ -33,6 +34,17 @@ RESULTS_DIR = BENCHMARK_DIR / "results"
 _CODE_PATHS = ("reviewer", "benchmark", "pyproject.toml", "uv.lock", ":!benchmark/results")
 
 
+class Reviewable(Protocol):
+    """What the run loop needs from an item: a benchmark Case or a field-test PR."""
+
+    @property
+    def id(self) -> str: ...
+    @property
+    def diff_text(self) -> str: ...
+    @property
+    def context_dir(self) -> Path | None: ...
+
+
 class RunnerError(Exception):
     """The run can't start: refuse before spending anything."""
 
@@ -47,7 +59,7 @@ Progress = Callable[[int, CaseResult], None]
 
 
 def run_benchmark(
-    cases: Sequence[Case],
+    cases: Sequence[Reviewable],
     *,
     config: ReviewConfig,
     llm: LLM,
@@ -61,7 +73,7 @@ def run_benchmark(
     lock = threading.Lock()
     state = {"spent": 0.0, "stop": None}
 
-    def one(run_index: int, case: Case) -> CaseResult:
+    def one(run_index: int, case: Reviewable) -> CaseResult:
         with lock:
             stop = state["stop"]
         if stop is not None:
@@ -88,7 +100,7 @@ def run_benchmark(
     return Outcome(runs=tuple(all_runs), stopped_early=state["stop"])
 
 
-def _review_case(case: Case, config: ReviewConfig, llm: LLM) -> CaseResult:
+def _review_case(case: Reviewable, config: ReviewConfig, llm: LLM) -> CaseResult:
     try:
         result = review(case.diff_text, case.context_dir, config=config, llm=llm)
     except ReviewError as error:

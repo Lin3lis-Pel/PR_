@@ -1,0 +1,635 @@
+"""Field test: run a reviewer config over real merged PRs of a public repo.
+
+    uv run python -m benchmark.fieldtest collect --name saleor --repo .fieldtest/repos/saleor \
+        --url https://github.com/saleor/saleor --limit 150
+    uv run python -m benchmark.fieldtest run --name saleor --config v2 --runs 3 --max-cost 3
+    uv run python -m benchmark.fieldtest report saleor fineract
+
+This is not a benchmark split. Real PRs have no labels, so a run measures noise (how many PRs
+get a comment), cost, speed and stability; accuracy comes from a hand check of check.csv.
+
+Everything is written under .fieldtest/, which is gitignored: real diffs can carry real
+people's names and emails, and none of that may be committed (CLAUDE.md). The PR author is
+read only to skip bots and is never stored.
+"""
+
+import argparse
+import csv
+import hashlib
+import re
+import subprocess
+import sys
+from collections import Counter
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
+
+from benchmark.results import CaseResult, ResultsFile, load_results, save_results
+from benchmark.runner import RunnerError, git_state, override_model, run_benchmark
+from reviewer.config import SettingsError, settings_from_environment
+from reviewer.configs import load_config
+from reviewer.diff import DiffError, parse_diff
+from reviewer.llm import LLMError, OpenRouterLLM
+from reviewer.schemas import Finding
+
+REPO_ROOT = Path(__file__).parent.parent
+FIELD_DIR = REPO_ROOT / ".fieldtest"
+MAX_DIFF_BYTES = 200_000  # the Action's limit: a bigger diff is never sent
+LINE_TOLERANCE = 3  # the benchmark's default: two findings this close are the same risk
+
+_DOC_SUFFIXES = (".md", ".rst", ".txt", ".po", ".pot", ".png", ".jpg", ".svg", ".gif")
+_DOC_PARTS = ("docs/", "/locale/", "locale/", "/translations/", "changelog")
+_LOCKFILES = {
+    "poetry.lock",
+    "uv.lock",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "gradle.lockfile",
+}
+
+
+# --- collect: merged PRs from git history ------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Commit:
+    sha: str
+    parents: tuple[str, ...]
+    author: str
+    subject: str
+    body: str
+
+
+class FieldPR(BaseModel):
+    """One merged PR as collected. `skipped` says why it is not reviewed (None = reviewed)."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    number: int | None
+    title: str
+    url: str | None
+    sha: str
+    files_changed: int = 0
+    diff_bytes: int = 0
+    skipped: str | None = None
+
+
+class Collection(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    name: str
+    url: str
+    collected_at: datetime
+    scanned: int
+    prs: tuple[FieldPR, ...]
+
+    def kept(self) -> list[FieldPR]:
+        return [pr for pr in self.prs if pr.skipped is None]
+
+
+def pr_number(commit: Commit) -> int | None:
+    """The PR a first-parent commit merged: a merge commit or a squash with "(#123)"."""
+    merge = re.match(r"Merge pull request #(\d+)", commit.subject)
+    if merge:
+        return int(merge.group(1))
+    squash = re.findall(r"\(#(\d+)\)", commit.subject)
+    return int(squash[-1]) if squash else None
+
+
+def pr_title(commit: Commit) -> str:
+    if commit.subject.startswith("Merge pull request #"):
+        for line in commit.body.splitlines():
+            if line.strip():
+                return line.strip()
+        return ""
+    return re.sub(r"(\s*\(#\d+\))+\s*$", "", commit.subject).strip()
+
+
+def is_bot(author: str) -> bool:
+    lowered = author.lower()
+    return lowered.endswith("[bot]") or lowered in {"dependabot", "renovate", "github-actions"}
+
+
+def is_docs_only(files: Sequence[str]) -> bool:
+    """Docs, translations, images and lockfiles only: nothing the reviewer could flag."""
+
+    def docs(path: str) -> bool:
+        lowered = path.lower()
+        name = lowered.rsplit("/", 1)[-1]
+        return (
+            lowered.endswith(_DOC_SUFFIXES)
+            or name in _LOCKFILES
+            or any(part in lowered for part in _DOC_PARTS)
+        )
+
+    return bool(files) and all(docs(path) for path in files)
+
+
+def skip_reason(commit: Commit, files: Sequence[str], diff_text: str | None) -> str | None:
+    if pr_number(commit) is None:
+        return "not a PR merge"
+    if is_bot(commit.author):
+        return "bot PR"
+    if diff_text is None:
+        return "parent not in the clone"
+    if not files or not diff_text.strip():
+        return "empty diff"
+    if is_docs_only(files):
+        return "docs, translations or lockfiles only"
+    if len(diff_text.encode("utf-8")) > MAX_DIFF_BYTES:
+        return f"over the {MAX_DIFF_BYTES:,}-byte limit"
+    try:
+        parse_diff(diff_text)
+    except DiffError:
+        return "unparseable diff"
+    return None
+
+
+def _git(repo: Path, *args: str) -> str | None:
+    done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True)
+    if done.returncode != 0:
+        return None
+    return done.stdout.decode("utf-8", errors="replace")
+
+
+def first_parent_commits(repo: Path, scan: int) -> list[Commit]:
+    out = _git(
+        repo,
+        "log",
+        "--first-parent",
+        f"--max-count={scan}",
+        "--format=%H%x1f%P%x1f%an%x1f%s%x1f%b%x1e",
+    )
+    commits = []
+    for record in (out or "").split("\x1e"):
+        fields = record.strip("\n").split("\x1f")
+        if len(fields) != 5:
+            continue
+        sha, parents, author, subject, body = fields
+        commits.append(Commit(sha, tuple(parents.split()), author, subject, body))
+    return commits
+
+
+def collect(name: str, repo: Path, url: str, limit: int, scan: int) -> Collection:
+    """Walk the first-parent history newest first until `limit` PRs are kept."""
+    out_dir = FIELD_DIR / name
+    diffs_dir = out_dir / "diffs"
+    diffs_dir.mkdir(parents=True, exist_ok=True)
+    prs: list[FieldPR] = []
+    commits = first_parent_commits(repo, scan)
+    scanned = 0
+    for commit in commits:
+        if sum(pr.skipped is None for pr in prs) >= limit:
+            break
+        scanned += 1
+        diff_text = files_text = None
+        if commit.parents:
+            base = commit.parents[0]
+            diff_text = _git(repo, "diff", "--no-color", "--no-ext-diff", "-M", base, commit.sha)
+            files_text = _git(repo, "diff", "--name-only", "-M", base, commit.sha)
+        files = (files_text or "").split()
+        reason = skip_reason(commit, files, diff_text)
+        number = pr_number(commit)
+        prs.append(
+            FieldPR(
+                number=number,
+                title=pr_title(commit),
+                url=f"{url}/pull/{number}" if number else None,
+                sha=commit.sha,
+                files_changed=len(files),
+                diff_bytes=len((diff_text or "").encode("utf-8")),
+                skipped=reason,
+            )
+        )
+        if reason is None and diff_text is not None:
+            (diffs_dir / f"{number}.diff").write_text(diff_text, encoding="utf-8", newline="\n")
+    collection = Collection(
+        name=name, url=url, collected_at=datetime.now(UTC), scanned=scanned, prs=tuple(prs)
+    )
+    (out_dir / "prs.json").write_text(collection.model_dump_json(indent=2), encoding="utf-8")
+    return collection
+
+
+def load_collection(name: str) -> Collection:
+    path = FIELD_DIR / name / "prs.json"
+    return Collection.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+# --- run: the benchmark's run loop over the collected PRs --------------------------------
+
+
+@dataclass(frozen=True)
+class FieldCase:
+    id: str
+    diff_text: str
+    context_dir: Path | None = None
+
+
+def field_cases(name: str) -> list[FieldCase]:
+    collection = load_collection(name)
+    diffs_dir = FIELD_DIR / name / "diffs"
+    return [
+        FieldCase(
+            id=f"{name}#{pr.number}",
+            diff_text=(diffs_dir / f"{pr.number}.diff").read_text(encoding="utf-8"),
+        )
+        for pr in collection.kept()
+    ]
+
+
+def id_set_hash(ids: Iterable[str]) -> str:
+    return hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest()[:16]
+
+
+# --- report: what can be measured without labels -----------------------------------------
+
+
+def percentile(values: Sequence[float], pct: float) -> float | None:
+    """Nearest-rank percentile; None when there is nothing to measure."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, round(pct / 100 * len(ordered) + 0.5 - 1e-9))
+    return ordered[min(rank, len(ordered)) - 1]
+
+
+def same_risk(a: Finding, b: Finding) -> bool:
+    return (
+        a.file == b.file
+        and a.category == b.category
+        and a.side == b.side
+        and abs(a.line - b.line) <= LINE_TOLERANCE
+    )
+
+
+@dataclass
+class Cluster:
+    """One distinct risk on one PR, with every run (by any model) that reported it."""
+
+    case_id: str
+    finding: Finding  # the highest-confidence report
+    seen_by: Counter[str]
+
+
+def cluster(case_id: str, reports: Iterable[tuple[str, Finding]]) -> list[Cluster]:
+    """Group (source, finding) pairs on one PR into distinct risks, greedily."""
+    clusters: list[Cluster] = []
+    for source, finding in sorted(reports, key=lambda r: -r[1].confidence):
+        for existing in clusters:
+            if same_risk(existing.finding, finding):
+                existing.seen_by[source] += 1
+                break
+        else:
+            clusters.append(Cluster(case_id, finding, Counter({source: 1})))
+    return clusters
+
+
+def _fmt(value: float | None, spec: str = ".1f", suffix: str = "") -> str:
+    return "n/a" if value is None else f"{value:{spec}}{suffix}"
+
+
+def _span(values: Sequence[float], spec: str = ".1f", suffix: str = "") -> str:
+    """Mean with min-max across runs, as the benchmark reports rates."""
+    if not values:
+        return "n/a"
+    mean = sum(values) / len(values)
+    if len(values) == 1:
+        return f"{mean:{spec}}{suffix}"
+    return f"{mean:{spec}}{suffix} ({min(values):{spec}}-{max(values):{spec}})"
+
+
+def _counts(counts: dict[str, int] | Counter[str]) -> str:
+    return ", ".join(f"{k} {v}" for k, v in Counter(counts).most_common())
+
+
+def short_model(model: str) -> str:
+    return model.rsplit("/", 1)[-1]
+
+
+def describe_results(results: ResultsFile) -> list[str]:
+    """One results file: noise, categories, errors, cost, speed, tokens, stability."""
+    n = len(results.runs[0].results) if results.runs else 0
+    flagged, per_pr, errors = [], [], []
+    categories: Counter[str] = Counter()
+    for run in results.runs:
+        flagged.append(100 * sum(bool(r.findings) for r in run.results) / n if n else 0)
+        per_pr.append(sum(len(r.findings) for r in run.results) / n if n else 0)
+        errors.append(100 * sum(r.error is not None for r in run.results) / n if n else 0)
+        for result in run.results:
+            categories.update(f.category.value for f in result.findings)
+    calls = results.calls()
+    case_latency = [r.latency_s for run in results.runs for r in run.results if r.latency_s]
+    inputs = [c.input_tokens for c in calls]
+    cached = sum(c.cached_tokens for c in calls)
+    reviews = n * len(results.runs)
+    total_inputs = sum(inputs)
+    title = f"### {results.config} x {short_model(results.model)}"
+    plural = "s" if len(results.runs) != 1 else ""
+    rows = [
+        ("PRs with at least one finding", _span(flagged, ".1f", "%")),
+        ("Findings per PR", _span(per_pr, ".2f")),
+        ("Error rate (no valid answer)", _span(errors, ".1f", "%")),
+        ("Findings by category (all runs)", _counts(categories) or "none"),
+        ("Cost, total", f"${results.total_cost():.4f} ({_counts(results.cost_methods())})"),
+        ("Cost per PR review", _fmt(results.total_cost() / reviews if reviews else None, ".5f")),
+        (
+            "Latency per review, p50 / p95 (s)",
+            f"{_fmt(percentile(case_latency, 50))} / {_fmt(percentile(case_latency, 95))}",
+        ),
+        (
+            "Input tokens per call, p50 / p95 / max",
+            f"{_fmt(percentile(inputs, 50), '.0f')} / {_fmt(percentile(inputs, 95), '.0f')}"
+            f" / {max(inputs) if inputs else 'n/a'}",
+        ),
+        (
+            "Prompt tokens served from cache",
+            _fmt(100 * cached / total_inputs if total_inputs else None, ".1f", "%"),
+        ),
+        (
+            "Calls (incl. retries) per review",
+            _fmt(len(calls) / reviews if reviews else None, ".2f"),
+        ),
+        ("Serving providers", _counts(results.providers())),
+    ]
+    lines = [
+        f"{title} ({len(results.runs)} run{plural}, n={n} PRs)",
+        "",
+        "| Measure | Value |",
+        "|---|---|",
+        *(f"| {label} | {value} |" for label, value in rows),
+    ]
+    if results.stopped_early:
+        lines.append(f"| STOPPED EARLY | {results.stopped_early} |")
+    if len(results.runs) > 1:
+        lines += _stability(results)
+    lines += _latency_by_size(results)
+    return lines
+
+
+def _stability(results: ResultsFile) -> list[str]:
+    """Do repeated runs at temperature 0 agree? PR level and finding level."""
+    ids = [r.case_id for r in results.runs[0].results]
+    by_case = {
+        case_id: [next(r for r in run.results if r.case_id == case_id) for run in results.runs]
+        for case_id in ids
+    }
+    runs = len(results.runs)
+    agree = sum(len({bool(r.findings) for r in rs}) == 1 for rs in by_case.values())
+    all_runs = any_run = 0
+    for case_id, rs in by_case.items():
+        reports = [(f"run{i}", f) for i, r in enumerate(rs) for f in r.findings]
+        for c in cluster(case_id, reports):
+            any_run += 1
+            all_runs += len(c.seen_by) == runs
+    steady = _fmt(100 * all_runs / any_run if any_run else None, ".1f", "%")
+    return [
+        f"| PRs where every run agrees (comment or silence) | "
+        f"{100 * agree / len(ids):.1f}% (n={len(ids)}) |",
+        f"| Distinct findings seen in every run | {steady} (n={any_run}) |",
+    ]
+
+
+def _latency_by_size(results: ResultsFile) -> list[str]:
+    buckets: dict[str, list[float]] = {"< 5k": [], "5k-20k": [], "> 20k": []}
+    for run in results.runs:
+        for r in run.results:
+            if not r.calls or not r.latency_s:
+                continue
+            tokens = r.calls[0].input_tokens
+            key = "< 5k" if tokens < 5_000 else "5k-20k" if tokens <= 20_000 else "> 20k"
+            buckets[key].append(r.latency_s)
+    cells = ", ".join(
+        f"{k} tokens: p50 {_fmt(percentile(v, 50))} s (n={len(v)})" for k, v in buckets.items()
+    )
+    return [f"| Latency by diff size | {cells} |"]
+
+
+def compare(a: ResultsFile, b: ResultsFile) -> list[str]:
+    """PR-level agreement between two configs or models, on the first run of each."""
+    flags_a = {r.case_id: bool(r.findings) for r in a.runs[0].results}
+    flags_b = {r.case_id: bool(r.findings) for r in b.runs[0].results}
+    common = flags_a.keys() & flags_b.keys()
+    both = sum(flags_a[c] and flags_b[c] for c in common)
+    only_a = sum(flags_a[c] and not flags_b[c] for c in common)
+    only_b = sum(flags_b[c] and not flags_a[c] for c in common)
+    name_a, name_b = short_model(a.model), short_model(b.model)
+    return [
+        f"- {a.config} x {name_a} vs {b.config} x {name_b} (first run, n={len(common)} PRs): "
+        f"both comment on {both}, only {name_a} on {only_a}, only {name_b} on {only_b}, "
+        f"both silent on {len(common) - both - only_a - only_b}."
+    ]
+
+
+def check_sheet(name: str, results: Sequence[ResultsFile]) -> list[Cluster]:
+    """Every distinct finding on every PR across all results files, for the hand check."""
+    reports: dict[str, list[tuple[str, Finding]]] = {}
+    for res in results:
+        source = f"{res.config} x {short_model(res.model)}"
+        for run in res.runs:
+            for r in run.results:
+                reports.setdefault(r.case_id, []).extend((source, f) for f in r.findings)
+    return [c for case_id, rs in sorted(reports.items()) for c in cluster(case_id, rs)]
+
+
+def write_check_csv(
+    path: Path, collection: Collection, clusters: Sequence[Cluster], results: Sequence[ResultsFile]
+) -> None:
+    runs_per_source = {f"{r.config} x {short_model(r.model)}": len(r.runs) for r in results}
+    by_number = {f"{collection.name}#{pr.number}": pr for pr in collection.prs}
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(
+            [
+                "pr",
+                "title",
+                "url",
+                "file",
+                "line",
+                "side",
+                "category",
+                "confidence",
+                "seen_by",
+                "explanation",
+                "suggested_fix",
+                "verdict",
+                "note",
+            ]
+        )
+        for c in clusters:
+            pr = by_number.get(c.case_id)
+            seen = ", ".join(
+                f"{src} {count}/{runs_per_source.get(src, '?')}"
+                for src, count in sorted(c.seen_by.items())
+            )
+            f = c.finding
+            writer.writerow(
+                [
+                    c.case_id,
+                    pr.title if pr else "",
+                    f"{pr.url}/files" if pr and pr.url else "",
+                    f.file,
+                    f.line,
+                    f.side.value,
+                    f.category.value,
+                    f"{f.confidence:.2f}",
+                    seen,
+                    f.explanation,
+                    f.suggested_fix,
+                    "",
+                    "",
+                ]
+            )
+
+
+def report(names: Sequence[str]) -> str:
+    out = [
+        "# Field test report",
+        "",
+        f"Generated {datetime.now(UTC):%Y-%m-%d %H:%M} UTC. "
+        "No labels: accuracy needs the hand check in each repo's check.csv.",
+        "",
+    ]
+    for name in names:
+        collection = load_collection(name)
+        files = sorted((FIELD_DIR / name / "results").glob("*.json"))
+        results = [load_results(p) for p in files]
+        skipped = Counter(pr.skipped for pr in collection.prs if pr.skipped)
+        kept = collection.kept()
+        sizes = [pr.diff_bytes for pr in kept]
+        out += [
+            f"## {name} ({collection.url})",
+            "",
+            f"Scanned {collection.scanned} first-parent commits; reviewed {len(kept)} PRs. "
+            f"Skipped: {_counts(skipped) or 'none'}.",
+            f"Reviewed diff size p50 / p95: {_fmt(percentile(sizes, 50), ',.0f')} / "
+            f"{_fmt(percentile(sizes, 95), ',.0f')} bytes.",
+            "",
+        ]
+        for res in results:
+            out += [*describe_results(res), ""]
+        if len(results) > 1:
+            out += ["**Agreement between rows**", ""]
+            for i, a in enumerate(results):
+                for b in results[i + 1 :]:
+                    out += compare(a, b)
+            out.append("")
+        clusters = check_sheet(name, results)
+        write_check_csv(FIELD_DIR / name / "check.csv", collection, clusters, results)
+        out += [
+            f"Distinct findings to check by hand: {len(clusters)} (`.fieldtest/{name}/check.csv`).",
+            "",
+        ]
+    return "\n".join(out)
+
+
+# --- command line --------------------------------------------------------------------------
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m benchmark.fieldtest", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    c = sub.add_parser("collect", help="collect merged PRs from a local clone")
+    c.add_argument("--name", required=True)
+    c.add_argument("--repo", required=True, type=Path, help="path to a local clone")
+    c.add_argument("--url", required=True, help="https://github.com/<owner>/<repo>")
+    c.add_argument("--limit", type=int, default=150, help="PRs to keep")
+    c.add_argument("--scan", type=int, default=2000, help="first-parent commits to scan at most")
+
+    r = sub.add_parser("run", help="review the collected PRs (paid: model from .env)")
+    r.add_argument("--name", required=True)
+    r.add_argument("--config", default="v2")
+    r.add_argument("--runs", type=int, default=1)
+    r.add_argument("--workers", type=int, default=8)
+    r.add_argument("--max-cost", type=float, default=3.0)
+    r.add_argument("--model")
+    r.add_argument("--provider")
+    r.add_argument("--allow-dirty", action="store_true")
+
+    p = sub.add_parser("report", help="measure the runs and write check.csv per repo")
+    p.add_argument("names", nargs="+")
+
+    args = parser.parse_args(argv)
+    if args.command == "collect":
+        col = collect(args.name, args.repo, args.url.rstrip("/"), args.limit, args.scan)
+        skipped = Counter(pr.skipped for pr in col.prs if pr.skipped)
+        print(
+            f"{args.name}: scanned {col.scanned}, kept {len(col.kept())}, skipped {dict(skipped)}"
+        )
+        return 0
+    if args.command == "report":
+        text = report(args.names)
+        path = FIELD_DIR / "report.md"
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        print(text)
+        print(f"\nwritten {path}")
+        return 0
+    return _run(args)
+
+
+def _run(args: argparse.Namespace) -> int:
+    try:
+        config = load_config(args.config)
+        commit, dirty = git_state()
+        if dirty and not args.allow_dirty:
+            raise RunnerError("reviewer/ or benchmark/ has uncommitted changes; commit first")
+        cases = field_cases(args.name)
+        settings = override_model(settings_from_environment(), args.model, args.provider)
+        llm = OpenRouterLLM(settings)
+        llm.preflight()
+    except (RunnerError, SettingsError, LLMError, ValueError, FileNotFoundError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+
+    started = datetime.now(UTC)
+    total, done = len(cases) * args.runs, 0
+    print(
+        f"{config.name} x {settings.model} on field-{args.name}: "
+        f"{len(cases)} PRs x {args.runs} runs"
+    )
+
+    def progress(run_index: int, result: CaseResult) -> None:
+        nonlocal done
+        done += 1
+        status = f"error: {result.error}" if result.error else f"{len(result.findings)} findings"
+        print(
+            f"  [{done}/{total}] run {run_index + 1} {result.case_id}: {status} "
+            f"({_fmt(result.latency_s)} s)",
+            flush=True,
+        )
+
+    outcome = run_benchmark(
+        cases,
+        config=config,
+        llm=llm,
+        runs=args.runs,
+        workers=args.workers,
+        max_cost=args.max_cost,
+        on_result=progress,
+    )
+    results = ResultsFile(
+        config=config.name,
+        model=settings.model,
+        provider=settings.provider,
+        split=f"field-{args.name}",
+        git_commit=commit,
+        case_set=id_set_hash(c.id for c in cases),
+        dirty=dirty,
+        started_at=started,
+        finished_at=datetime.now(UTC),
+        stopped_early=outcome.stopped_early,
+        runs=outcome.runs,
+    )
+    path = save_results(results, FIELD_DIR / args.name / "results")
+    print(f"saved {path}\ncost ${results.total_cost():.4f}")
+    if outcome.stopped_early:
+        print(f"STOPPED EARLY: {outcome.stopped_early}")
+    return 1 if outcome.stopped_early else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
