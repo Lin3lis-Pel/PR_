@@ -221,6 +221,19 @@ def test_bad_key_is_fatal_so_nobody_retries_it() -> None:
     assert raised.value.fatal
 
 
+def test_out_of_credits_is_fatal_so_the_run_stops() -> None:
+    response = httpx2.Response(402, request=REQUEST)
+    error = openai.APIStatusError(
+        "would exceed your available credits", response=response, body=None
+    )
+    client, _ = stub_client(error)
+    llm = OpenRouterLLM(settings(), client=client)
+
+    with pytest.raises(LLMError) as raised:
+        llm.complete(MESSAGES, schema_name="r", json_schema=SCHEMA, temperature=0.0)
+    assert raised.value.fatal
+
+
 def test_empty_content_is_an_llm_error() -> None:
     body = completion({**USAGE, "cost": 0.0})
     body["choices"][0]["message"]["content"] = None

@@ -28,6 +28,13 @@ _FATAL = (
     openai.NotFoundError,
     openai.BadRequestError,
 )
+_PAYMENT_REQUIRED = 402  # OpenRouter: out of credits. The SDK has no class for it.
+
+
+def _is_fatal(error: openai.OpenAIError) -> bool:
+    if isinstance(error, _FATAL):
+        return True
+    return isinstance(error, openai.APIStatusError) and error.status_code == _PAYMENT_REQUIRED
 
 
 class Message(BaseModel):
@@ -129,7 +136,7 @@ class OpenRouterLLM:
                 extra_body=extra_body,
             )
         except openai.OpenAIError as error:
-            raise LLMError(_describe(error), fatal=isinstance(error, _FATAL)) from error
+            raise LLMError(_describe(error), fatal=_is_fatal(error)) from error
         latency = time.perf_counter() - started
 
         call = self._record(response, latency)
