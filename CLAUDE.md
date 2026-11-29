@@ -13,9 +13,15 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 `.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
 7 MCP server → 8 Cloud Run → 9 README + dashboard.
 
-**Current step: 6 (service + GitHub Action), tickets 01-05 done; 06 (this repo reviews its
-own PRs) is built and waits for its first real PR run.** Spec and tickets:
-`.scratch/step-6/`. Steps 0-5 are done. The benchmark is final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev
+**Current step: 6.5 (learning from PRs), not started.** Steps 0-6 are done. Step 6 (spec and
+tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
+reviewed it, found nothing and wrote the job-summary line. A field test
+(`benchmark/fieldtest.py`, data in the gitignored `.fieldtest/`) ran v2 on 150 merged PRs each
+of Saleor and Fineract with flash, pro and `meta/muse-ember`. It found 1 clear real risk, 2
+borderline and several confident false alarms, mostly from flash. Flash was unstable across
+runs and posts findings at confidence 0.0-0.3 (v2's threshold is 0). Real PRs cost
+$0.0004-0.0017 each, not the benchmark's $0.0001. The hand check of each repo's `check.csv`
+is open. The benchmark is final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev
 / 16 test). Best config: **v2** (v1 + "one finding per risk"). Final rows, 3 runs each, no
 false alarms on clean PRs in any of them: dev (24 cases) v1 x pro recall 93% / precision 94%,
 v2 x pro 97% / 97%, v2_1 x pro 93% / 93%; test (16 cases, run once on 2026-11-26) v1 x pro
@@ -201,6 +207,9 @@ uv run ruff check . ; uv run ruff format .
 uv run python -m benchmark.runner --config v1 --split dev --runs 3   # paid: model from .env
 uv run python -m benchmark.report benchmark/results/<file>.json     # score, all thresholds
 uv run python -m benchmark.report <file> --as-config v1_1  # score as a threshold-only variant
+uv run python -m benchmark.fieldtest collect --name saleor --repo .fieldtest/repos/saleor --url https://github.com/saleor/saleor
+uv run python -m benchmark.fieldtest run --name saleor --runs 3 --model <id> --provider <slug>   # paid
+uv run python -m benchmark.fieldtest report saleor fineract   # .fieldtest/report.md + check.csv
 ```
 
 Runner flags: `--model` / `--provider` (override `.env` for one run), `--max-cost 2.0` (stop
