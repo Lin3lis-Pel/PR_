@@ -11,6 +11,19 @@ that has not been confirmed yet. "Prompt tokens served from cache" is inflated f
 rows: the same diffs were sent several times within minutes. A finding is an automated
 check, not a statement about the projects: a flagged change may be a deliberate design choice.
 
+## Overview
+
+| Repo | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at confidence 0.5+ | Confident risks: real / borderline / false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| saleor | muse-ember | 3 | 150 | 450 | 0.7% (0.0-1.3) | 0.7% (0.0-1.3) | 2 / 2 / 0 | 99% | 0 | $0.00094 | 1.6 s / 5.1 s |
+| saleor | mimo-v2.6-flash | 3 | 150 | 450 | 3.3% (0.7-8.0) | 1.6% (0.7-3.3) | 2 / 0 / 4 | 92% | 0 | $0.00042 | 1.9 s / 7.5 s |
+| saleor | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 1 / 0 / 0 | n/a | 0 | $0.00150 | 4.2 s / 12.9 s |
+| fineract | muse-ember | 3 | 150 | 450 | 0.0% (0.0-0.0) | 0.0% (0.0-0.0) | 0 / 0 / 0 | 100% | 0 | $0.00124 | 1.8 s / 5.2 s |
+| fineract | mimo-v2.6-flash | 3 | 150 | 450 | 2.7% (1.3-4.7) | 1.3% (0.7-2.7) | 0 / 2 / 4 | 93% | 0 | $0.00065 | 2.0 s / 8.1 s |
+| fineract | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 0 / 1 / 0 | n/a | 0 | $0.00165 | 3.9 s / 10.4 s |
+| **Total** | 3 models | | **300** | **2,100** | | | | | **0** | $1.93 in all | |
+
+
 ## saleor (https://github.com/saleor/saleor)
 
 Scanned 202 first-parent commits; reviewed 150 PRs. Skipped: bot PR 39, docs, translations or lockfiles only 9, over the 200,000-byte limit 2, not a PR merge 2.

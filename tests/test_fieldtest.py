@@ -121,3 +121,13 @@ def test_verdict_text_prefers_the_hand_check_over_a_draft() -> None:
     assert verdict_text(("correct", "gift card emails")) == "**correct**: gift card emails"
     assert verdict_text(("", "likely false alarm")) == "draft: likely false alarm"
     assert verdict_text(("", "")) == "not checked"
+
+
+def test_verdict_class_reads_the_hand_check_first_then_the_draft() -> None:
+    from benchmark.fieldtest import verdict_class
+
+    assert verdict_class(("false alarm", "likely real: draft said so")) == "false alarm"
+    assert verdict_class(("", "likely real: plain-text email column")) == "real"
+    assert verdict_class(("", "borderline: existing webhook system")) == "borderline"
+    assert verdict_class(("", "likely false alarm: moved code")) == "false alarm"
+    assert verdict_class(("", "")) == "unchecked"
