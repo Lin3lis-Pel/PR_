@@ -83,3 +83,41 @@ def test_cluster_merges_nearby_same_category_findings_only() -> None:
     first = next(c for c in clusters if c.finding.line == 12)
     assert first.finding.confidence == 0.95  # highest confidence leads
     assert first.seen_by == Counter({"pro": 1, "flash": 1})
+
+
+def test_rewriting_check_csv_keeps_the_hand_check_marks(tmp_path) -> None:
+    from datetime import UTC, datetime
+
+    from benchmark.fieldtest import Collection, FieldPR, read_marks, write_check_csv
+
+    collection = Collection(
+        name="saleor",
+        url="https://github.com/saleor/saleor",
+        collected_at=datetime(2026, 11, 29, tzinfo=UTC),
+        scanned=1,
+        prs=(FieldPR(number=1, title="Add email", url="https://x/pull/1", sha="abc"),),
+    )
+    clusters = cluster("saleor#1", [("v2 x flash", finding(10))])
+    sheet = tmp_path / "check.csv"
+    write_check_csv(sheet, collection, clusters, [], {})
+    import csv
+
+    with sheet.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    rows[0].update(verdict="correct", note="real risk")  # the hand check
+    with sheet.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+    write_check_csv(sheet, collection, clusters, [], read_marks(sheet))
+
+    assert list(read_marks(sheet).values()) == [("correct", "real risk")]
+
+
+def test_verdict_text_prefers_the_hand_check_over_a_draft() -> None:
+    from benchmark.fieldtest import verdict_text
+
+    assert verdict_text(("correct", "gift card emails")) == "**correct**: gift card emails"
+    assert verdict_text(("", "likely false alarm")) == "draft: likely false alarm"
+    assert verdict_text(("", "")) == "not checked"

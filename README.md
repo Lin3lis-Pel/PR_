@@ -107,7 +107,21 @@ three models. Real PRs have no labels, so this measures noise, cost, speed and s
 finding is then checked by hand. The generated report is
 [docs/field-test.md](docs/field-test.md).
 
-What it showed (the hand check of the findings is still in progress):
+The PRs it commented on, at confidence 0.5 or more. Verdicts are drafts until the hand check
+confirms them; the full table, with each model's wording, is in the report.
+
+| PR | What the reviewer flagged | Flagged by | Draft verdict |
+|---|---|---|---|
+| [saleor#19488](https://github.com/saleor/saleor/pull/19488) Gift card APIs | A new `assigned_to_email` column stores customer emails in plain text, and deleting a user keeps them (`PII_STORAGE`, `ERASURE_REGRESSION`) | flash, pro, Muse Ember | likely real |
+| [saleor#19833](https://github.com/saleor/saleor/pull/19833) Webhooks on account confirmation | The whole user object, with email and name, goes out in webhooks (`THIRD_PARTY_TRANSFER`) | Muse Ember | borderline: an existing webhook system |
+| [fineract#6894](https://github.com/apache/fineract/pull/6894) Readable import row errors | A failed Excel cell, possibly a birth date, is written to the error log (`PII_LOGGING`) | flash, pro | borderline |
+| [saleor#19949](https://github.com/saleor/saleor/pull/19949), [#19448](https://github.com/saleor/saleor/pull/19448), [#19678](https://github.com/saleor/saleor/pull/19678), [#19537](https://github.com/saleor/saleor/pull/19537) | Tracing setup, a URL in a logged error, image file names, a test file | flash | false alarms |
+| [fineract#6821](https://github.com/apache/fineract/pull/6821), [#7028](https://github.com/apache/fineract/pull/7028), [#7049](https://github.com/apache/fineract/pull/7049), [#7084](https://github.com/apache/fineract/pull/7084) | An office name in a log, moved code, a read query, loan payment logic | flash | false alarms |
+
+A flagged change may be a deliberate design choice: these are automated checks, not
+statements about the projects.
+
+What it showed:
 
 - **Quiet on real code.** Almost every real PR got no comment.
 - **All three models agree on one real risk.** In a Saleor gift-card PR, a new column stores
