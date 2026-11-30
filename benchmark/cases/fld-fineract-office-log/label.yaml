@@ -4,7 +4,7 @@ stack: spring-boot
 source: adapted
 url: https://github.com/apache/fineract/pull/6821
 license: Apache-2.0
-reviewed: false
+reviewed: true
 difficulty: hard
 patterns:
 - non_personal
