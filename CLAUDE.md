@@ -13,7 +13,11 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 `.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
 7 MCP server → 8 Cloud Run → 9 README + dashboard.
 
-**Current step: 8 (Cloud Run), not started.** Step 7 is done (PR #2, spec and tickets:
+**Current step: 8 (Cloud Run), built, not deployed.** `Dockerfile` (reviewer/ and service/
+only, non-root) builds and passed a local check (healthz, 401 without token, 422 on a bad
+diff). `service/README.md` is the deploy guide: Secret Manager for the key and token,
+europe-west1, max 2 instances. The deploy itself, the secrets and billing are the user's to
+run. Step 7 is done (PR #2, spec and tickets:
 `.scratch/step-7/`): an MCP server with one tool, `review_staged`, `min_confidence` default
 0.5. The same PR made the README lead with one headline number and charts drawn by
 `benchmark/charts.py`. Since then (2026-11-30): the user hand-checked the 15 confident
