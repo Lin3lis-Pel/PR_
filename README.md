@@ -122,6 +122,29 @@ The [Action](action/README.md) and [MCP](mcp_server/README.md) docs say what is 
 to keep files out. This repo's own PRs are reviewed by it, with the benchmark's fake data
 left out through [.gdpr-reviewer.yml](.gdpr-reviewer.yml).
 
+## Compared with OpenAI's SchemaFlow
+
+OpenAI's cookbook [SchemaFlow](https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/schemaflow_cookbook)
+reviews database changes with a chain of agents (parse, impact, plan, SQL) on the OpenAI
+Agents SDK. Its nine listed benefits, and what this project does with each:
+
+| SchemaFlow benefit | Here | How, or why not |
+|---|---|---|
+| Structured interpretation | Yes | Every answer is a list of `Finding`s under a strict JSON schema |
+| Separation into agents | Tried, dropped | `v2_1` (find, then verify) scored no better and cost more; one call stays |
+| RAG grounding | No | The policy fits in the prompt; a repo data map (v3) is the grounding that would matter |
+| Typed stage outputs | Yes | Pydantic models; invalid answers retried twice, then counted as failures |
+| Deterministic guardrails | Yes, around one call | Skips and token check before; schema, cutoff, line-in-diff and dedupe after |
+| Traceability | Partly | Model, provider, tokens, cost and latency per call; no trace store, since traces would hold diffs |
+| Portable artifacts | Yes | One JSON results file per run; README tables and charts are generated from them |
+| Eval-ready design | Yes, deeper | Labelled cases scored as hits and false alarms, a held-out split, 3 runs, 300 real PRs |
+| No side effects | Yes | Comments only: never blocks a merge or edits code |
+
+The differences: any model through OpenRouter instead of the Agents SDK, so comparing
+vendors is a one-line change; every added step had to beat the simpler version in a
+measured config, and most did not; and the main metric is silence on clean code, which a
+generator like SchemaFlow does not need.
+
 ## Benchmark: 40 hand-checked cases
 
 Each case is a small PR diff with a labelled answer: which file, line and category hold a
