@@ -15,8 +15,14 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 
 **Current step: 8 (Cloud Run), not started.** Step 7 is done (PR #2, spec and tickets:
 `.scratch/step-7/`): an MCP server with one tool, `review_staged`, `min_confidence` default
-0.5. The same PR made the README lead with one headline number and six charts drawn by
-`benchmark/charts.py`; its headline rests on draft field-test verdicts until the hand check. **On hold** until there are more cases: v3 repo context (data map per case; spec
+0.5. The same PR made the README lead with one headline number and charts drawn by
+`benchmark/charts.py`. Since then (2026-11-30): the user hand-checked the 15 confident
+field-test findings (verdicts in the gitignored `check.csv`; all drafts confirmed); v2 dev
+rows were added for `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol` and
+`google/gemini-4-carbon` (all 90-100%, so dev cannot rank them; MiMo pro is 4-25x cheaper);
+and a rules-only baseline `rules_v1` (`reviewer/rules.py`, pipeline `rules`, no model call)
+scores 90% / 69% on dev after one round of tuning on dev, and comments on 11-14% of real PRs.
+Its 134 real-PR findings are not hand-checked, and its test row has not been run. **On hold** until there are more cases: v3 repo context (data map per case; spec
 in `.scratch/v3/`) and 6.5 learning from PRs. Steps 0-6 are done. Step 6 (spec and
 tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
 reviewed it, found nothing and wrote the job-summary line. A field test
@@ -184,7 +190,8 @@ reviewer/        the deep module: review(diff, repo_context, *, config, llm) -> 
   review.py      review(), output schema, retries
   llm.py         LLM seam: OpenRouter adapter + fake adapter
   config.py      settings from .env (model, provider, key)
-  configs/       one file per version (v1, v2, v2_1, ... v3_cheap)
+  configs/       one file per version (v1, v1_1, v2, v2_1, rules_v1)
+  rules.py       the rules-only baseline (config rules_v1): no model call
   prompts/       prompt and checklist text as .md files, not inline strings
 benchmark/       cases/, splits.yaml, NOTES.md, runner.py, report.py, score.py, results/
 service/         FastAPI app for Cloud Run (POST /review)

@@ -40,6 +40,7 @@ NAMES = {
     "mimo-v2.6-flash": "MiMo flash",
     "mimo-v2.6-pro": "MiMo pro",
     "muse-ember": "Muse Ember",
+    "rules": "Rules baseline",
 }
 
 # --- 1. numbers ---------------------------------------------------------------------------
@@ -69,6 +70,7 @@ def benchmark_data(results_dir: Path = BENCHMARK_DIR / "results") -> list[dict[s
                 "runs": len(r.runs),
                 "recall": _spread(t.recall),
                 "precision": _spread(t.precision),
+                "clean_flagged": t.clean_prs_with_false_alarm.mean,
                 "cost_per_pr": report.cost_per_pr.mean,
             }
         )
@@ -299,45 +301,164 @@ def verdict_bars(theme: Theme, field: Sequence[dict[str, Any]]) -> str:
     return svg.render(title)
 
 
-def config_panels(theme: Theme, bench: Sequence[dict[str, Any]]) -> str:
-    title = "Did each prompt change help?"
-    rows = [r for r in bench if r["split"] == "dev" and r["model"] == "mimo-v2.6-pro"]
-    rows.sort(key=lambda r: r["config"])
+@dataclass(frozen=True)
+class Panel:
+    key: str
+    name: str
+    lo: float
+    hi: float
+    ticks: tuple[float, ...]
+    fmt: Any  # value -> label
+    tick_fmt: Any = None  # axis ticks, when they need fewer digits than values
+
+
+PANEL_L, PANEL_R, PANEL_GAP = 190, 690, 56
+
+
+PanelRow = tuple[str, bool, dict[str, tuple[float, float, float]]]
+
+
+def panels(theme: Theme, *, title: str, subtitle: str, note: str, specs: Sequence[Panel],
+           rows: Sequence[PanelRow]) -> str:  # fmt: skip
+    """Small multiples: one row per item, one panel per measure, each on its own scale.
+    A row is (label, highlighted, {panel key: (mean, low, high)}). Dot = mean, line = range."""
     top, step = 120, 40
-    height = top + step * len(rows) + 48
-    svg = Svg(theme, height)
-    svg.header(title, "Dev split, MiMo pro, 3 runs each. Dot = mean, line = lowest to highest run.")
-    panels = (("recall", "Recall", 170, 380), ("precision", "Precision", 460, 670))
-    lo, hi = 0.8, 1.0
-    for key, name, left, right in panels:
+    svg = Svg(theme, top + step * len(rows) + 48)
+    svg.header(title, subtitle)
+    width = (PANEL_R - PANEL_L - PANEL_GAP * (len(specs) - 1)) / len(specs)
+    y_bottom = top + step * len(rows) - 12
+    for p_index, spec in enumerate(specs):
+        left = PANEL_L + p_index * (width + PANEL_GAP)
 
-        def x(v: float, left: float = left, right: float = right) -> float:
-            return left + (v - lo) / (hi - lo) * (right - left)
+        def x(v: float, left: float = left, spec: Panel = spec) -> float:
+            return left + (v - spec.lo) / (spec.hi - spec.lo) * width
 
-        svg.text(left, top - 24, name, size=13, weight=600, color=theme.ink2)
-        y_bottom = top + step * len(rows) - 12
-        for tick in (0.8, 0.9, 1.0):
+        svg.text(left, top - 24, spec.name, size=13, weight=600, color=theme.ink2)
+        for tick in spec.ticks:
             svg.line(x(tick), top - 12, x(tick), y_bottom, theme.grid)
-            svg.text(x(tick), y_bottom + 16, _pct(tick), size=11, color=theme.muted,
+            svg.text(x(tick), y_bottom + 16, (spec.tick_fmt or spec.fmt)(tick), size=11,
+                     color=theme.muted,
                      anchor="middle")  # fmt: skip
-        for i, row in enumerate(rows):
+        for i, (_, highlighted, values) in enumerate(rows):
+            if spec.key not in values:
+                continue
+            mean, low, high = values[spec.key]
             y = top + 6 + step * i
-            s = row[key]
-            color = theme.focus if row["config"] == BEST else theme.ref
-            svg.line(x(s["low"]), y, x(s["high"]), y, theme.axis, 2, "round")
-            svg.dot(x(s["mean"]), y, color)
-            svg.text(x(s["mean"]), y - 11, _pct(s["mean"]), size=12, anchor="middle",
-                     color=theme.ink if row["config"] == BEST else theme.ink2)  # fmt: skip
-    labels = {"v1": "v1 baseline", "v2": "v2 one per risk", "v2_1": "v2_1 + verify"}
-    for i, row in enumerate(rows):
-        weight = 600 if row["config"] == BEST else 400
-        svg.text(LABEL_X, top + 10 + step * i, labels.get(row["config"], row["config"]),
-                 weight=weight)  # fmt: skip
-    svg.footer(
-        "Recall: share of the 10 labelled risks found. "
-        "Precision: share of findings that were right."
-    )
+            if high > low:
+                svg.line(x(low), y, x(high), y, theme.axis, 2, "round")
+            svg.dot(x(mean), y, theme.focus if highlighted else theme.ref)
+            svg.text(x(mean), y - 11, spec.fmt(mean), size=12, anchor="middle",
+                     color=theme.ink if highlighted else theme.ink2)  # fmt: skip
+    for i, (label, highlighted, _) in enumerate(rows):
+        svg.text(LABEL_X, top + 10 + step * i, label, weight=600 if highlighted else 400)
+    svg.footer(note)
     return svg.render(title)
+
+
+def _range(s: dict[str, Any]) -> tuple[float, float, float]:
+    return s["mean"], s["low"], s["high"]
+
+
+_PCT_PANELS = (
+    Panel("recall", "Recall", 0.8, 1.0, (0.8, 0.9, 1.0), _pct),
+    Panel("precision", "Precision", 0.8, 1.0, (0.8, 0.9, 1.0), _pct),
+)
+
+
+def config_panels(theme: Theme, bench: Sequence[dict[str, Any]]) -> str:
+    rows = [r for r in bench if r["split"] == "dev" and r["model"] == "mimo-v2.6-pro"]
+    labels = {"v1": "v1 baseline", "v2": "v2 one per risk", "v2_1": "v2_1 + verify"}
+    return panels(
+        theme,
+        title="Did each prompt change help?",
+        subtitle="Dev split, MiMo pro, 3 runs each. Dot = mean, line = lowest to highest run.",
+        note="Recall: share of the 10 labelled risks found. "
+        "Precision: share of findings that were right.",
+        specs=_PCT_PANELS,
+        rows=[
+            (labels.get(r["config"], r["config"]), r["config"] == BEST,
+             {"recall": _range(r["recall"]), "precision": _range(r["precision"])})
+            for r in sorted(rows, key=lambda r: r["config"])
+        ],
+    )  # fmt: skip
+
+
+DEFAULT_MODEL = "mimo-v2.6-pro"
+VENDOR_NAMES = {
+    "claude-sonnet-5.5": "Claude Sonnet 5.5",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gemini-4-carbon": "Gemini 4 Carbon",
+}
+
+
+def model_panels(theme: Theme, bench: Sequence[dict[str, Any]]) -> str | None:
+    rows = [
+        r for r in bench
+        if r["split"] == "dev" and r["config"] == BEST and r["cost_per_pr"] is not None
+    ]  # fmt: skip
+    if len(rows) < 2:
+        return None
+    rows.sort(key=lambda r: r["cost_per_pr"])
+    top_cost = max(r["cost_per_pr"] for r in rows) * 1000
+    hi = max(2.0, float(int(top_cost) + 2 - int(top_cost) % 2))
+    ticks = tuple(float(t) for t in range(0, int(hi) + 1, max(2, int(hi) // 4)))
+
+    def dollars(v: float) -> str:
+        return f"${v:.2f}" if v < 1 else f"${v:.1f}" if v < 10 else f"${v:.0f}"
+
+    def name(model: str) -> str:
+        return NAMES.get(model) or VENDOR_NAMES.get(model, model)
+
+    return panels(
+        theme,
+        title="Which model?",
+        subtitle="Config v2 on the dev split, 3 runs each. Cost in dollars per 1,000 reviewed PRs.",
+        note="Same prompt, temperature 0, each model pinned to its own vendor. "
+        "The dev set has 10 labelled risks.",
+        specs=(
+            *_PCT_PANELS,
+            Panel("cost", "Cost per 1,000 PRs", 0.0, hi, ticks, dollars, lambda v: f"${v:.0f}"),
+        ),
+        rows=[
+            (name(r["model"]), r["model"] == DEFAULT_MODEL,
+             {"recall": _range(r["recall"]), "precision": _range(r["precision"]),
+              "cost": (r["cost_per_pr"] * 1000,) * 3})
+            for r in rows
+        ],
+    )  # fmt: skip
+
+
+def rules_vs_llm(theme: Theme, bench: Sequence[dict[str, Any]],
+                 field: Sequence[dict[str, Any]]) -> str | None:  # fmt: skip
+    rules = _find(bench, split="dev", config="rules_v1")
+    llm = _find(bench, split="dev", config=BEST, model=DEFAULT_MODEL)
+    rules_field = _find(field, model="rules")
+    llm_field = _find(field, model=DEFAULT_MODEL)
+    if not (rules and llm and rules_field and llm_field):
+        return None
+
+    def row(label: str, a: float, b: float) -> tuple[str, float, float, str, str]:
+        def fmt(v: float) -> str:  # one decimal for small rates, so 0.7% does not read as 1%
+            return f"{v * 100:.1f}%" if 0 < v < 0.1 else _pct(v)
+
+        return label, a, b, fmt(a), fmt(b)
+
+    return dumbbell(
+        theme,
+        title="Do you need an LLM at all?",
+        subtitle="A rules-only baseline (keywords and patterns, no model) against v2 x MiMo pro.",
+        legend=("Rules baseline (tuned on dev)", "LLM: v2 x MiMo pro"),
+        rows=[
+            row("Recall", rules["recall"]["mean"], llm["recall"]["mean"]),
+            row("Precision", rules["precision"]["mean"], llm["precision"]["mean"]),
+            row("Clean PRs flagged", rules["clean_flagged"], llm["clean_flagged"]),
+            row("Real PRs flagged", rules_field["confident_pct"] / 100,
+                llm_field["confident_pct"] / 100),
+        ],
+        lo=0.0, hi=1.0, ticks=(0, 0.25, 0.5, 0.75, 1.0), fmt=_pct,
+        note="First three rows: dev split. Last row: 300 real merged PRs. "
+        "Higher is better for the first two, lower for the last two.",
+    )  # fmt: skip
 
 
 def hero(theme: Theme, flash: dict[str, Any], bench_precision: float) -> str:
@@ -359,10 +480,18 @@ def _find(rows: Sequence[dict[str, Any]], **match: str) -> dict[str, Any] | None
 
 
 def draw(data: dict[str, Any], theme: Theme) -> dict[str, str]:
-    bench, field = data["benchmark"], data["field"]
+    bench, all_field = data["benchmark"], data["field"]
     out = {"prompt-changes": config_panels(theme, bench)}
+    models_chart = model_panels(theme, bench)
+    if models_chart:
+        out["models"] = models_chart
+    # Verdict-based charts use only rows whose confident findings were all hand-checked.
+    field = [r for r in all_field if not r.get("unchecked") and r["model"] != "rules"]
     if not field:
         return out
+    versus = rules_vs_llm(theme, bench, all_field)
+    if versus:
+        out["rules-vs-llm"] = versus
     models = [m for m in ("mimo-v2.6-flash", "mimo-v2.6-pro") if _find(field, model=m)]
 
     def test_row(model: str) -> dict[str, Any] | None:
