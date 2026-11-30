@@ -20,10 +20,17 @@ def test_every_chart_is_valid_svg_with_a_title() -> None:
         assert root.find("{http://www.w3.org/2000/svg}title") is not None, name
 
 
-def test_without_field_data_only_the_benchmark_chart_is_drawn() -> None:
+def test_without_field_data_only_the_benchmark_charts_are_drawn() -> None:
     data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
     drawn = charts.draw({"benchmark": data["benchmark"], "field": []}, charts.LIGHT)
-    assert list(drawn) == ["prompt-changes"]
+    assert list(drawn) == ["prompt-changes", "models"]
+
+
+def test_unchecked_field_rows_stay_out_of_verdict_charts() -> None:
+    data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
+    drawn = charts.draw(data, charts.LIGHT)
+    assert "Rules baseline" not in drawn["field-verdicts"]
+    assert "Rules baseline" in drawn["rules-vs-llm"]
 
 
 def test_equal_values_get_one_label() -> None:

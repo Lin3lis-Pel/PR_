@@ -28,11 +28,11 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from benchmark.results import CaseResult, ResultsFile, load_results, save_results
-from benchmark.runner import RunnerError, git_state, override_model, run_benchmark
-from reviewer.config import SettingsError, settings_from_environment
+from benchmark.runner import RunnerError, git_state, make_llm, run_benchmark
+from reviewer.config import SettingsError
 from reviewer.configs import load_config
 from reviewer.diff import DiffError, parse_diff
-from reviewer.llm import LLMError, OpenRouterLLM
+from reviewer.llm import LLMError
 from reviewer.schemas import Finding
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -837,19 +837,14 @@ def _run(args: argparse.Namespace) -> int:
         if dirty and not args.allow_dirty:
             raise RunnerError("reviewer/ or benchmark/ has uncommitted changes; commit first")
         cases = field_cases(args.name)
-        settings = override_model(settings_from_environment(), args.model, args.provider)
-        llm = OpenRouterLLM(settings)
-        llm.preflight()
+        llm, model, provider = make_llm(config, args.model, args.provider)
     except (RunnerError, SettingsError, LLMError, ValueError, FileNotFoundError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
 
     started = datetime.now(UTC)
     total, done = len(cases) * args.runs, 0
-    print(
-        f"{config.name} x {settings.model} on field-{args.name}: "
-        f"{len(cases)} PRs x {args.runs} runs"
-    )
+    print(f"{config.name} x {model} on field-{args.name}: {len(cases)} PRs x {args.runs} runs")
 
     def progress(run_index: int, result: CaseResult) -> None:
         nonlocal done
@@ -872,8 +867,8 @@ def _run(args: argparse.Namespace) -> int:
     )
     results = ResultsFile(
         config=config.name,
-        model=settings.model,
-        provider=settings.provider,
+        model=model,
+        provider=provider,
         split=f"field-{args.name}",
         git_commit=commit,
         case_set=id_set_hash(c.id for c in cases),

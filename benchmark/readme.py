@@ -47,6 +47,8 @@ def row(results: ResultsFile, cases: Sequence[Case]) -> str:
     cost = report.cost_per_pr.mean
     latency = report.latency_p50.mean
     model = results.model.rsplit("/", 1)[-1]
+    if load_config(results.config).pipeline == "rules":
+        cost = 0.0  # no model call: free, not unknown
     return (
         f"| {results.split} | {results.config} | {model} | {len(results.runs)} "
         f"| {format_spread(t.recall, percent=True)} "

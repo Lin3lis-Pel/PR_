@@ -2,6 +2,30 @@
   "benchmark": [
     {
       "split": "dev",
+      "config": "rules_v1",
+      "model": "rules",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9,
+        "low": 0.9,
+        "high": 0.9,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.6923076923076922,
+        "low": 0.6923076923076923,
+        "high": 0.6923076923076923,
+        "n": [
+          13
+        ]
+      },
+      "clean_flagged": 0.14285714285714285,
+      "cost_per_pr": null
+    },
+    {
+      "split": "dev",
       "config": "v1",
       "model": "mimo-v2.6-pro",
       "runs": 3,
@@ -23,7 +47,81 @@
           9
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.00033415005000000003
+    },
+    {
+      "split": "dev",
+      "config": "v2",
+      "model": "claude-sonnet-5.5",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9,
+        "low": 0.9,
+        "high": 0.9,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.9,
+        "low": 0.9,
+        "high": 0.9,
+        "n": [
+          10
+        ]
+      },
+      "clean_flagged": 0.0,
+      "cost_per_pr": 0.006145750000000001
+    },
+    {
+      "split": "dev",
+      "config": "v2",
+      "model": "gemini-4-carbon",
+      "runs": 3,
+      "recall": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "clean_flagged": 0.0,
+      "cost_per_pr": 0.007187422222222222
+    },
+    {
+      "split": "dev",
+      "config": "v2",
+      "model": "gpt-6.2-sol",
+      "runs": 3,
+      "recall": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.9696969696969697,
+        "low": 0.9090909090909091,
+        "high": 1.0,
+        "n": [
+          11,
+          10
+        ]
+      },
+      "clean_flagged": 0.0,
+      "cost_per_pr": 0.0012982208333333334
     },
     {
       "split": "dev",
@@ -46,6 +144,7 @@
           10
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.0002888200833333333
     },
     {
@@ -69,6 +168,7 @@
           10
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.00040189790000000005
     },
     {
@@ -93,6 +193,7 @@
           10
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.0004802220625
     },
     {
@@ -117,6 +218,7 @@
           7
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.00012616228333333333
     },
     {
@@ -140,6 +242,7 @@
           9
         ]
       },
+      "clean_flagged": 0.0,
       "cost_per_pr": 0.0004692843125
     }
   ],
@@ -182,6 +285,19 @@
       "false_alarm": 0,
       "unchecked": 0,
       "cost_per_review": 0.0010868266177777779
+    },
+    {
+      "model": "rules",
+      "prs": 300,
+      "reviews": 300,
+      "cost": 0.0,
+      "commented_pct": 12.333333333333332,
+      "confident_pct": 12.333333333333332,
+      "real": 1,
+      "borderline": 0,
+      "false_alarm": 0,
+      "unchecked": 134,
+      "cost_per_review": 0.0
     }
   ]
 }
