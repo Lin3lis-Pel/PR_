@@ -26,9 +26,9 @@ Two ways to send less:
 
 ## Setup
 
-1. **Run the review service** somewhere your workflow can reach. For now that means
-   running it yourself (`uv run uvicorn service.app:app`, with the environment below); a
-   Cloud Run deployment comes in Step 8. The service needs:
+1. **Run the review service** somewhere your workflow can reach: inside the job itself, as
+   this repo's [own workflow](../.github/workflows/gdpr-review.yml) does, or on a host you
+   run (`uv run uvicorn service.app:app`, with the environment below). The service needs:
    - `OPENROUTER_API_KEY`: the OpenRouter key it spends. **Set a credit limit on this key
      in OpenRouter's dashboard.** That limit is the only spending cap: the service has no
      budget of its own, and anyone with the service token can spend up to it (see

@@ -12,9 +12,8 @@ On a 40-case benchmark the reviewer looks almost perfect. On 300 real merged PRs
 open-source projects, the same prompt with the cheapest model raised mostly false alarms.
 The two other models stayed quiet and agreed on the one real risk.
 
-It runs as a [GitHub Action](action/README.md), as an [MCP tool for Claude
-Code](mcp_server/README.md), and as a service you can [deploy to Cloud
-Run](service/README.md). The recommended config is `v2` with MiMo pro.
+It runs as a [GitHub Action](action/README.md) and as an [MCP tool for Claude
+Code](mcp_server/README.md). The recommended config is `v2` with MiMo pro.
 
 ## Results
 

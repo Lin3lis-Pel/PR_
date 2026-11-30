@@ -66,7 +66,7 @@ async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Fail at startup, not on the first request: no token or an unknown config stops it."""
     settings = app.dependency_overrides.get(get_settings, get_settings)()
     load_config(settings.config)
-    if not logger.handlers:  # uvicorn configures only its own loggers; Cloud Run reads stdout
+    if not logger.handlers:  # uvicorn configures only its own loggers; log to stdout
         handler = logging.StreamHandler(sys.stdout)
         handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
         logger.addHandler(handler)
