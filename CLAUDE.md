@@ -11,7 +11,8 @@ main deliverable**, and the reviewer is what it measures.
 scorer, 3 first 30 cases, 4 v1 baseline, 5 measured improvements, 6 service + GitHub Action,
 7 MCP server, then README charts. Cloud deployment was dropped on 2026-11-30: the service
 runs locally and inside the review workflow only. **On hold** until there are more cases:
-v3 repo context (data map per case; spec in `.scratch/v3/`) and 6.5 learning from PRs.
+v3 repo context (a data map of personal fields per case; its draft spec was deleted on
+2026-11-30, so it would be planned again from scratch) and 6.5 learning from PRs.
 
 - **Benchmark:** final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev / 16 test).
   Best config **v2** (v1 + "one finding per risk"). Test rows, 3 runs: v2 x MiMo pro 100%
