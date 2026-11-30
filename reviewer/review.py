@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from reviewer.configs import ReviewConfig
 from reviewer.diff import number_diff, numbered_file
 from reviewer.llm import LLM, LLMError, Message
+from reviewer.rules import rules_review
 from reviewer.schemas import CallRecord, Category, Finding, Review, Side
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -93,6 +94,8 @@ def review(
     """Review a unified diff. repo_context (the case's context/ folder) is unused before v3."""
     del repo_context  # read only by repo-context configs (v3 and later)
     calls: list[CallRecord] = []
+    if config.pipeline == "rules":
+        return Review(findings=tuple(rules_review(diff)), calls=())
     if config.pipeline == "detect_verify":
         findings = _detect_verify(diff, config, llm, calls)
     else:

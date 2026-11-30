@@ -1,4 +1,4 @@
-"""Named reviewer configs. One module per version; a published config is never edited.
+﻿"""Named reviewer configs. One module per version; a published config is never edited.
 
 A config is the prompt and the pipeline. The model is not part of it: it comes from .env,
 and every results file records which model and provider served the run.
@@ -21,7 +21,8 @@ class ReviewConfig(BaseModel):
     # never by review(): results files keep every finding.
     threshold: float = Field(default=0.0, ge=0.0, le=1.0)
     # single: one call. detect_verify: one detect call, then one verify call per finding.
-    pipeline: Literal["single", "detect_verify"] = "single"
+    # rules: no model call at all (the baseline in reviewer/rules.py; prompt is unused).
+    pipeline: Literal["single", "detect_verify", "rules"] = "single"
     verify_prompt: str | None = None  # prompt set for the verify step (detect_verify only)
 
 

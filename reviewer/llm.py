@@ -184,6 +184,25 @@ def _describe(error: openai.OpenAIError) -> str:
     return f"{prefix}: {error}"
 
 
+# --- None: for configs that make no model call ---------------------------------------
+
+
+class NoLLM:
+    """The LLM for the rules baseline: it is never called, and results record its name."""
+
+    model = "none/rules"
+
+    def complete(
+        self,
+        messages: Sequence[Message],
+        *,
+        schema_name: str,
+        json_schema: Mapping[str, Any],
+        temperature: float,
+    ) -> Completion:
+        raise LLMError("this config makes no model call", fatal=True)
+
+
 # --- Fake -----------------------------------------------------------------------------
 
 

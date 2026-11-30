@@ -23,7 +23,7 @@ from benchmark.results import CaseResult, ResultsFile, Run, save_results
 from benchmark.splits import load_splits
 from reviewer.config import ModelSettings, SettingsError, settings_from_environment
 from reviewer.configs import ReviewConfig, load_config
-from reviewer.llm import LLM, LLMError, OpenRouterLLM
+from reviewer.llm import LLM, LLMError, NoLLM, OpenRouterLLM
 from reviewer.review import ReviewError, review
 
 BENCHMARK_DIR = Path(__file__).parent
@@ -121,6 +121,20 @@ def _review_case(case: Reviewable, config: ReviewConfig, llm: LLM) -> CaseResult
     )
 
 
+def make_llm(
+    config: ReviewConfig, model: str | None, provider: str | None
+) -> tuple[LLM, str, str | None]:
+    """The LLM for a run, and the model and pinned provider to record. A rules config makes
+    no call, so it needs no key or preflight and is recorded as none/rules."""
+    if config.pipeline == "rules":
+        none = NoLLM()
+        return none, none.model, None
+    settings = override_model(settings_from_environment(), model, provider)
+    llm = OpenRouterLLM(settings)
+    llm.preflight()
+    return llm, settings.model, settings.provider
+
+
 def override_model(
     settings: ModelSettings, model: str | None, provider: str | None
 ) -> ModelSettings:
@@ -189,9 +203,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "Commit first, or pass --allow-dirty for a trial run."
             )
         cases = _select_cases(args.split, args.case)
-        settings = override_model(settings_from_environment(), args.model, args.provider)
-        llm = OpenRouterLLM(settings)
-        llm.preflight()
+        llm, model, provider = make_llm(config, args.model, args.provider)
     except (RunnerError, SettingsError, LLMError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
@@ -200,7 +212,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     total = len(cases) * args.runs
     done = 0
     print(
-        f"{config.name} x {settings.model} (provider: {settings.provider or 'any'}) on "
+        f"{config.name} x {model} (provider: {provider or 'any'}) on "
         f"{args.split}: {len(cases)} cases x {args.runs} runs, cap ${args.max_cost:.2f}"
     )
 
@@ -221,8 +233,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     results = ResultsFile(
         config=config.name,
-        model=settings.model,
-        provider=settings.provider,
+        model=model,
+        provider=provider,
         split=args.split if not args.case else f"{args.split}-subset",
         git_commit=commit,
         case_set=case_set_hash(cases),
