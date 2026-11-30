@@ -1,3 +1,12 @@
+fld-fineract-adhoc-moved: field
+fld-fineract-email-read: field
+fld-fineract-loan-handler: field
+fld-fineract-office-log: field
+fld-giftcard-email-kept: field
+fld-saleor-manifest-url-log: field
+fld-saleor-telemetry-setup: field
+fld-saleor-test-only: field
+fld-saleor-thumbnail-filename: field
 neg-001: test
 neg-002: test
 neg-003: test

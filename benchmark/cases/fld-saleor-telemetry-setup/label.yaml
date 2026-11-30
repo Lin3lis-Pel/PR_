@@ -1,0 +1,12 @@
+id: fld-saleor-telemetry-setup
+kind: tricky
+stack: django
+source: adapted
+url: https://github.com/saleor/saleor/pull/19949
+license: BSD-3-Clause
+reviewed: false
+difficulty: hard
+patterns:
+- sdk_client
+- large_pr
+issues: []

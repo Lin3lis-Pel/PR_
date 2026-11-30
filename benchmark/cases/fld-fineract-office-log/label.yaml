@@ -1,0 +1,12 @@
+id: fld-fineract-office-log
+kind: tricky
+stack: spring-boot
+source: adapted
+url: https://github.com/apache/fineract/pull/6821
+license: Apache-2.0
+reviewed: false
+difficulty: hard
+patterns:
+- non_personal
+- exception_message
+issues: []

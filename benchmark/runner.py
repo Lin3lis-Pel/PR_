@@ -177,7 +177,7 @@ def git_state(repo: Path = REPO_ROOT) -> tuple[str | None, bool]:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m benchmark.runner", description=__doc__)
     parser.add_argument("--config", required=True, help="config name in reviewer/configs/")
-    parser.add_argument("--split", required=True, choices=["dev", "test"])
+    parser.add_argument("--split", required=True, choices=["dev", "test", "field"])
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--max-cost", type=float, default=2.0, help="stop at this USD total")

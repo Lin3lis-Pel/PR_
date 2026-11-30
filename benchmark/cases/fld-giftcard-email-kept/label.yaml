@@ -1,0 +1,24 @@
+id: fld-giftcard-email-kept
+kind: positive
+stack: django
+source: adapted
+url: https://github.com/saleor/saleor/pull/19488
+license: BSD-3-Clause
+reviewed: false
+difficulty: hard
+patterns:
+- direct_name
+- quiet_erasure
+- multi_file
+issues:
+- category: PII_STORAGE
+  file: saleor/giftcard/models.py
+  line: 77
+- category: PII_STORAGE
+  file: saleor/giftcard/migrations/0025_giftcard_customer_assignment.py
+  line: 35
+  required: false
+- category: ERASURE_REGRESSION
+  file: saleor/giftcard/utils.py
+  line: 178
+  end_line: 180

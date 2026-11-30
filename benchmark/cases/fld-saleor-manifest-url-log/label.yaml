@@ -1,0 +1,11 @@
+id: fld-saleor-manifest-url-log
+kind: tricky
+stack: django
+source: adapted
+url: https://github.com/saleor/saleor/pull/19448
+license: BSD-3-Clause
+reviewed: false
+difficulty: hard
+patterns:
+- exception_message
+issues: []

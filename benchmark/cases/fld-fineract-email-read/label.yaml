@@ -1,0 +1,11 @@
+id: fld-fineract-email-read
+kind: tricky
+stack: spring-boot
+source: adapted
+url: https://github.com/apache/fineract/pull/7049
+license: Apache-2.0
+reviewed: false
+difficulty: hard
+patterns:
+- direct_name
+issues: []

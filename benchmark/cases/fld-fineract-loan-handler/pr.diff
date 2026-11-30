@@ -1,0 +1,275 @@
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/AbstractLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/AbstractLoanRepaymentScheduleTransactionProcessor.java
+index 8019153ab..69d3aa143 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/AbstractLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/AbstractLoanRepaymentScheduleTransactionProcessor.java
+@@ -286,15 +286,19 @@ public abstract class AbstractLoanRepaymentScheduleTransactionProcessor implemen
+     // abstract interface
+ 
+     /**
+-     * For early/'in advance' repayments.
++     * For early/'in advance' repayments. By default, pays off the installment in the same way as an on-time payment;
++     * subclasses override this when early payments need a different allocation.
+      *
+      * @param transactionMappings
+      *            TODO
+      * @param charges
+      */
+-    protected abstract Money handleTransactionThatIsPaymentInAdvanceOfInstallment(LoanRepaymentScheduleInstallment currentInstallment,
++    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(LoanRepaymentScheduleInstallment currentInstallment,
+             List<LoanRepaymentScheduleInstallment> installments, LoanTransaction loanTransaction, Money paymentInAdvance,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges);
++            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
++        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
++                charges);
++    }
+ 
+     /**
+      * For normal on-time repayments.
+@@ -308,15 +312,19 @@ public abstract class AbstractLoanRepaymentScheduleTransactionProcessor implemen
+             List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges);
+ 
+     /**
+-     * For late repayments, how should components of installment be paid off
++     * For late repayments, how should components of installment be paid off. By default, pays off the installment in
++     * the same way as an on-time payment; subclasses override this when late payments need a different allocation.
+      *
+      * @param transactionMappings
+      *            TODO
+      * @param charges
+      */
+-    protected abstract Money handleTransactionThatIsALateRepaymentOfInstallment(LoanRepaymentScheduleInstallment currentInstallment,
++    protected Money handleTransactionThatIsALateRepaymentOfInstallment(LoanRepaymentScheduleInstallment currentInstallment,
+             List<LoanRepaymentScheduleInstallment> installments, LoanTransaction loanTransaction, Money transactionAmountUnprocessed,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges);
++            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
++        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
++                transactionMappings, charges);
++    }
+ 
+     /**
+      * Invoked when a transaction results in an over-payment of the full loan.
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/CreocoreLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/CreocoreLoanRepaymentScheduleTransactionProcessor.java
+index bcd3af6c3..65bce901c 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/CreocoreLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/CreocoreLoanRepaymentScheduleTransactionProcessor.java
+@@ -64,33 +64,6 @@ public class CreocoreLoanRepaymentScheduleTransactionProcessor extends AbstractL
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For early/'in advance' repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction, final Money paymentInAdvance,
+-            final List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
+-                charges);
+-    }
+-
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, final List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     /**
+      * For normal on-time repayments, pays off interest first, then principal.
+      */
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/EarlyPaymentLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/EarlyPaymentLoanRepaymentScheduleTransactionProcessor.java
+index 8d2d11e07..c0fcc35d8 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/EarlyPaymentLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/EarlyPaymentLoanRepaymentScheduleTransactionProcessor.java
+@@ -115,20 +115,6 @@ public class EarlyPaymentLoanRepaymentScheduleTransactionProcessor extends Abstr
+ 
+     }
+ 
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     /**
+      * For normal on-time repayments, pays off interest first, then principal.
+      */
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/FineractStyleLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/FineractStyleLoanRepaymentScheduleTransactionProcessor.java
+index 371784261..a220d3483 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/FineractStyleLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/FineractStyleLoanRepaymentScheduleTransactionProcessor.java
+@@ -64,31 +64,6 @@ public class FineractStyleLoanRepaymentScheduleTransactionProcessor extends Abst
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For early/'in advance' repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @Override
+-    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction, final Money paymentInAdvance,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
+-                charges);
+-    }
+-
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     /**
+      * For normal on-time repayments, pays off interest first, then principal.
+      */
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/HeavensFamilyLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/HeavensFamilyLoanRepaymentScheduleTransactionProcessor.java
+index 387566efb..d48d758e1 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/HeavensFamilyLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/HeavensFamilyLoanRepaymentScheduleTransactionProcessor.java
+@@ -66,19 +66,6 @@ public class HeavensFamilyLoanRepaymentScheduleTransactionProcessor extends Abst
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     @Override
+     protected boolean isTransactionInAdvanceOfInstallment(final int currentInstallmentIndex,
+             final List<LoanRepaymentScheduleInstallment> installments, final LocalDate transactionDate) {
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
+index d82dc0b29..dd68f32a7 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
+@@ -59,34 +59,6 @@ public class InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionPr
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For early/'in advance' repayments, pay off in the same way as on-time payments, interest first, principal,
+-     * penalties and charges.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction, final Money paymentInAdvance,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
+-                charges);
+-    }
+-
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     /**
+      * For normal on-time repayments, pays off interest first, then principal.
+      */
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
+index 5e46fa0a7..104f45f6e 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor.java
+@@ -59,34 +59,6 @@ public class PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionPr
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For early/'in advance' repayments, pay off in the same way as on-time payments, interest first, principal,
+-     * penalties and charges.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction, final Money paymentInAdvance,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
+-                charges);
+-    }
+-
+-    /**
+-     * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsALateRepaymentOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction,
+-            final Money transactionAmountUnprocessed, List<LoanTransactionToRepaymentScheduleMapping> transactionMappings,
+-            Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, transactionAmountUnprocessed,
+-                transactionMappings, charges);
+-    }
+-
+     /**
+      * For normal on-time repayments, pays off interest first, then principal.
+      */
+diff --git a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/RBILoanRepaymentScheduleTransactionProcessor.java b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/RBILoanRepaymentScheduleTransactionProcessor.java
+index cb53cbfe4..2936439ac 100644
+--- a/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/RBILoanRepaymentScheduleTransactionProcessor.java
++++ b/fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/RBILoanRepaymentScheduleTransactionProcessor.java
+@@ -68,19 +68,6 @@ public class RBILoanRepaymentScheduleTransactionProcessor extends AbstractLoanRe
+         return STRATEGY_NAME;
+     }
+ 
+-    /**
+-     * For early/'in advance' repayments, pays off principal component only.
+-     */
+-    @SuppressWarnings("unused")
+-    @Override
+-    protected Money handleTransactionThatIsPaymentInAdvanceOfInstallment(final LoanRepaymentScheduleInstallment currentInstallment,
+-            final List<LoanRepaymentScheduleInstallment> installments, final LoanTransaction loanTransaction, final Money paymentInAdvance,
+-            List<LoanTransactionToRepaymentScheduleMapping> transactionMappings, Set<LoanCharge> charges) {
+-
+-        return handleTransactionThatIsOnTimePaymentOfInstallment(currentInstallment, loanTransaction, paymentInAdvance, transactionMappings,
+-                charges);
+-    }
+-
+     /**
+      * For late repayments, pay off in the same way as on-time payments, interest first then principal.
+      */

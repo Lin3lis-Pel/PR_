@@ -1,0 +1,11 @@
+id: fld-saleor-test-only
+kind: tricky
+stack: django
+source: adapted
+url: https://github.com/saleor/saleor/pull/19537
+license: BSD-3-Clause
+reviewed: false
+difficulty: hard
+patterns:
+- test_data
+issues: []

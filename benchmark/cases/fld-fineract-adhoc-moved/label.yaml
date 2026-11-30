@@ -1,0 +1,12 @@
+id: fld-fineract-adhoc-moved
+kind: tricky
+stack: spring-boot
+source: adapted
+url: https://github.com/apache/fineract/pull/7028
+license: Apache-2.0
+reviewed: false
+difficulty: hard
+patterns:
+- moved_code
+- large_pr
+issues: []

@@ -1,0 +1,13 @@
+id: fld-fineract-loan-handler
+kind: tricky
+stack: spring-boot
+source: adapted
+url: https://github.com/apache/fineract/pull/7084
+license: Apache-2.0
+reviewed: false
+difficulty: hard
+patterns:
+- non_personal
+- removed_code
+- large_pr
+issues: []

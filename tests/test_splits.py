@@ -27,6 +27,14 @@ def counts(splits: dict[str, Split], ids: list[str]) -> Counter[Split]:
     return Counter(splits[case_id] for case_id in ids)
 
 
+def test_field_cases_go_to_the_field_split_and_leave_dev_test_alone() -> None:
+    regular = [negative(f"n{i}") for i in range(10)]
+    field = [negative("fld-a"), positive("fld-b")]
+    splits = assign_splits(regular + field, existing={}, seed=1)
+    assert splits["fld-a"] == splits["fld-b"] == Split.FIELD
+    assert counts(splits, [c.id for c in regular]) == {Split.TEST: 4, Split.DEV: 6}
+
+
 def test_forty_percent_of_a_stratum_goes_to_test() -> None:
     cases = [negative(f"n{i}") for i in range(10)]
 
