@@ -13,9 +13,10 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 `.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
 7 MCP server → 8 Cloud Run → 9 README + dashboard.
 
-**Current step: 7 (MCP server), built on branch `step-7-mcp`** (spec and tickets:
-`.scratch/step-7/`): one tool, `review_staged`, with `min_confidence` default 0.5. Next: 8
-Cloud Run. **On hold** until there are more cases: v3 repo context (data map per case; spec
+**Current step: 8 (Cloud Run), not started.** Step 7 is done (PR #2, spec and tickets:
+`.scratch/step-7/`): an MCP server with one tool, `review_staged`, `min_confidence` default
+0.5. The same PR made the README lead with one headline number and six charts drawn by
+`benchmark/charts.py`; its headline rests on draft field-test verdicts until the hand check. **On hold** until there are more cases: v3 repo context (data map per case; spec
 in `.scratch/v3/`) and 6.5 learning from PRs. Steps 0-6 are done. Step 6 (spec and
 tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
 reviewed it, found nothing and wrote the job-summary line. A field test
