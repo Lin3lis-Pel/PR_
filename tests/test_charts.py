@@ -1,0 +1,50 @@
+"""The README charts: in step with the results files, valid SVG, and drawn from data alone."""
+
+import json
+import xml.etree.ElementTree as ET
+
+from benchmark import charts
+
+
+def test_charts_are_up_to_date() -> None:
+    assert charts.main(["--check"]) == 0, "run: uv run python -m benchmark.charts"
+
+
+def test_every_chart_is_valid_svg_with_a_title() -> None:
+    data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
+    for name, text in charts.build(data).items():
+        if not name.endswith(".svg"):
+            continue
+        root = ET.fromstring(text)
+        assert root.tag.endswith("svg"), name
+        assert root.find("{http://www.w3.org/2000/svg}title") is not None, name
+
+
+def test_without_field_data_only_the_benchmark_chart_is_drawn() -> None:
+    data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
+    drawn = charts.draw({"benchmark": data["benchmark"], "field": []}, charts.LIGHT)
+    assert list(drawn) == ["prompt-changes"]
+
+
+def test_equal_values_get_one_label() -> None:
+    svg = charts.dumbbell(
+        charts.LIGHT,
+        title="t",
+        subtitle="s",
+        legend=("a", "b"),
+        rows=[("row", 0.5, 0.5, "0.7%", "0.7%")],
+        lo=0.0,
+        hi=1.0,
+        ticks=(0.0, 1.0),
+        fmt=str,
+        note="n",
+    )
+    assert svg.count(">0.7%<") == 1
+
+
+def test_light_and_dark_use_their_own_ink() -> None:
+    data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
+    files = charts.build(data)
+    light, dark = files["prompt-changes-light.svg"], files["prompt-changes-dark.svg"]
+    assert charts.LIGHT.ink in light and charts.LIGHT.ink not in dark
+    assert charts.DARK.ink in dark

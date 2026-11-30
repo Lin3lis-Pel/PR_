@@ -1,0 +1,187 @@
+{
+  "benchmark": [
+    {
+      "split": "dev",
+      "config": "v1",
+      "model": "mimo-v2.6-pro",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9333333333333332,
+        "low": 0.9,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.9393939393939394,
+        "low": 0.8181818181818182,
+        "high": 1.0,
+        "n": [
+          11,
+          10,
+          9
+        ]
+      },
+      "cost_per_pr": 0.00033415005000000003
+    },
+    {
+      "split": "dev",
+      "config": "v2",
+      "model": "mimo-v2.6-pro",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9666666666666667,
+        "low": 0.9,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.9666666666666667,
+        "low": 0.9,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "cost_per_pr": 0.0002888200833333333
+    },
+    {
+      "split": "dev",
+      "config": "v2_1",
+      "model": "mimo-v2.6-pro",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9333333333333332,
+        "low": 0.9,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "precision": {
+        "mean": 0.9333333333333332,
+        "low": 0.9,
+        "high": 1.0,
+        "n": [
+          10
+        ]
+      },
+      "cost_per_pr": 0.00040189790000000005
+    },
+    {
+      "split": "test",
+      "config": "v1",
+      "model": "mimo-v2.6-pro",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9583333333333334,
+        "low": 0.875,
+        "high": 1.0,
+        "n": [
+          8
+        ]
+      },
+      "precision": {
+        "mean": 0.7925925925925926,
+        "low": 0.7777777777777778,
+        "high": 0.8,
+        "n": [
+          9,
+          10
+        ]
+      },
+      "cost_per_pr": 0.0004802220625
+    },
+    {
+      "split": "test",
+      "config": "v2",
+      "model": "mimo-v2.6-flash",
+      "runs": 3,
+      "recall": {
+        "mean": 0.9583333333333334,
+        "low": 0.875,
+        "high": 1.0,
+        "n": [
+          8
+        ]
+      },
+      "precision": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": [
+          8,
+          7
+        ]
+      },
+      "cost_per_pr": 0.00012616228333333333
+    },
+    {
+      "split": "test",
+      "config": "v2",
+      "model": "mimo-v2.6-pro",
+      "runs": 3,
+      "recall": {
+        "mean": 1.0,
+        "low": 1.0,
+        "high": 1.0,
+        "n": [
+          8
+        ]
+      },
+      "precision": {
+        "mean": 0.8888888888888888,
+        "low": 0.8888888888888888,
+        "high": 0.8888888888888888,
+        "n": [
+          9
+        ]
+      },
+      "cost_per_pr": 0.0004692843125
+    }
+  ],
+  "field": [
+    {
+      "model": "mimo-v2.6-flash",
+      "prs": 300,
+      "reviews": 900,
+      "cost": 0.4835705896,
+      "commented_pct": 3.0,
+      "confident_pct": 1.4444444444444444,
+      "real": 2,
+      "borderline": 2,
+      "false_alarm": 8,
+      "unchecked": 0,
+      "cost_per_review": 0.0005373006551111111
+    },
+    {
+      "model": "mimo-v2.6-pro",
+      "prs": 300,
+      "reviews": 300,
+      "cost": 0.4721322624,
+      "commented_pct": 0.6666666666666666,
+      "confident_pct": 0.6666666666666666,
+      "real": 1,
+      "borderline": 1,
+      "false_alarm": 0,
+      "unchecked": 0,
+      "cost_per_review": 0.001573774208
+    },
+    {
+      "model": "muse-ember",
+      "prs": 300,
+      "reviews": 900,
+      "cost": 0.978143956,
+      "commented_pct": 0.3333333333333333,
+      "confident_pct": 0.3333333333333333,
+      "real": 2,
+      "borderline": 2,
+      "false_alarm": 0,
+      "unchecked": 0,
+      "cost_per_review": 0.0010868266177777779
+    }
+  ]
+}

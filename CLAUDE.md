@@ -212,6 +212,7 @@ uv run python -m benchmark.runner --config v1 --split dev --runs 3   # paid: mod
 uv run python -m benchmark.report benchmark/results/<file>.json     # score, all thresholds
 uv run python -m benchmark.report <file> --as-config v1_1  # score as a threshold-only variant
 uv run python -m benchmark.readme       # regenerate the README results table (a test checks it)
+uv run python -m benchmark.charts       # regenerate docs/charts/ (SVG + data.json; a test checks it)
 uv run python -m benchmark.fieldtest collect --name saleor --repo .fieldtest/repos/saleor --url https://github.com/saleor/saleor
 uv run python -m benchmark.fieldtest run --name saleor --runs 3 --model <id> --provider <slug>   # paid
 uv run python -m benchmark.fieldtest report saleor fineract   # .fieldtest/report.md + check.csv
