@@ -257,7 +257,11 @@ def dumbbell(theme: Theme, *, title: str, subtitle: str, legend: tuple[str, str]
         ):
             if value is None:
                 continue
-            if is_right:
+            if is_right and x(value) + 12 + _width(text, 13) > W - 8:
+                # No room to the right: above the dot, ending at the image's edge at most.
+                end = min(x(value) + _width(text, 13) / 2, W - 8)
+                svg.text(end, y - 12, text, color=color, anchor="end")
+            elif is_right:
                 svg.text(x(value) + 12, y + 4, text, color=color)
             else:
                 svg.text(x(value) - 12, y + 4, text, color=color, anchor="end")

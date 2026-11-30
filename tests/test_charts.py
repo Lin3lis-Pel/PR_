@@ -42,6 +42,25 @@ def test_equal_values_get_one_label() -> None:
     assert svg.count(">0.7%<") == 1
 
 
+def test_no_label_runs_past_the_right_edge() -> None:
+    svg = charts.dumbbell(
+        charts.LIGHT,
+        title="t",
+        subtitle="s",
+        legend=("a", "b"),
+        rows=[("row", 1.0, 0.2, "100% on the benchmark", "20%")],
+        lo=0.0,
+        hi=1.0,
+        ticks=(0.0, 1.0),
+        fmt=str,
+        note="n",
+    )
+    for text in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}text"):
+        x, anchor = float(text.get("x", 0)), text.get("text-anchor")
+        right = x if anchor == "end" else x + charts._width(text.text or "", 13)
+        assert right <= charts.W, text.text
+
+
 def test_light_and_dark_use_their_own_ink() -> None:
     data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
     files = charts.build(data)
