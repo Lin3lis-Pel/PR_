@@ -3,8 +3,8 @@
 An AI reviewer that catches personal-data risks in pull requests, with published numbers on
 how often it's right.
 
-**Status:** working. It runs as a GitHub Action and reviews this repo's own PRs. Next: learning
-from PR feedback, then an MCP server for Claude Code. The best config is `v2`.
+**Status:** working. It runs as a GitHub Action, reviews this repo's own PRs, and checks
+staged changes from Claude Code through an MCP server. The best config is `v2`.
 
 ## What it does
 
@@ -233,7 +233,14 @@ and leaves the decision to an engineer. This project differs in three ways:
 
 The reviewer sends the diffs it reviews to [OpenRouter](https://openrouter.ai) and from
 there to the upstream model provider. The GitHub Action's setup docs say what is sent and
-how to keep files out: [action/README.md](action/README.md).
+how to keep files out: [action/README.md](action/README.md). The same holds for the MCP
+server: [mcp_server/README.md](mcp_server/README.md).
+
+## Use it from Claude Code
+
+An MCP server gives Claude Code one tool, `review_staged`: it checks `git diff --cached`
+before you commit, and shows findings at confidence 0.5 or more (the field test showed most
+false alarms sit below that). Setup: [mcp_server/README.md](mcp_server/README.md).
 
 ## This repo reviews its own pull requests
 

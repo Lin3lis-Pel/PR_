@@ -13,7 +13,10 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 `.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
 7 MCP server → 8 Cloud Run → 9 README + dashboard.
 
-**Current step: 6.5 (learning from PRs), not started.** Steps 0-6 are done. Step 6 (spec and
+**Current step: 7 (MCP server), built on branch `step-7-mcp`** (spec and tickets:
+`.scratch/step-7/`): one tool, `review_staged`, with `min_confidence` default 0.5. Next: 8
+Cloud Run. **On hold** until there are more cases: v3 repo context (data map per case; spec
+in `.scratch/v3/`) and 6.5 learning from PRs. Steps 0-6 are done. Step 6 (spec and
 tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
 reviewed it, found nothing and wrote the job-summary line. A field test
 (`benchmark/fieldtest.py`, data in the gitignored `.fieldtest/`) ran v2 on 150 merged PRs each
@@ -184,7 +187,7 @@ reviewer/        the deep module: review(diff, repo_context, *, config, llm) -> 
   prompts/       prompt and checklist text as .md files, not inline strings
 benchmark/       cases/, splits.yaml, NOTES.md, runner.py, report.py, score.py, results/
 service/         FastAPI app for Cloud Run (POST /review)
-mcp_server/      FastMCP server: review_diff, review_staged
+mcp_server/      MCP server (stdio) for Claude Code: review_staged
 action/          GitHub Action that posts one review with inline comments
 docs/            results table, threshold curve, dashboard; adr/ for decisions
 GLOSSARY.md      domain terms (created when the first term is settled)
@@ -194,8 +197,9 @@ GLOSSARY.md      domain terms (created when the first term is settled)
 ## Stack
 
 Python 3.12, uv, Pydantic v2, `openai` SDK (pointed at OpenRouter), python-dotenv, pytest,
-ruff, LangGraph (pipelines only), FastAPI + uvicorn (service). Planned: FastMCP (7), Langfuse
-(optional; left out of Step 6). Deploy: GCP Cloud Run + Secret Manager.
+ruff, LangGraph (pipelines only), FastAPI + uvicorn (service), the official `mcp` SDK 2.x
+(`MCPServer`, formerly FastMCP) for the MCP server. Planned: Langfuse (optional; left out of
+Steps 6 and 7). Deploy: GCP Cloud Run + Secret Manager.
 
 ## Commands
 
@@ -229,17 +233,16 @@ GDPR_REVIEWER_TOKEN=<random> uv run uvicorn service.app:app --reload   # the ser
 ```
 
 The Action (`action/review_pr.py`) is stdlib-only: it runs on the runner's Python and can't
-import `reviewer/`. Its setup docs are `action/README.md`.
+import `reviewer/`. Its setup docs are `action/README.md`. Its `filter_ignored` is public:
+`mcp_server/` imports it, so `ignored_paths` has one implementation.
+
+```
+uv run python -m mcp_server             # the MCP server over stdio (setup: mcp_server/README.md)
+```
 
 The project is not an installed package (`[tool.uv] package = false`): the top-level folders
 run in place, and pytest adds the repo root to the path. Add a runtime dependency in the
 step that first needs it, not before.
-
-Planned, not built yet:
-
-```
-uv run python -m mcp_server                                          # Step 7
-```
 
 ## Code conventions
 
