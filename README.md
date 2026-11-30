@@ -351,3 +351,6 @@ uv run ruff check .
 uv run python -m benchmark.readme   # the results table, from benchmark/results/
 uv run python -m benchmark.charts   # the charts in docs/charts/, from the same files
 ```
+
+To host the review service for other repos, deploy it to Cloud Run:
+[service/README.md](service/README.md) (Dockerfile, Secret Manager, one deploy command).
