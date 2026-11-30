@@ -1,10 +1,68 @@
 # gdpr-reviewer
 
-An AI reviewer that catches personal-data risks in pull requests, with published numbers on
-how often it's right.
+An AI reviewer that flags personal-data risks in pull requests, and a study of how far its
+benchmark numbers can be trusted.
 
-**Status:** working. It runs as a GitHub Action and reviews this repo's own PRs. Next: learning
-from PR feedback, then an MCP server for Claude Code. The best config is `v2`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/headline-dark.svg">
+  <img alt="Headline: of the cheap model's confident findings on 300 real pull requests, few were real risks, although its benchmark precision was 100%." src="docs/charts/headline-light.svg">
+</picture>
+
+On a 40-case benchmark the reviewer looks almost perfect. On 300 real merged PRs from two
+open-source projects, the same prompt and model raised mostly false alarms. This README shows
+both, and what was measured in between.
+
+**Status:** working. It runs as a GitHub Action, reviews this repo's own PRs, and checks
+staged changes from Claude Code through an MCP server. The best config is `v2`.
+
+## At a glance
+
+Every chart answers one question. Numbers come from the committed results files and are
+drawn by `uv run python -m benchmark.charts`, never typed by hand.
+Real-PR verdicts are drafts until the hand check is finished.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/precision-gap-dark.svg">
+  <img alt="Dot chart comparing benchmark precision with the share of confident real-PR findings that were real, for MiMo flash and MiMo pro." src="docs/charts/precision-gap-light.svg">
+</picture>
+
+On the benchmark, flash looked at least as precise as pro. On real PRs it was the noisy one.
+The benchmark has 8 clean test cases, each tricky in a known way; real code is clean in many
+more ways, and almost every real PR is clean.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/field-verdicts-dark.svg">
+  <img alt="Stacked bars of confident real-PR findings per model, split into real risks, borderline cases and false alarms." src="docs/charts/field-verdicts-light.svg">
+</picture>
+
+All the confident false alarms came from MiMo flash, the cheapest model. The other two
+models found the same real risk (customer emails kept in plain text after account deletion,
+in a Saleor gift-card PR) with no false alarms.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/threshold-dark.svg">
+  <img alt="Dot chart of the share of real PRs that got a comment, with no confidence cutoff and with a 0.5 cutoff, per model." src="docs/charts/threshold-light.svg">
+</picture>
+
+Real PRs rarely contain these risks, so a good reviewer is almost always silent. A 0.5
+confidence cutoff halves flash's comments; the MCP tool uses it by default.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/cost-dark.svg">
+  <img alt="Dot chart of the cost per 1,000 reviewed PRs on the benchmark and on real PRs, per model." src="docs/charts/cost-light.svg">
+</picture>
+
+Real diffs are bigger than benchmark cases, so a review costs 3-4 times more than the
+benchmark suggested. It is still a fraction of a cent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/prompt-changes-dark.svg">
+  <img alt="Dot chart of recall and precision on the dev split for prompt versions v1, v2 and v2_1, with the range over three runs." src="docs/charts/prompt-changes-light.svg">
+</picture>
+
+Each change was one named config, measured three times. "One finding per risk" (v2) helped
+a little; a LangGraph verify step (v2_1) did not, so the single call stayed. The ranges
+overlap: with 10 labelled risks, one finding moves recall by 10 points.
 
 ## What it does
 
@@ -150,8 +208,8 @@ What it showed:
 - **Flash is the noisiest model.** Most of the confident false alarms came from it, and its
   three runs disagreed with each other, even at temperature 0.
 - **Low-confidence findings get posted.** `v2` has a confidence threshold of 0, so findings
-  the model scores 0.0-0.3 still become comments. A threshold config is the next measured
-  change.
+  the model scores 0.0-0.3 still become comments. The MCP tool shows only findings at 0.5 or
+  more; a threshold config for the Action is the next measured change.
 - **Real PRs are larger than benchmark cases**, so they cost more per review (see the report).
 
 ### Value
@@ -233,7 +291,14 @@ and leaves the decision to an engineer. This project differs in three ways:
 
 The reviewer sends the diffs it reviews to [OpenRouter](https://openrouter.ai) and from
 there to the upstream model provider. The GitHub Action's setup docs say what is sent and
-how to keep files out: [action/README.md](action/README.md).
+how to keep files out: [action/README.md](action/README.md). The same holds for the MCP
+server: [mcp_server/README.md](mcp_server/README.md).
+
+## Use it from Claude Code
+
+An MCP server gives Claude Code one tool, `review_staged`: it checks `git diff --cached`
+before you commit, and shows findings at confidence 0.5 or more (the field test showed most
+false alarms sit below that). Setup: [mcp_server/README.md](mcp_server/README.md).
 
 ## This repo reviews its own pull requests
 
@@ -256,4 +321,6 @@ test PRs also check that rule live.
 uv sync
 uv run pytest
 uv run ruff check .
+uv run python -m benchmark.readme   # the results table, from benchmark/results/
+uv run python -m benchmark.charts   # the charts in docs/charts/, from the same files
 ```

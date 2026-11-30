@@ -97,19 +97,17 @@ def _review(
     diff = github.get_diff(pr)
     config = github.get_file(inputs.config_file, pr.head_sha)
     try:
-        patterns = [_glob(p) for p in ignored_paths_from_config(config or "")]
+        filtered = filter_ignored(diff, config or "")
     except ConfigError as error:
         raise ConfigError(
             f"{inputs.config_file}: {error}. Nothing was sent, so no ignored file leaves the repo."
         ) from None
 
-    files = _split_files(diff)
-    kept = [chunk for chunk in files if not _is_ignored(chunk, patterns)]
-    if files and not kept:
+    if filtered.ignored and not filtered.diff:
         return _skipped(f"every changed file matches ignored_paths in {inputs.config_file}")
-    if not any(_has_hunk(chunk) for chunk in kept):
+    if not filtered.has_changes:
         return _skipped("the diff has no changed lines (only renames or binary files)")
-    to_send = "".join(kept)
+    to_send = filtered.diff
     size = len(to_send.encode("utf-8"))
     if size > MAX_DIFF_BYTES:
         return _skipped(f"the diff is {size:,} bytes, over the {MAX_DIFF_BYTES:,}-byte limit")
@@ -270,6 +268,32 @@ def _marker(fingerprint: str) -> str:
 
 
 # --- ignored_paths: reading the config, matching files ------------------------------------
+# Public for mcp_server/, which imports this module so there is one implementation.
+
+
+@dataclass(frozen=True)
+class FilteredDiff:
+    diff: str  # the file chunks that match no ignored_paths glob, joined unchanged
+    ignored: tuple[str, ...]  # every path named by a dropped chunk, sorted
+
+    @property
+    def has_changes(self) -> bool:
+        """At least one kept file has a hunk (renames and binary files have none)."""
+        return _has_hunk(self.diff)
+
+
+def filter_ignored(diff: str, config_text: str) -> FilteredDiff:
+    """Drop the files a .gdpr-reviewer.yml's ignored_paths matches. Raises ConfigError when
+    ignored_paths can't be read, so the caller can refuse to send anything."""
+    patterns = [_glob(p) for p in ignored_paths_from_config(config_text)]
+    kept: list[str] = []
+    ignored: set[str] = set()
+    for chunk in _split_files(diff):
+        if _is_ignored(chunk, patterns):
+            ignored |= _paths(chunk)
+        else:
+            kept.append(chunk)
+    return FilteredDiff(diff="".join(kept), ignored=tuple(sorted(ignored)))
 
 
 def ignored_paths_from_config(text: str) -> list[str]:
