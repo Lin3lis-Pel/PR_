@@ -1,1 +1,1 @@
-"""FastAPI wrapper around reviewer for Cloud Run."""
+"""FastAPI wrapper around reviewer: POST /review, run locally or inside the review workflow."""

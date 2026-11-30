@@ -1,8 +1,8 @@
 name: GDPR review
 
 # This repo reviews its own pull requests: the job starts the review service on localhost
-# from this checkout and runs the local Action against it. Until the service is deployed
-# (Step 8), nothing outside the job is needed except the OPENROUTER_API_KEY secret.
+# from this checkout and runs the local Action against it. Nothing outside the job is
+# needed except the OPENROUTER_API_KEY secret.
 #
 # Data transfer: the PR's diff (minus .gdpr-reviewer.yml's ignored_paths) goes to
 # OpenRouter and the upstream model provider (Xiaomi).

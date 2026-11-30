@@ -1,51 +1,40 @@
 # GDPR PR Reviewer
 
 An LLM reviewer that flags personal-data risks in pull requests and publishes benchmark
-numbers on how often it is right. It runs as a GitHub Action (through a Cloud Run service)
-and as an MCP server for Claude Code. This is a portfolio project: **the benchmark is the
+numbers on how often it is right. It runs as a GitHub Action (calling the review service,
+which the workflow starts inside the job) and as an MCP server for Claude Code. This is a portfolio project: **the benchmark is the
 main deliverable**, and the reviewer is what it measures.
 
 ## Status
 
-Greenfield. Build order: 0 prior-art check → 1 skeleton → 2 benchmark format + scorer →
-3 first 30 cases → 4 v1 baseline → 5 measured improvements (5b: threshold, cheap model, v2,
-LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
-`.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
-7 MCP server → 8 Cloud Run → 9 README + dashboard.
+**Done (2026-11-30).** Build order was: 0 prior-art check, 1 skeleton, 2 benchmark format +
+scorer, 3 first 30 cases, 4 v1 baseline, 5 measured improvements, 6 service + GitHub Action,
+7 MCP server, then README charts. Cloud deployment was dropped on 2026-11-30: the service
+runs locally and inside the review workflow only. **On hold** until there are more cases:
+v3 repo context (data map per case; spec in `.scratch/v3/`) and 6.5 learning from PRs.
 
-**Current step: 8 (Cloud Run), built, not deployed.** `Dockerfile` (reviewer/ and service/
-only, non-root) builds and passed a local check (healthz, 401 without token, 422 on a bad
-diff). `service/README.md` is the deploy guide: Secret Manager for the key and token,
-europe-west1, max 2 instances. The deploy itself, the secrets and billing are the user's to
-run. Step 7 is done (PR #2, spec and tickets:
-`.scratch/step-7/`): an MCP server with one tool, `review_staged`, `min_confidence` default
-0.5. The same PR made the README lead with one headline number and charts drawn by
-`benchmark/charts.py`. Since then (2026-11-30): the user hand-checked the 15 confident
-field-test findings (verdicts in the gitignored `check.csv`; all drafts confirmed); v2 dev
-rows were added for `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol` and
-`google/gemini-4-carbon` (all 90-100%, so dev cannot rank them; MiMo pro is 4-25x cheaper);
-and a rules-only baseline `rules_v1` (`reviewer/rules.py`, pipeline `rules`, no model call)
-scores 90% / 69% on dev after one round of tuning on dev, and comments on 11-14% of real PRs.
-Its test row (run on the user's request, 2026-11-30): 50% recall / 80% precision, 25% on
-hard cases, so the dev tuning did not generalise. Its 134 real-PR findings are not
-hand-checked. **On hold** until there are more cases: v3 repo context (data map per case; spec
-in `.scratch/v3/`) and 6.5 learning from PRs. Steps 0-6 are done. Step 6 (spec and
-tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
-reviewed it, found nothing and wrote the job-summary line. A field test
-(`benchmark/fieldtest.py`, data in the gitignored `.fieldtest/`) ran v2 on 150 merged PRs each
-of Saleor and Fineract with flash, pro and `meta/muse-ember`. It found 1 clear real risk, 2
-borderline and several confident false alarms, mostly from flash. Flash was unstable across
-runs and posts findings at confidence 0.0-0.3 (v2's threshold is 0). Real PRs cost
-$0.0004-0.0017 each, not the benchmark's $0.0001. The hand check of each repo's `check.csv`
-is open. The benchmark is final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev
-/ 16 test). Best config: **v2** (v1 + "one finding per risk"). Final rows, 3 runs each, no
-false alarms on clean PRs in any of them: dev (24 cases) v1 x pro recall 93% / precision 94%,
-v2 x pro 97% / 97%, v2_1 x pro 93% / 93%; test (16 cases, run once on 2026-11-26) v1 x pro
-96% / 79%, v2 x pro 100% / 89%, v2 x flash 96% / 100% at $0.0001 per PR. Threshold (v1_1)
-and the LangGraph verify step (v2_1) showed no gain. Open: the Sentry category question on
-pos-logging-005, and the patterns for the 30 easy cases. Plan history:
-`.scratch/step-5/spec.md`. The repo is MIT-licensed. Cases are hand-edited in place (no
-generator in the repo). Update this line when a step is done.
+- **Benchmark:** final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev / 16 test).
+  Best config **v2** (v1 + "one finding per risk"). Test rows, 3 runs: v2 x MiMo pro 100%
+  recall / 89% precision, v2 x flash 96% / 100%, v1 x pro 96% / 79%; no false alarm on a
+  clean PR in any LLM row. Threshold (v1_1) and the LangGraph verify step (v2_1) showed no
+  gain.
+- **Vendor models (dev, v2):** `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol` and
+  `google/gemini-4-carbon` all score 90-100%, so dev cannot rank them; MiMo pro is 4-25x
+  cheaper and stays the default.
+- **Rules baseline** `rules_v1` (`reviewer/rules.py`, pipeline `rules`, no model call): 90% /
+  69% on dev after one round of tuning on dev, 50% / 80% on test (25% on hard cases), and
+  comments on 11-14% of real PRs. Its 134 real-PR findings are not hand-checked.
+- **Field test** (`benchmark/fieldtest.py`, data in the gitignored `.fieldtest/`): v2 on 150
+  merged PRs each of Saleor and Fineract with flash, pro and `meta/muse-ember`. The user
+  hand-checked all 15 confident findings (verdicts in each repo's `check.csv`): one real risk
+  (Saleor gift cards), two borderline, all 8 confident false alarms from flash. Real PRs cost
+  $0.0004-0.0017 each, 3-4x the benchmark.
+- **Wrappers:** the Action reviews this repo's own PRs (v2 x flash, service started inside
+  the job); the MCP server has one tool, `review_staged`, `min_confidence` default 0.5.
+- **README** leads with one headline number and charts drawn by `benchmark/charts.py`.
+- Open, optional: the Sentry category question on pos-logging-005, the patterns for the 30
+  easy cases. Specs and tickets: `.scratch/step-5/` to `.scratch/step-7/`. The repo is
+  MIT-licensed. Cases are hand-edited in place (no generator in the repo).
 
 Domain terms are in `GLOSSARY.md`; decisions are in `docs/adr/`. Read both before changing
 `benchmark/`.
@@ -200,10 +189,10 @@ reviewer/        the deep module: review(diff, repo_context, *, config, llm) -> 
   rules.py       the rules-only baseline (config rules_v1): no model call
   prompts/       prompt and checklist text as .md files, not inline strings
 benchmark/       cases/, splits.yaml, NOTES.md, runner.py, report.py, score.py, results/
-service/         FastAPI app for Cloud Run (POST /review)
+service/         FastAPI app (POST /review), run locally or inside the review workflow
 mcp_server/      MCP server (stdio) for Claude Code: review_staged
 action/          GitHub Action that posts one review with inline comments
-docs/            results table, threshold curve, dashboard; adr/ for decisions
+docs/            charts/ (generated), field-test.md, personal-data policy; adr/ for decisions
 GLOSSARY.md      domain terms (created when the first term is settled)
 .scratch/        tickets and specs (see Skills)
 ```
@@ -212,8 +201,8 @@ GLOSSARY.md      domain terms (created when the first term is settled)
 
 Python 3.12, uv, Pydantic v2, `openai` SDK (pointed at OpenRouter), python-dotenv, pytest,
 ruff, LangGraph (pipelines only), FastAPI + uvicorn (service), the official `mcp` SDK 2.x
-(`MCPServer`, formerly FastMCP) for the MCP server. Planned: Langfuse (optional; left out of
-Steps 6 and 7). Deploy: GCP Cloud Run + Secret Manager.
+(`MCPServer`, formerly FastMCP) for the MCP server. No cloud deployment
+(dropped 2026-11-30) and no Langfuse.
 
 ## Commands
 
