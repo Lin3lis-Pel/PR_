@@ -40,8 +40,8 @@ v3 repo context (a data map of personal fields per case; its draft spec was dele
   and the risk in 3 of 3; v2 x pro silent, missed it. v2_2 x flash: dev 97% / 97%, test 100%
   / 100% (run on the user's request). Cost: on `field`, v2_2 found the gift-card column in
   2 of 3 runs. Best measured config: **v2_2 x flash**; the Action, service and MCP defaults
-  still use v2 until the user decides to switch.
-- **Wrappers:** the Action reviews this repo's own PRs (v2 x flash, service started inside
+  switched to v2_2 on 2026-11-30.
+- **Wrappers:** the Action reviews this repo's own PRs (v2_2 x flash, service started inside
   the job); the MCP server has one tool, `review_staged`, `min_confidence` default 0.5.
 - **README** leads with one headline number and charts drawn by `benchmark/charts.py`.
 - Open, optional: the Sentry category question on pos-logging-005, the patterns for the 30
@@ -241,7 +241,7 @@ at this USD total), `--workers 4`, `--case <id>`
 CI (`.github/workflows/ci.yml`) runs `uv sync --locked`, ruff check, ruff format --check and
 pytest on every push to `main` and every PR. Commit `uv.lock` whenever dependencies change.
 `.github/workflows/gdpr-review.yml` reviews every same-repo PR with the reviewer itself: it
-starts the service on localhost (v2 x flash, repo secret `OPENROUTER_API_KEY`) and runs the
+starts the service on localhost (v2_2 x flash, repo secret `OPENROUTER_API_KEY`) and runs the
 local Action; `.gdpr-reviewer.yml` keeps the benchmark's fake data out of that review.
 
 ```

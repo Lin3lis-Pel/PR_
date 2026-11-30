@@ -38,16 +38,16 @@ def test_healthz_names_the_config_and_model_without_a_token(client: TestClient) 
     response = client.get("/healthz")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "config": "v2", "model": "fake/model"}
+    assert response.json() == {"status": "ok", "config": "v2_2", "model": "fake/model"}
 
 
 # --- settings and startup ---------------------------------------------------------------
 
 
-def test_settings_default_to_v2_and_200_kb() -> None:
+def test_settings_default_to_v2_2_and_200_kb() -> None:
     settings = load_service_settings({"GDPR_REVIEWER_TOKEN": TOKEN})
 
-    assert settings.config == "v2"
+    assert settings.config == "v2_2"
     assert settings.max_diff_bytes == 200_000
     assert settings.token.get_secret_value() == TOKEN
 
@@ -137,7 +137,7 @@ def test_review_returns_the_findings_config_and_model() -> None:
 
     assert response.status_code == 200
     body = response.json()
-    assert body["config"] == "v2"
+    assert body["config"] == "v2_2"
     assert body["model"] == "fake/model"
     assert body["provider"] == "fake"
     assert body["cost_usd"] == 0.0

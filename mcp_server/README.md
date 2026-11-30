@@ -21,7 +21,7 @@ anything is sent. If that file can't be read, nothing is sent.
 
 1. Clone this repo and run `uv sync`.
 2. Put `OPENROUTER_API_KEY`, `GDPR_REVIEWER_MODEL` and `GDPR_REVIEWER_PROVIDER` in its
-   `.env` (see `.env.example`). Optional: `GDPR_REVIEWER_CONFIG` (default `v2`) and
+   `.env` (see `.env.example`). Optional: `GDPR_REVIEWER_CONFIG` (default `v2_2`) and
    `GDPR_REVIEWER_MAX_DIFF_BYTES` (default 200,000).
 3. Register the server with Claude Code (use your clone's absolute path):
 
