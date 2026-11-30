@@ -8,12 +8,14 @@ benchmark numbers can be trusted.
   <img alt="Headline: of the cheap model's confident findings on 300 real pull requests, few were real risks, although its benchmark precision was 100%." src="docs/charts/headline-light.svg">
 </picture>
 
-On a 40-case benchmark the reviewer looks almost perfect. On 300 real merged PRs from two
-open-source projects, the same prompt with the cheapest model raised mostly false alarms.
-The two other models stayed quiet and agreed on the one real risk.
+On a 40-case benchmark the reviewer looks almost perfect. On 300 real merged PRs, the
+cheapest model raised mostly false alarms, and tracing them back found two causes: one run
+that the provider served differently, and patterns the prompt did not rule out. A checklist
+built from those false alarms then removed every false alarm on 150 PRs from a third
+project it had never seen, and caught that project's one real risk in every run.
 
 It runs as a [GitHub Action](action/README.md) and as an [MCP tool for Claude
-Code](mcp_server/README.md). The recommended config is `v2` with MiMo pro.
+Code](mcp_server/README.md). The best measured config is `v2_2` with MiMo flash.
 
 ## Results
 
@@ -30,9 +32,25 @@ many more ways, and almost every real PR is clean, so noise shows up only in the
   <img alt="Stacked bars of confident real-PR findings per model, split into real risks, borderline cases and false alarms." src="docs/charts/field-verdicts-light.svg">
 </picture>
 
-Every confident false alarm came from MiMo flash. The other two models found the same real
-risk, customer emails kept in plain text after account deletion in a Saleor gift-card PR,
-with no false alarms. Each finding was checked by hand.
+Every confident false alarm came from MiMo flash, and all eight came from its third run:
+that run hit no prompt cache, answered in a quarter of the usual length and cost 5-10
+times more, with the same model ID and provider. Re-running the same diffs reproduced none
+of them. A [drift check](benchmark/drift.py) now flags such runs in every report. The other
+two models found the same real risk, customer emails kept in plain text after account
+deletion in a Saleor gift-card PR.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/loop-dark.svg">
+  <img alt="Dot chart for 150 held-out Keycloak PRs: v2_2 has no false alarms per run against 1.7 for v2, and catches the real risk in 3 of 3 runs against 2 of 3." src="docs/charts/loop-light.svg">
+</picture>
+
+Closing the loop. The Saleor and Fineract false alarms became regression cases (the `field`
+split) and six rules in a checklist (`v2_2`): no speculation, tests are not risks,
+companies and files are not people, existing data is not new, erasure means personal data,
+and no finding that says "no risk". Keycloak (Java identity server) was the held-out check,
+never used to write the rules. Recall held: 97% on dev and 100% on test. One cost: on the
+`field` cases, `v2_2` found the gift-card email column in 2 of 3 runs, where `v2` found it
+in all 3.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/threshold-dark.svg">
@@ -162,37 +180,51 @@ are the mean over runs, with min-max when runs differ; `n` is the denominator.
 | dev | v2 | claude-sonnet-5.5 | 3 | 90% (n=10) | 90% (n=10) | 0% (n=14) | 0% (n=24) | $0.00615 | 1.7 s |
 | dev | v2 | gemini-4-carbon | 3 | 100% (n=10) | 100% (n=10) | 0% (n=14) | 0% (n=24) | $0.00719 | 10.5 s |
 | dev | v2 | gpt-6.2-sol | 3 | 100% (n=10) | 97% (91-100%, n=11/10) | 0% (n=14) | 0% (n=24) | $0.00130 | 1.7 s |
+| dev | v2 | mimo-v2.6-flash | 3 | 90% (n=10) | 90% (n=10) | 0% (n=14) | 0% (n=24) | $0.00011 | 3.4 s |
 | dev | v2 | mimo-v2.6-pro | 3 | 97% (90-100%, n=10) | 97% (90-100%, n=10) | 0% (n=14) | 0% (n=24) | $0.00029 | 3.7 s |
 | dev | v2_1 | mimo-v2.6-pro | 3 | 93% (90-100%, n=10) | 93% (90-100%, n=10) | 0% (n=14) | 0% (n=24) | $0.00040 | 5.6 s |
+| dev | v2_2 | mimo-v2.6-flash | 3 | 97% (90-100%, n=10) | 97% (90-100%, n=10) | 0% (n=14) | 0% (n=24) | $0.00011 | 3.3 s |
 | test | rules_v1 | rules | 3 | 50% (n=8) | 80% (n=5) | 0% (n=8) | 0% (n=16) | $0.00000 | 0.0 s |
 | test | v1 | mimo-v2.6-pro | 3 | 96% (88-100%, n=8) | 79% (78-80%, n=9/10) | 0% (n=8) | 0% (n=16) | $0.00048 | 3.2 s |
 | test | v2 | mimo-v2.6-flash | 3 | 96% (88-100%, n=8) | 100% (n=8/7) | 0% (n=8) | 0% (n=16) | $0.00013 | 2.5 s |
 | test | v2 | mimo-v2.6-pro | 3 | 100% (n=8) | 89% (n=9) | 0% (n=8) | 0% (n=16) | $0.00047 | 3.8 s |
+| test | v2_2 | mimo-v2.6-flash | 3 | 100% (n=8) | 100% (n=8) | 0% (n=8) | 0% (n=16) | $0.00010 | 4.1 s |
+| field | v2 | mimo-v2.6-flash | 3 | 50% (n=2) | 100% (n=1) | 0% (n=8) | 0% (n=9) | $0.00044 | 7.4 s |
+| field | v2 | mimo-v2.6-pro | 3 | 50% (n=2) | 100% (n=1) | 0% (n=8) | 0% (n=9) | $0.00155 | 5.4 s |
+| field | v2_2 | mimo-v2.6-flash | 3 | 33% (0-50%, n=2) | 67% (0-100%, n=1) | 0% (n=8) | 0% (n=9) | $0.00040 | 2.8 s |
 <!-- results:end -->
 
 `v1` is the baseline prompt, `v2` adds "one finding per risk", `v2_1` adds a verify step,
-`rules_v1` is the no-model baseline. Every model is pinned to one provider at temperature 0.
+`v2_2` adds the false-alarm checklist, `rules_v1` is the no-model baseline. The `field`
+split holds 9 cases adapted from the field test (one real risk, eight former false alarms),
+scored on its own so the dev and test numbers stay comparable. Every model is pinned to one
+provider at temperature 0.
 
-## Field test: 300 real merged PRs
+## Field test: 450 real merged PRs
 
 `v2` reviewed 150 recent merged PRs each from [Saleor](https://github.com/saleor/saleor)
 (Django e-commerce, BSD) and [Apache Fineract](https://github.com/apache/fineract) (Spring
-Boot banking, Apache 2.0), skipping bot, docs-only and over-200 KB PRs. Real PRs have no
-labels, so every confident finding was checked by hand. Full report:
+Boot banking, Apache 2.0). Their false alarms shaped `v2_2`, which was then checked on 150
+PRs from [Keycloak](https://github.com/keycloak/keycloak) (Java identity server, Apache
+2.0), held out. Bot, docs-only and over-200 KB PRs are skipped. Real PRs have no labels, so
+every confident finding was checked by hand. Full report:
 [docs/field-test.md](docs/field-test.md).
 
 <!-- fieldtest:start (generated by `uv run python -m benchmark.fieldtest report saleor fineract --publish`; do not edit) -->
-| Repo | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at confidence 0.5+ | Confident risks: real / borderline / false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| saleor | rules | 1 | 150 | 150 | 10.7% | 10.7% | 1 / 0 / 0 / 43 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
-| saleor | muse-ember | 3 | 150 | 450 | 0.7% (0.0-1.3) | 0.7% (0.0-1.3) | 2 / 2 / 0 | 99% | 0 | $0.00094 | 1.6 s / 5.1 s |
-| saleor | mimo-v2.6-flash | 3 | 150 | 450 | 3.3% (0.7-8.0) | 1.6% (0.7-3.3) | 2 / 0 / 4 | 92% | 0 | $0.00042 | 1.9 s / 7.5 s |
-| saleor | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 1 / 0 / 0 | n/a | 0 | $0.00150 | 4.2 s / 12.9 s |
-| fineract | rules | 1 | 150 | 150 | 14.0% | 14.0% | 0 / 0 / 0 / 91 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
-| fineract | muse-ember | 3 | 150 | 450 | 0.0% (0.0-0.0) | 0.0% (0.0-0.0) | 0 / 0 / 0 | 100% | 0 | $0.00124 | 1.8 s / 5.2 s |
-| fineract | mimo-v2.6-flash | 3 | 150 | 450 | 2.7% (1.3-4.7) | 1.3% (0.7-2.7) | 0 / 2 / 4 | 93% | 0 | $0.00065 | 2.0 s / 8.1 s |
-| fineract | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 0 / 1 / 0 | n/a | 0 | $0.00165 | 3.9 s / 10.4 s |
-| **Total** | 4 models | | **300** | **2,400** | | | | | **0** | $1.93 in all | |
+| Repo | Config | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at confidence 0.5+ | Confident risks: real / borderline / false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| saleor | rules_v1 | rules | 1 | 150 | 150 | 10.7% | 10.7% | 1 / 0 / 0 / 43 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
+| saleor | v2 | muse-ember | 3 | 150 | 450 | 0.7% (0.0-1.3) | 0.7% (0.0-1.3) | 2 / 2 / 0 | 99% | 0 | $0.00094 | 1.6 s / 5.1 s |
+| saleor | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 3.3% (0.7-8.0) | 1.6% (0.7-3.3) | 2 / 0 / 4 | 92% | 0 | $0.00042 | 1.9 s / 7.5 s |
+| saleor | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 1 / 0 / 0 | n/a | 0 | $0.00150 | 4.2 s / 12.9 s |
+| fineract | rules_v1 | rules | 1 | 150 | 150 | 14.0% | 14.0% | 0 / 0 / 0 / 91 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
+| fineract | v2 | muse-ember | 3 | 150 | 450 | 0.0% (0.0-0.0) | 0.0% (0.0-0.0) | 0 / 0 / 0 | 100% | 0 | $0.00124 | 1.8 s / 5.2 s |
+| fineract | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 2.7% (1.3-4.7) | 1.3% (0.7-2.7) | 0 / 2 / 4 | 93% | 0 | $0.00065 | 2.0 s / 8.1 s |
+| fineract | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 0 / 1 / 0 | n/a | 0 | $0.00165 | 3.9 s / 10.4 s |
+| keycloak | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 1.8% (0.7-2.7) | 1.3% (0.7-2.0) | 1 / 0 / 4 | 96% | 0 | $0.00044 | 3.3 s / 11.8 s |
+| keycloak | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.0% | 0.0% | 0 / 0 / 0 | n/a | 0 | $0.00354 | 3.9 s / 12.3 s |
+| keycloak | v2_2 | mimo-v2.6-flash | 3 | 150 | 450 | 0.7% (0.7-0.7) | 0.7% (0.7-0.7) | 1 / 0 / 0 | 100% | 0 | $0.00042 | 2.1 s / 6.6 s |
+| **Total** | 3 configs | 4 models | | **450** | **3,450** | | | | | **0** | $2.85 in all | |
 <!-- fieldtest:end -->
 
 | PR | What was flagged | Flagged by | Verdict |
@@ -200,8 +232,10 @@ labels, so every confident finding was checked by hand. Full report:
 | [saleor#19488](https://github.com/saleor/saleor/pull/19488) Gift card APIs | A new `assigned_to_email` column stores customer emails in plain text, and deleting a user keeps them | flash, pro, Muse Ember | real |
 | [saleor#19833](https://github.com/saleor/saleor/pull/19833) Webhooks on account confirmation | The whole user object, with email and name, goes out in webhooks | Muse Ember | borderline: existing webhook system |
 | [fineract#6894](https://github.com/apache/fineract/pull/6894) Readable import row errors | A failed Excel cell, possibly a birth date, is written to the error log | flash, pro | borderline |
-| [saleor#19949](https://github.com/saleor/saleor/pull/19949), [#19448](https://github.com/saleor/saleor/pull/19448), [#19678](https://github.com/saleor/saleor/pull/19678), [#19537](https://github.com/saleor/saleor/pull/19537) | Tracing setup, a URL in a logged error, image file names, a test file | flash | false alarms |
-| [fineract#6821](https://github.com/apache/fineract/pull/6821), [#7028](https://github.com/apache/fineract/pull/7028), [#7049](https://github.com/apache/fineract/pull/7049), [#7084](https://github.com/apache/fineract/pull/7084) | An office name in a log, moved code, a read query, loan payment logic | flash | false alarms |
+| [saleor#19949](https://github.com/saleor/saleor/pull/19949), [#19448](https://github.com/saleor/saleor/pull/19448), [#19678](https://github.com/saleor/saleor/pull/19678), [#19537](https://github.com/saleor/saleor/pull/19537) | Tracing setup, a URL in a logged error, image file names, a test file | flash (one drifted run) | false alarms |
+| [fineract#6821](https://github.com/apache/fineract/pull/6821), [#7028](https://github.com/apache/fineract/pull/7028), [#7049](https://github.com/apache/fineract/pull/7049), [#7084](https://github.com/apache/fineract/pull/7084) | An office name in a log, moved code, a read query, loan payment logic | flash (one drifted run) | false alarms |
+| [keycloak#1265](https://github.com/keycloak/keycloak/pull/1265) Stateless token username fallback | A new warning log writes the user's username | flash v2 (2 of 3 runs), v2_2 (3 of 3) | real |
+| [keycloak#55189](https://github.com/keycloak/keycloak/pull/55189), [#54853](https://github.com/keycloak/keycloak/pull/54853), [#51235](https://github.com/keycloak/keycloak/pull/51235) | A CI runner's own IP, a locale setting, a client-metadata parse error | flash v2 only | false alarms |
 
 "Confident" means confidence 0.5 or more; one risk flagged at two lines counts twice. "Runs
 agree" is the share of PRs where every run made the same call at temperature 0. A flagged

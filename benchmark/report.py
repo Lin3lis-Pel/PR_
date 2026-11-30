@@ -11,6 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from benchmark.cases import Case, Kind, case_set_hash, load_cases
+from benchmark.drift import drift_lines
 from benchmark.results import ResultsFile, load_results
 from benchmark.score import Ratio, Spread, ThresholdReport, score
 from reviewer.configs import ReviewConfig, load_config
@@ -137,6 +138,7 @@ def format_report(
         f"Optional issues: {base.optional_issues}, flagged "
         f"{format_spread(base.optional_flagged, percent=False)} per run",
     ]
+    lines += ["", "## Serving (drift check)", "", *drift_lines(results)]
     lines += ["", *_by_group(base, cases)]
     lines += ["", *_per_case(base)]
     return "\n".join(lines) + "\n"

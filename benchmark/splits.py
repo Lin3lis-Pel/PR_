@@ -2,6 +2,10 @@
 
 Run `uv run python -m benchmark.splits` after adding cases. Existing assignments in
 benchmark/splits.yaml never change; only new cases are assigned.
+
+Cases whose id starts with `fld-` are field cases: adapted from findings on real PRs (the
+field test) and kept as their own regression set, the `field` split. They take no part in
+the dev/test balance, so adding them never changes the dev or test case sets.
 """
 
 import math
@@ -20,9 +24,13 @@ TEST_FRACTION = 0.4
 BENCHMARK_DIR = Path(__file__).parent
 
 
+FIELD_PREFIX = "fld-"
+
+
 class Split(StrEnum):
     DEV = "dev"
     TEST = "test"
+    FIELD = "field"
 
 
 def assign_splits(
@@ -34,7 +42,10 @@ def assign_splits(
     splits = dict(existing)
     strata: defaultdict[str, list[Case]] = defaultdict(list)
     for case in cases:
-        strata[_stratum(case)].append(case)
+        if case.id.startswith(FIELD_PREFIX):
+            splits.setdefault(case.id, Split.FIELD)
+        else:
+            strata[_stratum(case)].append(case)
 
     for stratum, members in sorted(strata.items()):
         target_test = math.floor(len(members) * test_fraction + 0.5)

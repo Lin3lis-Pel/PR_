@@ -30,6 +30,17 @@ v3 repo context (a data map of personal fields per case; its draft spec was dele
   hand-checked all 15 confident findings (verdicts in each repo's `check.csv`): one real risk
   (Saleor gift cards), two borderline, all 8 confident false alarms from flash. Real PRs cost
   $0.0004-0.0017 each, 3-4x the benchmark.
+- **Closing the loop (2026-11-30):** all 8 flash false alarms came from run 3, which the
+  provider served differently (0 cached tokens, median 7 output tokens, 5-10x cost); re-runs
+  reproduce none. `benchmark/drift.py` now flags such runs in both reports. The field
+  findings became a third split, `field` (ids `fld-*`, 9 reviewed cases, outside dev/test),
+  and `v2_2` = v2 + a six-rule false-alarm checklist written only from Saleor/Fineract. Held
+  out on 150 Keycloak PRs (user's verdicts in its `check.csv`): v2 x flash 1.7 false alarms
+  per run and the one real risk (keycloak#1265) in 2 of 3 runs; v2_2 x flash 0 false alarms
+  and the risk in 3 of 3; v2 x pro silent, missed it. v2_2 x flash: dev 97% / 97%, test 100%
+  / 100% (run on the user's request). Cost: on `field`, v2_2 found the gift-card column in
+  2 of 3 runs. Best measured config: **v2_2 x flash**; the Action, service and MCP defaults
+  still use v2 until the user decides to switch.
 - **Wrappers:** the Action reviews this repo's own PRs (v2 x flash, service started inside
   the job); the MCP server has one tool, `review_staged`, `min_confidence` default 0.5.
 - **README** leads with one headline number and charts drawn by `benchmark/charts.py`.

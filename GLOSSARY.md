@@ -27,9 +27,15 @@ A negative or tricky case. False alarms are measured on these.
 _Avoid_: safe PR, negative case (when tricky cases are included)
 
 **Split**:
-Whether a case belongs to dev (used while improving the reviewer) or test (held out, run
-only for a version's final numbers).
+Whether a case belongs to dev (used while improving the reviewer), test (held out, run
+only for a version's final numbers) or field (cases adapted from hand-checked findings on
+real PRs, ids `fld-*`, scored on their own as a regression set).
 _Avoid_: fold, partition
+
+**Serving drift**:
+A run whose answers look unlike the other runs of the same config x model, although the
+model ID and pinned provider are the same: in practice, a median answer length 2x off the
+typical run's. Flagged by `benchmark/drift.py`; its findings are not trusted until re-run.
 
 **Config**:
 A frozen, named version of the reviewer's prompt and pipeline (v1, v2, v3-cheap). It does

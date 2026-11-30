@@ -1,0 +1,12 @@
+id: fld-saleor-thumbnail-filename
+kind: tricky
+stack: django
+source: adapted
+url: https://github.com/saleor/saleor/pull/19678
+license: BSD-3-Clause
+reviewed: true
+difficulty: hard
+patterns:
+- non_personal
+- large_pr
+issues: []

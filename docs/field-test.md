@@ -13,17 +13,20 @@ check, not a statement about the projects: a flagged change may be a deliberate 
 
 ## Overview
 
-| Repo | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at confidence 0.5+ | Confident risks: real / borderline / false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| saleor | rules | 1 | 150 | 150 | 10.7% | 10.7% | 1 / 0 / 0 / 43 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
-| saleor | muse-ember | 3 | 150 | 450 | 0.7% (0.0-1.3) | 0.7% (0.0-1.3) | 2 / 2 / 0 | 99% | 0 | $0.00094 | 1.6 s / 5.1 s |
-| saleor | mimo-v2.6-flash | 3 | 150 | 450 | 3.3% (0.7-8.0) | 1.6% (0.7-3.3) | 2 / 0 / 4 | 92% | 0 | $0.00042 | 1.9 s / 7.5 s |
-| saleor | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 1 / 0 / 0 | n/a | 0 | $0.00150 | 4.2 s / 12.9 s |
-| fineract | rules | 1 | 150 | 150 | 14.0% | 14.0% | 0 / 0 / 0 / 91 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
-| fineract | muse-ember | 3 | 150 | 450 | 0.0% (0.0-0.0) | 0.0% (0.0-0.0) | 0 / 0 / 0 | 100% | 0 | $0.00124 | 1.8 s / 5.2 s |
-| fineract | mimo-v2.6-flash | 3 | 150 | 450 | 2.7% (1.3-4.7) | 1.3% (0.7-2.7) | 0 / 2 / 4 | 93% | 0 | $0.00065 | 2.0 s / 8.1 s |
-| fineract | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 0 / 1 / 0 | n/a | 0 | $0.00165 | 3.9 s / 10.4 s |
-| **Total** | 4 models | | **300** | **2,400** | | | | | **0** | $1.93 in all | |
+| Repo | Config | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at confidence 0.5+ | Confident risks: real / borderline / false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| saleor | rules_v1 | rules | 1 | 150 | 150 | 10.7% | 10.7% | 1 / 0 / 0 / 43 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
+| saleor | v2 | muse-ember | 3 | 150 | 450 | 0.7% (0.0-1.3) | 0.7% (0.0-1.3) | 2 / 2 / 0 | 99% | 0 | $0.00094 | 1.6 s / 5.1 s |
+| saleor | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 3.3% (0.7-8.0) | 1.6% (0.7-3.3) | 2 / 0 / 4 | 92% | 0 | $0.00042 | 1.9 s / 7.5 s |
+| saleor | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 1 / 0 / 0 | n/a | 0 | $0.00150 | 4.2 s / 12.9 s |
+| fineract | rules_v1 | rules | 1 | 150 | 150 | 14.0% | 14.0% | 0 / 0 / 0 / 91 unchecked | n/a | 0 | $0.00000 | n/a s / n/a s |
+| fineract | v2 | muse-ember | 3 | 150 | 450 | 0.0% (0.0-0.0) | 0.0% (0.0-0.0) | 0 / 0 / 0 | 100% | 0 | $0.00124 | 1.8 s / 5.2 s |
+| fineract | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 2.7% (1.3-4.7) | 1.3% (0.7-2.7) | 0 / 2 / 4 | 93% | 0 | $0.00065 | 2.0 s / 8.1 s |
+| fineract | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.7% | 0.7% | 0 / 1 / 0 | n/a | 0 | $0.00165 | 3.9 s / 10.4 s |
+| keycloak | v2 | mimo-v2.6-flash | 3 | 150 | 450 | 1.8% (0.7-2.7) | 1.3% (0.7-2.0) | 1 / 0 / 4 | 96% | 0 | $0.00044 | 3.3 s / 11.8 s |
+| keycloak | v2 | mimo-v2.6-pro | 1 | 150 | 150 | 0.0% | 0.0% | 0 / 0 / 0 | n/a | 0 | $0.00354 | 3.9 s / 12.3 s |
+| keycloak | v2_2 | mimo-v2.6-flash | 3 | 150 | 450 | 0.7% (0.7-0.7) | 0.7% (0.7-0.7) | 1 / 0 / 0 | 100% | 0 | $0.00042 | 2.1 s / 6.6 s |
+| **Total** | 3 configs | 4 models | | **450** | **3,450** | | | | | **0** | $2.85 in all | |
 
 
 ## saleor (https://github.com/saleor/saleor)
@@ -46,6 +49,11 @@ Reviewed diff size p50 / p95: 9,438 / 81,096 bytes.
 | Prompt tokens served from cache | n/a |
 | Calls (incl. retries) per review | 0.00 |
 | Serving providers |  |
+
+Serving, per run (drift check):
+
+- run 1: 0 calls, median 0 output tokens, 0% of prompt tokens cached, $0.0000
+- Drift check needs 3 runs; this file has 1.
 | Latency by diff size | < 5k tokens: p50 n/a s (n=0), 5k-20k tokens: p50 n/a s (n=0), > 20k tokens: p50 n/a s (n=0) |
 
 ### v2 x muse-ember (3 runs, n=150 PRs)
@@ -65,6 +73,12 @@ Reviewed diff size p50 / p95: 9,438 / 81,096 bytes.
 | Serving providers | Meta 450 |
 | PRs where every run agrees (comment or silence) | 98.7% (n=150) |
 | Distinct findings seen in every run | 0.0% (n=4) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 445 output tokens, 7% of prompt tokens cached, $0.1702
+- run 2: 150 calls, median 440 output tokens, 23% of prompt tokens cached, $0.1474
+- run 3: 150 calls, median 458 output tokens, 58% of prompt tokens cached, $0.1042
 | Latency by diff size | < 5k tokens: p50 1.4 s (n=228), 5k-20k tokens: p50 1.9 s (n=177), > 20k tokens: p50 2.5 s (n=45) |
 
 ### v2 x mimo-v2.6-flash (3 runs, n=150 PRs)
@@ -84,6 +98,13 @@ Reviewed diff size p50 / p95: 9,438 / 81,096 bytes.
 | Serving providers | Xiaomi 450 |
 | PRs where every run agrees (comment or silence) | 92.0% (n=150) |
 | Distinct findings seen in every run | 0.0% (n=17) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 31 output tokens, 98% of prompt tokens cached, $0.0124
+- run 2: 150 calls, median 28 output tokens, 89% of prompt tokens cached, $0.0297
+- run 3: 150 calls, median 7 output tokens, 29% of prompt tokens cached, $0.1487
+- **Serving drift in run 3:** its median answer length is at least 2x off the other runs'. Treat its findings with care, and re-run before drawing conclusions from it.
 | Latency by diff size | < 5k tokens: p50 1.5 s (n=222), 5k-20k tokens: p50 2.2 s (n=168), > 20k tokens: p50 3.3 s (n=60) |
 
 ### v2 x mimo-v2.6-pro (1 run, n=150 PRs)
@@ -101,6 +122,11 @@ Reviewed diff size p50 / p95: 9,438 / 81,096 bytes.
 | Prompt tokens served from cache | 68.3% |
 | Calls (incl. retries) per review | 1.00 |
 | Serving providers | Xiaomi 150 |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 50 output tokens, 68% of prompt tokens cached, $0.2249
+- Drift check needs 3 runs; this file has 1.
 | Latency by diff size | < 5k tokens: p50 4.2 s (n=74), 5k-20k tokens: p50 4.0 s (n=56), > 20k tokens: p50 5.1 s (n=20) |
 
 **Agreement between rows**
@@ -191,6 +217,11 @@ Reviewed diff size p50 / p95: 21,589 / 158,434 bytes.
 | Prompt tokens served from cache | n/a |
 | Calls (incl. retries) per review | 0.00 |
 | Serving providers |  |
+
+Serving, per run (drift check):
+
+- run 1: 0 calls, median 0 output tokens, 0% of prompt tokens cached, $0.0000
+- Drift check needs 3 runs; this file has 1.
 | Latency by diff size | < 5k tokens: p50 n/a s (n=0), 5k-20k tokens: p50 n/a s (n=0), > 20k tokens: p50 n/a s (n=0) |
 
 ### v2 x muse-ember (3 runs, n=150 PRs)
@@ -210,6 +241,12 @@ Reviewed diff size p50 / p95: 21,589 / 158,434 bytes.
 | Serving providers | Meta 450 |
 | PRs where every run agrees (comment or silence) | 100.0% (n=150) |
 | Distinct findings seen in every run | n/a (n=0) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 501 output tokens, 5% of prompt tokens cached, $0.2301
+- run 2: 150 calls, median 500 output tokens, 29% of prompt tokens cached, $0.1892
+- run 3: 150 calls, median 516 output tokens, 57% of prompt tokens cached, $0.1370
 | Latency by diff size | < 5k tokens: p50 1.4 s (n=159), 5k-20k tokens: p50 1.9 s (n=207), > 20k tokens: p50 3.3 s (n=84) |
 
 ### v2 x mimo-v2.6-flash (3 runs, n=150 PRs)
@@ -229,6 +266,13 @@ Reviewed diff size p50 / p95: 21,589 / 158,434 bytes.
 | Serving providers | Xiaomi 453 |
 | PRs where every run agrees (comment or silence) | 92.7% (n=150) |
 | Distinct findings seen in every run | 0.0% (n=13) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 46 output tokens, 98% of prompt tokens cached, $0.0164
+- run 2: 150 calls, median 34 output tokens, 77% of prompt tokens cached, $0.0731
+- run 3: 150 calls, median 7 output tokens, 30% of prompt tokens cached, $0.2027
+- **Serving drift in run 3:** its median answer length is at least 2x off the other runs'. Treat its findings with care, and re-run before drawing conclusions from it.
 | Latency by diff size | < 5k tokens: p50 1.4 s (n=153), 5k-20k tokens: p50 2.1 s (n=207), > 20k tokens: p50 4.1 s (n=90) |
 
 ### v2 x mimo-v2.6-pro (1 run, n=150 PRs)
@@ -246,6 +290,11 @@ Reviewed diff size p50 / p95: 21,589 / 158,434 bytes.
 | Prompt tokens served from cache | 75.3% |
 | Calls (incl. retries) per review | 1.00 |
 | Serving providers | Xiaomi 150 |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 72 output tokens, 75% of prompt tokens cached, $0.2472
+- Drift check needs 3 runs; this file has 1.
 | Latency by diff size | < 5k tokens: p50 4.5 s (n=51), 5k-20k tokens: p50 2.9 s (n=69), > 20k tokens: p50 6.5 s (n=30) |
 
 **Agreement between rows**
@@ -360,4 +409,99 @@ Reviewed diff size p50 / p95: 21,589 / 158,434 bytes.
 | [#7092](https://github.com/apache/fineract/pull/7092) FINERACT-3270: Migrate retrieveOneTemplate in EmailCampaignReadPlat... | `EmailCampaignReadPlatformServiceImpl.java:179` | THIRD_PARTY_TRANSFER | 0.60 | rules 1/1 | An added outgoing HTTP or SDK call sits next to personal-data fields. | not checked |
 
 7 more findings scored below 0.5; they are in `.fieldtest/fineract/check.csv`. `v2` would still post them, because its threshold is 0.
+
+## keycloak (https://github.com/keycloak/keycloak)
+
+Scanned 469 first-parent commits; reviewed 150 PRs. Skipped: not a PR merge 300, docs, translations or lockfiles only 15, over the 200,000-byte limit 2, bot PR 1, empty diff 1.
+Reviewed diff size p50 / p95: 8,179 / 107,531 bytes.
+
+### v2 x mimo-v2.6-flash (3 runs, n=150 PRs)
+
+| Measure | Value |
+|---|---|
+| PRs with at least one finding | 1.8% (0.7-2.7) |
+| Findings per PR | 0.02 (0.01-0.03) |
+| Error rate (no valid answer) | 0.0% (0.0-0.0) |
+| Findings by category (all runs) | PII_LOGGING 4, PII_STORAGE 3, THIRD_PARTY_TRANSFER 2 |
+| Cost, total | $0.1972 (reported 450) |
+| Cost per PR review | 0.00044 |
+| Latency per review, p50 / p95 (s) | 3.3 / 11.8 |
+| Input tokens per call, p50 / p95 / max | 3989 / 34914 / 76664 |
+| Prompt tokens served from cache | 67.7% |
+| Calls (incl. retries) per review | 1.00 |
+| Serving providers | Xiaomi 450 |
+| PRs where every run agrees (comment or silence) | 96.0% (n=150) |
+| Distinct findings seen in every run | 0.0% (n=7) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 39 output tokens, 9% of prompt tokens cached, $0.1710
+- run 2: 150 calls, median 37 output tokens, 97% of prompt tokens cached, $0.0123
+- run 3: 150 calls, median 39 output tokens, 97% of prompt tokens cached, $0.0140
+| Latency by diff size | < 5k tokens: p50 2.8 s (n=261), 5k-20k tokens: p50 3.9 s (n=144), > 20k tokens: p50 6.2 s (n=45) |
+
+### v2 x mimo-v2.6-pro (1 run, n=150 PRs)
+
+| Measure | Value |
+|---|---|
+| PRs with at least one finding | 0.0% |
+| Findings per PR | 0.00 |
+| Error rate (no valid answer) | 0.0% |
+| Findings by category (all runs) | none |
+| Cost, total | $0.5310 (reported 150) |
+| Cost per PR review | 0.00354 |
+| Latency per review, p50 / p95 (s) | 3.9 / 12.3 |
+| Input tokens per call, p50 / p95 / max | 3989 / 34914 / 76664 |
+| Prompt tokens served from cache | 9.2% |
+| Calls (incl. retries) per review | 1.00 |
+| Serving providers | Xiaomi 150 |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 55 output tokens, 9% of prompt tokens cached, $0.5310
+- Drift check needs 3 runs; this file has 1.
+| Latency by diff size | < 5k tokens: p50 3.3 s (n=87), 5k-20k tokens: p50 4.3 s (n=48), > 20k tokens: p50 6.0 s (n=15) |
+
+### v2_2 x mimo-v2.6-flash (3 runs, n=150 PRs)
+
+| Measure | Value |
+|---|---|
+| PRs with at least one finding | 0.7% (0.7-0.7) |
+| Findings per PR | 0.01 (0.01-0.01) |
+| Error rate (no valid answer) | 0.0% (0.0-0.0) |
+| Findings by category (all runs) | PII_LOGGING 3 |
+| Cost, total | $0.1875 (reported 452) |
+| Cost per PR review | 0.00042 |
+| Latency per review, p50 / p95 (s) | 2.1 / 6.6 |
+| Input tokens per call, p50 / p95 / max | 4287 / 35212 / 76962 |
+| Prompt tokens served from cache | 70.4% |
+| Calls (incl. retries) per review | 1.00 |
+| Serving providers | Xiaomi 452 |
+| PRs where every run agrees (comment or silence) | 100.0% (n=150) |
+| Distinct findings seen in every run | 100.0% (n=1) |
+
+Serving, per run (drift check):
+
+- run 1: 150 calls, median 38 output tokens, 15% of prompt tokens cached, $0.1639
+- run 2: 150 calls, median 39 output tokens, 99% of prompt tokens cached, $0.0094
+- run 3: 150 calls, median 36 output tokens, 98% of prompt tokens cached, $0.0125
+| Latency by diff size | < 5k tokens: p50 1.6 s (n=255), 5k-20k tokens: p50 2.7 s (n=150), > 20k tokens: p50 3.5 s (n=45) |
+
+**Agreement between rows**
+
+- v2 x mimo-v2.6-flash vs v2 x mimo-v2.6-pro (first run, n=150 PRs): both comment on 0, only mimo-v2.6-flash on 1, only mimo-v2.6-pro on 0, both silent on 149.
+- v2 x mimo-v2.6-flash vs v2_2 x mimo-v2.6-flash (first run, n=150 PRs): both comment on 0, only mimo-v2.6-flash on 1, only mimo-v2.6-flash on 1, both silent on 148.
+- v2 x mimo-v2.6-pro vs v2_2 x mimo-v2.6-flash (first run, n=150 PRs): both comment on 0, only mimo-v2.6-pro on 0, only mimo-v2.6-flash on 1, both silent on 149.
+
+### Findings at confidence 0.5 or more (5 of 7 distinct findings)
+
+| PR | Where | Category | Conf. | Flagged by (runs) | What the model said | Verdict |
+|---|---|---|---|---|---|---|
+| [#1265](https://github.com/keycloak/keycloak/pull/1265) Stateless token preferred_username fallback enables identity rebind... | `TokenManager.java:342` | PII_LOGGING | 0.70 | mimo-v2.6-flash 2/3, mimo-v2.6-flash 3/3 | A new log statement writes the user's username (a direct identifier) together with the issuing client into server logs whenever the pairwise subject does not match. Usernames are personal data and should not be writte... | **real** |
+| [#51235](https://github.com/keycloak/keycloak/pull/51235) Ignore unknown properties when parsing Client ID Metadata Documents | `AbstractClientIdMetadataDocumentExecutor.java:676` | PII_LOGGING | 0.50 | mimo-v2.6-flash 1/3 | The catch block writes the whole JsonProcessingException to the logger. Jackson's exception message includes a location description with the source payload ("[Source: (String) ...]"), so on a parse failure the entire... | **false alarm** |
+| [#54853](https://github.com/keycloak/keycloak/pull/54853) Generate the admin API v2 OpenAPI validation hints in English regar... | `ValidationAnnotationScanner.java:86` | PII_STORAGE | 0.90 | mimo-v2.6-flash 1/3 | This change fixes a locale-dependent resource bundle lookup by forcing Locale.ROOT, preventing validation messages from being loaded in the user's locale and potentially exposing non-English or incorrect validation de... | **false alarm** |
+| [#54853](https://github.com/keycloak/keycloak/pull/54853) Generate the admin API v2 OpenAPI validation hints in English regar... | `ValidationAnnotationScannerTest.java:196` | PII_STORAGE | 0.80 | mimo-v2.6-flash 1/3 | This test verifies that descriptions are English regardless of default locale, but it temporarily changes the JVM default locale which could affect other tests if not restored properly (though it is restored in finally). | **false alarm** |
+| [#55189](https://github.com/keycloak/keycloak/pull/55189) Allow Azure SQL initialization from non-Azure CI runners | `azure_create_sql.sh:16` | THIRD_PARTY_TRANSFER | 0.75 | mimo-v2.6-flash 2/3 | The new code fetches the CI runner's IPv4 address by making an HTTPS request to the external service ifconfig.me, disclosing an online identifier (IP address) to a third party not previously involved in this flow. | **false alarm** |
+
+2 more findings scored below 0.5; they are in `.fieldtest/keycloak/check.csv`. `v2` would still post them, because its threshold is 0.
 

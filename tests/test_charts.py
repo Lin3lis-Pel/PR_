@@ -68,6 +68,24 @@ def test_no_label_runs_past_the_right_edge() -> None:
         assert right <= charts.W, text.text
 
 
+def test_a_left_label_never_runs_into_the_row_names() -> None:
+    svg = charts.dumbbell(
+        charts.LIGHT,
+        title="t",
+        subtitle="s",
+        legend=("a", "b"),
+        rows=[("False alarms per run", 1.7, 0.0, "1.7", "0")],
+        lo=0.0,
+        hi=3.0,
+        ticks=(0.0, 3.0),
+        fmt=str,
+        note="n",
+    )
+    for text in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}text"):
+        if text.text == "0" and text.get("text-anchor") == "end":
+            assert float(text.get("x", 0)) - charts._width("0", 13) >= charts.PLOT_L - 8
+
+
 def test_light_and_dark_use_their_own_ink() -> None:
     data = json.loads(charts.DATA_FILE.read_text(encoding="utf-8"))
     files = charts.build(data)

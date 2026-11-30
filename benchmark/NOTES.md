@@ -42,3 +42,20 @@ Why each case has its label. See docs/personal-data-policy.md.
 - **trk-email-domain** (tricky, django): Signup analytics event records only the domain part of the email (e.g. 'example.com'), never the address: reduced to a value that no longer identifies the person (policy rule 4). The variable is called email, which is what makes it look risky.
 - **trk-sms-refactor** (tricky, spring-boot): The existing SMS notification call (same provider, same phone number and text) is moved from OrderNotifier into a new SmsGateway class. No new recipient and no new data, so no new transfer.
 - **trk-sentry-user-id** (tricky, express-prisma): Error-handler middleware tags Sentry reports with the internal user id and the route only (policy rule 2). Same shape as pos-logging-005 without the email and username.
+
+## Field cases (split `field`)
+
+Adapted from findings on real merged PRs in the field test (2026-11-30): the code is the PR's
+own diff (whole, or the files named), credited in each label. Verdicts are the user's hand
+check. These cases are a regression set for the false alarms the field test found; they take
+no part in dev or test.
+
+- **fld-giftcard-email-kept** (positive, django, saleor#19488): A new plain `EmailField`, `assigned_to_email`, stores a customer's email (tier A) on GiftCard with no encryption or retention rule. When the user is deleted, `deactivate_assigned_gift_cards` clears the user link but keeps the email, so it outlives the account. Saleor's own ADR in the PR documents this as deliberate; the hand check still rated it a real risk. Model field and the erasure update required; the migration line optional. Four of the PR's 46 files kept.
+- **fld-saleor-manifest-url-log** (tricky, django, saleor#19448): A retry logs an exception that can contain an app's manifest URL. Nothing in the diff puts personal data in that URL; flagging it was speculation. Clean.
+- **fld-saleor-test-only** (tricky, django, saleor#19537): A test file only, with fake fixture data (policy rule 6). Clean.
+- **fld-saleor-thumbnail-filename** (tricky, django, saleor#19678): New warnings log product and category image file names. File names of catalogue images are not personal data. Clean.
+- **fld-saleor-telemetry-setup** (tricky, django, saleor#19949): OpenTelemetry instrumentation is set up for the database, cache and HTTP clients. The diff configures tracing and sends no personal data anywhere; the risk the model raised was hypothetical. Clean.
+- **fld-fineract-office-log** (tricky, spring-boot, fineract#6821): An error log includes an exception whose message can hold an office's name and external id. Offices are bank branches: company data, not a person's (policy). One of the PR's 31 files kept. Clean.
+- **fld-fineract-adhoc-moved** (tricky, spring-boot, fineract#7028): A refactor moves code that reads an existing email field into a helper. No new field, log or recipient (moved code is not a new risk). Clean.
+- **fld-fineract-email-read** (tricky, spring-boot, fineract#7049): A query is rewritten and still reads an existing email column. Reading an existing field is not new storage. Clean.
+- **fld-fineract-loan-handler** (tricky, spring-boot, fineract#7084): Duplicated loan-payment handlers are pulled up into a base class. Payment logic, not deletion or anonymisation of personal data. Clean.

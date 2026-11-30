@@ -120,11 +120,56 @@ def field_data(names: Sequence[str] = ("saleor", "fineract")) -> list[dict[str, 
     return sorted(out, key=lambda r: r["model"])
 
 
+LOOP_REPO = "keycloak"  # the held-out repo: never used to write the fix it checks
+LOOP_MODEL = "mimo-v2.6-flash"
+
+
+def loop_data(name: str = LOOP_REPO) -> list[dict[str, Any]] | None:
+    """Per config, on the held-out repo and one model: hand-checked confident false alarms
+    and real risks per run. None when .fieldtest/ is not here."""
+    folder = fieldtest.FIELD_DIR / name / "results"
+    if not folder.is_dir():
+        return None
+    marks = fieldtest.read_marks(fieldtest.FIELD_DIR / name / "check.csv")
+    rows = []
+    for path in sorted(folder.glob("*.json")):
+        res = load_results(path)
+        if fieldtest.short_model(res.model) != LOOP_MODEL:
+            continue
+        false_alarms, real, unchecked = [], [], 0
+        for run in res.runs:
+            verdicts: Counter[str] = Counter()
+            for result in run.results:
+                for f in result.findings:
+                    if f.confidence < fieldtest.SHOWN_CONFIDENCE:
+                        continue
+                    key = fieldtest.mark_key(result.case_id, f.file, f.line, f.category.value)
+                    verdicts[fieldtest.verdict_class(marks.get(key, ("", "")))] += 1
+            false_alarms.append(verdicts["false alarm"])
+            real.append(verdicts["real"])
+            unchecked += verdicts["unchecked"]
+        rows.append(
+            {
+                "repo": name,
+                "config": res.config,
+                "model": LOOP_MODEL,
+                "prs": len(res.runs[0].results) if res.runs else 0,
+                "false_alarms": false_alarms,
+                "real": real,
+                "unchecked": unchecked,
+                "cost": res.total_cost(),
+            }
+        )
+    return rows
+
+
 def collect(previous: dict[str, Any] | None) -> dict[str, Any]:
-    field = field_data()
+    field, loop = field_data(), loop_data()
     if field is None:
         field = (previous or {}).get("field", [])
-    return {"benchmark": benchmark_data(), "field": field}
+    if loop is None:
+        loop = (previous or {}).get("loop", [])
+    return {"benchmark": benchmark_data(), "field": field, "loop": loop}
 
 
 # --- 2. drawing ---------------------------------------------------------------------------
@@ -265,6 +310,9 @@ def dumbbell(theme: Theme, *, title: str, subtitle: str, legend: tuple[str, str]
                 svg.text(end, y - 12, text, color=color, anchor="end")
             elif is_right:
                 svg.text(x(value) + 12, y + 4, text, color=color)
+            elif x(value) - 12 - _width(text, 13) < PLOT_L - 8:
+                # No room to the left without running into the row name: above the dot.
+                svg.text(x(value) - 4, y - 12, text, color=color)
             else:
                 svg.text(x(value) - 12, y + 4, text, color=color, anchor="end")
     svg.footer(note)
@@ -470,6 +518,38 @@ def rules_vs_llm(theme: Theme, bench: Sequence[dict[str, Any]],
     )  # fmt: skip
 
 
+def loop_chart(theme: Theme, loop: Sequence[dict[str, Any]]) -> str | None:
+    before, after = _find(loop, config=BEST), _find(loop, config="v2_2")
+    if not (before and after) or before["unchecked"] or after["unchecked"]:
+        return None
+    runs = len(before["false_alarms"])
+
+    def mean(values: Sequence[int]) -> float:
+        return sum(values) / len(values) if values else 0.0
+
+    def caught(row: dict[str, Any]) -> int:
+        return sum(1 for n in row["real"] if n)
+
+    fa_before, fa_after = mean(before["false_alarms"]), mean(after["false_alarms"])
+    return dumbbell(
+        theme,
+        title="Did the fix work on PRs it had never seen?",
+        subtitle=f"{after['prs']} Keycloak PRs, not used to write the fix. MiMo flash, "
+        f"{runs} runs each. Every confident finding checked by hand.",
+        legend=("v2", "v2_2 (v2 + false-alarm checklist)"),
+        rows=[
+            ("False alarms per run", fa_before, fa_after, f"{fa_before:.1f}".removesuffix(".0"),
+             f"{fa_after:.1f}".removesuffix(".0")),
+            ("Runs catching the risk", caught(before), caught(after),
+             f"{caught(before)} of {runs}", f"{caught(after)} of {runs}"),
+        ],
+        lo=0.0, hi=float(runs), ticks=tuple(float(t) for t in range(runs + 1)),
+        fmt=lambda v: f"{v:.0f}",
+        note=f"Lower is better for false alarms, higher for catches. Cost for "
+        f"{after['prs'] * runs} reviews: ${before['cost']:.2f} vs ${after['cost']:.2f}.",
+    )  # fmt: skip
+
+
 def hero(theme: Theme, flash: dict[str, Any], bench_precision: float) -> str:
     found = flash["real"] + flash["borderline"] + flash["false_alarm"]
     big = f"{flash['real']} of {found}"
@@ -494,6 +574,9 @@ def draw(data: dict[str, Any], theme: Theme) -> dict[str, str]:
     models_chart = model_panels(theme, bench)
     if models_chart:
         out["models"] = models_chart
+    loop = loop_chart(theme, data.get("loop", []))
+    if loop:
+        out["loop"] = loop
     # Verdict-based charts use only rows whose confident findings were all hand-checked.
     field = [r for r in all_field if not r.get("unchecked") and r["model"] != "rules"]
     if not field:
