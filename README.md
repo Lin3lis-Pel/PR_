@@ -9,87 +9,76 @@ benchmark numbers can be trusted.
 </picture>
 
 On a 40-case benchmark the reviewer looks almost perfect. On 300 real merged PRs from two
-open-source projects, the same prompt and model raised mostly false alarms. This README shows
-both, and what was measured in between.
+open-source projects, the same prompt with the cheapest model raised mostly false alarms.
+The two other models stayed quiet and agreed on the one real risk.
 
-**Status:** working. It runs as a GitHub Action, reviews this repo's own PRs, and checks
-staged changes from Claude Code through an MCP server. The best config is `v2`.
+It runs as a [GitHub Action](action/README.md), as an [MCP tool for Claude
+Code](mcp_server/README.md), and as a service you can [deploy to Cloud
+Run](service/README.md). The recommended config is `v2` with MiMo pro.
 
-## At a glance
-
-Every chart answers one question. Numbers come from the committed results files and are
-drawn by `uv run python -m benchmark.charts`, never typed by hand.
-Real-PR verdicts are drafts until the hand check is finished.
+## Results
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/precision-gap-dark.svg">
   <img alt="Dot chart comparing benchmark precision with the share of confident real-PR findings that were real, for MiMo flash and MiMo pro." src="docs/charts/precision-gap-light.svg">
 </picture>
 
-On the benchmark, flash looked at least as precise as pro. On real PRs it was the noisy one.
-The benchmark has 8 clean test cases, each tricky in a known way; real code is clean in many
-more ways, and almost every real PR is clean.
+The benchmark's 8 clean test cases are each tricky in a known way. Real code is clean in
+many more ways, and almost every real PR is clean, so noise shows up only in the field.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/field-verdicts-dark.svg">
   <img alt="Stacked bars of confident real-PR findings per model, split into real risks, borderline cases and false alarms." src="docs/charts/field-verdicts-light.svg">
 </picture>
 
-All the confident false alarms came from MiMo flash, the cheapest model. The other two
-models found the same real risk (customer emails kept in plain text after account deletion,
-in a Saleor gift-card PR) with no false alarms.
+Every confident false alarm came from MiMo flash. The other two models found the same real
+risk, customer emails kept in plain text after account deletion in a Saleor gift-card PR,
+with no false alarms. Each finding was checked by hand.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/threshold-dark.svg">
   <img alt="Dot chart of the share of real PRs that got a comment, with no confidence cutoff and with a 0.5 cutoff, per model." src="docs/charts/threshold-light.svg">
 </picture>
 
-Real PRs rarely contain these risks, so a good reviewer is almost always silent. A 0.5
-confidence cutoff halves flash's comments; the MCP tool uses it by default.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/cost-dark.svg">
-  <img alt="Dot chart of the cost per 1,000 reviewed PRs on the benchmark and on real PRs, per model." src="docs/charts/cost-light.svg">
-</picture>
-
-Real diffs are bigger than benchmark cases, so a review costs 3-4 times more than the
-benchmark suggested. It is still a fraction of a cent.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/prompt-changes-dark.svg">
-  <img alt="Dot chart of recall and precision on the dev split for prompt versions v1, v2 and v2_1, with the range over three runs." src="docs/charts/prompt-changes-light.svg">
-</picture>
-
-Each change was one named config, measured three times. "One finding per risk" (v2) helped
-a little; a LangGraph verify step (v2_1) did not, so the single call stayed. The ranges
-overlap: with 10 labelled risks, one finding moves recall by 10 points.
+A good reviewer is almost always silent. A 0.5 confidence cutoff halves flash's comments;
+the MCP tool uses it by default.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/models-dark.svg">
   <img alt="Small multiples of recall, precision and cost per 1,000 PRs on the dev split for MiMo pro, GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Carbon." src="docs/charts/models-light.svg">
 </picture>
 
-Four models from four vendors, same prompt, all score 90-100% on dev. With 10 labelled
-risks the benchmark cannot rank them; cost can, by a factor of up to 25. That is why the
-cheap open-weight model stays the default. A harder benchmark would be needed to tell the
-frontier models apart.
+Four vendors' models, same prompt, all score 90-100%: with 10 labelled risks the benchmark
+cannot rank them. Cost differs by up to 25 times, so the cheap model stays the default.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/charts/rules-vs-llm-dark.svg">
   <img alt="Dot chart comparing a rules-only baseline with the LLM on recall, precision, clean PRs flagged and real PRs flagged." src="docs/charts/rules-vs-llm-light.svg">
 </picture>
 
-A rules-only baseline ([reviewer/rules.py](reviewer/rules.py): keywords and patterns, no
-model, $0) was tuned once while looking at the dev misses. On the held-out test split it
-finds half the risks and misses three of the four hard ones. On real code it flags about
-one PR in eight. The LLM
-finds them all on test and stays quiet on real code. Its findings on real PRs are not
-hand-checked; the chart uses only how often it comments.
+A keyword-and-pattern baseline ([reviewer/rules.py](reviewer/rules.py), no model, free)
+was tuned on dev. On held-out cases it finds half the risks, and on real code it flags about
+one PR in eight. Its real-PR findings are not hand-checked; the chart counts only comments.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/cost-dark.svg">
+  <img alt="Dot chart of the cost per 1,000 reviewed PRs on the benchmark and on real PRs, per model." src="docs/charts/cost-light.svg">
+</picture>
+
+Real diffs are larger than benchmark cases, so a review costs 3-4 times more than the
+benchmark suggested: still a fraction of a cent.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/prompt-changes-dark.svg">
+  <img alt="Dot chart of recall and precision on the dev split for prompt versions v1, v2 and v2_1, with the range over three runs." src="docs/charts/prompt-changes-light.svg">
+</picture>
+
+"One finding per risk" (v2) helped a little. A LangGraph verify step (v2_1) did not, so the
+reviewer stays one model call per PR.
 
 ## What it does
 
-A developer opens a pull request. Within seconds the reviewer reads the diff, and if a change
-puts personal data at risk, it comments on that exact line:
+When a pull request puts personal data at risk, it comments on that line:
 
 ```python
 logger.info("New signup: %s", user.email)
@@ -100,9 +89,7 @@ logger.info("New signup: %s", user.email)
 > **Suggested fix:** log `user.pk` instead of `user.email`.
 > <sub>Automated check, not legal advice.</sub>
 
-If the PR has no such risk, which is most PRs, it says nothing.
-
-It looks for four risks only:
+Otherwise it says nothing. It looks for four risks only:
 
 | Category | Risk | Main GDPR articles |
 |---|---|---|
@@ -117,46 +104,33 @@ Internal IDs, keyed hashes, masked values, company data and fake test data do no
 ## How it works
 
 ```
-PR opened
-   │
-   ▼
-GitHub Action ── skips drafts, forks, ignored paths, diffs over 200 KB
-   │  sends the diff
-   ▼
-Review service (FastAPI) ── checks the token and the diff
-   │
-   ▼
-reviewer.review(diff) ── one LLM call through OpenRouter:
-   │                       system prompt = the rulebook (what counts, the 4 categories)
-   │                       user prompt   = the diff, with line numbers
-   │                       answer        = JSON list of Findings, validated, retried at most 2x
-   ▼
-Action ── drops repeats, posts ONE review with inline comments, or a job-summary line
-   │
-   ▼
-Human decides
+PR opened ─► Action: skip? ─► service: diff OK? ─► one model call ─► valid JSON? ─► filter ─► one review ─► human
 ```
 
-- **One call per PR, no agent loop.** A two-step version (find, then verify each finding)
-  was measured and scored no better, so the single call stayed.
-- **The model sees only the diff**: no other files, no database, no production data.
-- **The model is set in `.env`**, not in code. Any model on OpenRouter can be swapped in, and
-  each one gets its own results row.
-- **Every call is recorded**: model, serving provider, tokens, cached tokens, cost, latency.
+- **Before the call** (a refused PR costs nothing): the Action skips drafts, forks, files
+  listed in `.gdpr-reviewer.yml` and diffs over 200 KB. The service needs a bearer token.
+- **The call:** one request through OpenRouter at temperature 0. The prompt holds the
+  policy and the diff with line numbers; the answer must validate as a list of `Finding`s
+  (file, line, category, article, explanation, fix, confidence), retried at most twice.
+- **After the call:** findings under the confidence threshold are dropped, a finding on a
+  line outside the diff goes in the review body, and the same risk is never posted twice.
+- **The human decides.** The reviewer only comments; it never blocks a merge or edits code.
+- **It sees only the diff**, never a database or production data. The model is set in
+  `.env`, and every call records model, provider, tokens, cost and latency.
 
-## Results
+**It is itself a data transfer:** reviewed diffs go to OpenRouter and the model provider.
+The [Action](action/README.md) and [MCP](mcp_server/README.md) docs say what is sent and how
+to keep files out. This repo's own PRs are reviewed by it, with the benchmark's fake data
+left out through [.gdpr-reviewer.yml](.gdpr-reviewer.yml).
 
-### Benchmark: 40 hand-checked cases
+## Benchmark: 40 hand-checked cases
 
 Each case is a small PR diff with a labelled answer: which file, line and category hold a
-risk, or none at all. 30 cases are easy and 10 are hard. Clean cases include tricky ones that
-look risky but are fine, such as encrypted columns, masked emails, or deletion code that was
-moved but still runs. 24 cases are `dev`, used while improving prompts. 16 are `test`, held
-out and run only for a version's final row.
-
-A finding is a hit when its category, file and side match a labelled issue and its line is
-within 3 lines of it ([docs/adr/0002](docs/adr/)). Rates are the mean over runs, with min-max
-when runs differ. `n` is the denominator.
+risk, or none. 30 are easy, 10 hard; clean cases include tricky ones such as encrypted
+columns, masked emails and deletion code that was moved but still runs. 24 cases are `dev`,
+used while improving prompts; 16 are `test`, held out for final rows only. A finding is a hit
+when category, file and side match and the line is within 3 ([ADR 0002](docs/adr/)). Rates
+are the mean over runs, with min-max when runs differ; `n` is the denominator.
 
 <!-- results:start (generated by `uv run python -m benchmark.readme`; do not edit) -->
 | Split | Config | Model | Runs | Recall | Precision | Clean PRs with a false alarm | Error rate | Cost per PR | Latency p50 |
@@ -174,22 +148,15 @@ when runs differ. `n` is the denominator.
 | test | v2 | mimo-v2.6-pro | 3 | 100% (n=8) | 89% (n=9) | 0% (n=8) | 0% (n=16) | $0.00047 | 3.8 s |
 <!-- results:end -->
 
-- **Recall:** of the labelled risks, how many it found.
-- **Precision:** of its findings, how many were right.
-- **Clean PRs with a false alarm:** negative and tricky cases where it flagged anything. This
-  is the number to keep at zero: a reviewer that cries wolf gets ignored.
-- **Config versions:** `v1` is the baseline prompt. `v2` adds one rule, "one finding per
-  risk". `v2_1` is `v2` plus a LangGraph verify step, which did not help.
-- **Models:** `mimo-v2.6-pro` and `mimo-v2.6-flash` from Xiaomi, pinned to the `xiaomi`
-  provider, at temperature 0.
+`v1` is the baseline prompt, `v2` adds "one finding per risk", `v2_1` adds a verify step,
+`rules_v1` is the no-model baseline. Every model is pinned to one provider at temperature 0.
 
-### Field test: 300 real merged PRs
+## Field test: 300 real merged PRs
 
-The benchmark cases are synthetic, so `v2` was also run on 150 recent merged PRs each from
-[Saleor](https://github.com/saleor/saleor) (Django e-commerce, BSD) and
-[Apache Fineract](https://github.com/apache/fineract) (Spring Boot banking, Apache 2.0), with
-three models. Real PRs have no labels, so this measures noise, cost, speed and stability. Each
-finding is then checked by hand. The generated report is
+`v2` reviewed 150 recent merged PRs each from [Saleor](https://github.com/saleor/saleor)
+(Django e-commerce, BSD) and [Apache Fineract](https://github.com/apache/fineract) (Spring
+Boot banking, Apache 2.0), skipping bot, docs-only and over-200 KB PRs. Real PRs have no
+labels, so every confident finding was checked by hand. Full report:
 [docs/field-test.md](docs/field-test.md).
 
 <!-- fieldtest:start (generated by `uv run python -m benchmark.fieldtest report saleor fineract --publish`; do not edit) -->
@@ -206,143 +173,18 @@ finding is then checked by hand. The generated report is
 | **Total** | 4 models | | **300** | **2,400** | | | | | **0** | $1.93 in all | |
 <!-- fieldtest:end -->
 
-- **PRs with any comment** is what `v2` posts today, at threshold 0. **At confidence 0.5+**
-  is what a 0.5 threshold would post.
-- **Confident risks** are the distinct risks a row reported at confidence 0.5 or more, by
-  verdict, counted per flagged location (one risk reported at two lines counts twice).
-  Verdicts are drafts until the hand check confirms them.
-- **Runs agree:** PRs where every run made the same call, comment or silence, at temperature 0.
-- Total cost covers the clean runs only. PRs reviewed: 150 recent merged PRs per repo, after skipping bot PRs, docs-only PRs and
-  diffs over 200 KB.
-
-The PRs it commented on, at confidence 0.5 or more. Verdicts are drafts until the hand check
-confirms them; the full table, with each model's wording, is in the report.
-
-| PR | What the reviewer flagged | Flagged by | Draft verdict |
+| PR | What was flagged | Flagged by | Verdict |
 |---|---|---|---|
-| [saleor#19488](https://github.com/saleor/saleor/pull/19488) Gift card APIs | A new `assigned_to_email` column stores customer emails in plain text, and deleting a user keeps them (`PII_STORAGE`, `ERASURE_REGRESSION`) | flash, pro, Muse Ember | likely real |
-| [saleor#19833](https://github.com/saleor/saleor/pull/19833) Webhooks on account confirmation | The whole user object, with email and name, goes out in webhooks (`THIRD_PARTY_TRANSFER`) | Muse Ember | borderline: an existing webhook system |
-| [fineract#6894](https://github.com/apache/fineract/pull/6894) Readable import row errors | A failed Excel cell, possibly a birth date, is written to the error log (`PII_LOGGING`) | flash, pro | borderline |
+| [saleor#19488](https://github.com/saleor/saleor/pull/19488) Gift card APIs | A new `assigned_to_email` column stores customer emails in plain text, and deleting a user keeps them | flash, pro, Muse Ember | real |
+| [saleor#19833](https://github.com/saleor/saleor/pull/19833) Webhooks on account confirmation | The whole user object, with email and name, goes out in webhooks | Muse Ember | borderline: existing webhook system |
+| [fineract#6894](https://github.com/apache/fineract/pull/6894) Readable import row errors | A failed Excel cell, possibly a birth date, is written to the error log | flash, pro | borderline |
 | [saleor#19949](https://github.com/saleor/saleor/pull/19949), [#19448](https://github.com/saleor/saleor/pull/19448), [#19678](https://github.com/saleor/saleor/pull/19678), [#19537](https://github.com/saleor/saleor/pull/19537) | Tracing setup, a URL in a logged error, image file names, a test file | flash | false alarms |
 | [fineract#6821](https://github.com/apache/fineract/pull/6821), [#7028](https://github.com/apache/fineract/pull/7028), [#7049](https://github.com/apache/fineract/pull/7049), [#7084](https://github.com/apache/fineract/pull/7084) | An office name in a log, moved code, a read query, loan payment logic | flash | false alarms |
 
-A flagged change may be a deliberate design choice: these are automated checks, not
-statements about the projects.
-
-What it showed:
-
-- **Quiet on real code.** Almost every real PR got no comment.
-- **All three models agree on one real risk.** In a Saleor gift-card PR, a new column stores
-  customer emails in plain text and keeps them after the account is deleted.
-- **Flash is the noisiest model.** Most of the confident false alarms came from it, and its
-  three runs disagreed with each other, even at temperature 0.
-- **Low-confidence findings get posted.** `v2` has a confidence threshold of 0, so findings
-  the model scores 0.0-0.3 still become comments. The MCP tool shows only findings at 0.5 or
-  more; a threshold config for the Action is the next measured change.
-- **Real PRs are larger than benchmark cases**, so they cost more per review (see the report).
-
-### Value
-
-The value model for this project: one real risk caught before merge saves **8 hours** of
-fixing later, and one false alarm costs a developer **5 minutes**. These are assumptions, not
-measurements. Model cost is a rounding error next to either. The tool pays off when catches
-x 8 h is well above false alarms x 5 min, and when false alarms stay rare enough that
-developers keep reading the comments. Live numbers (fix rate, dismissals) replace the
-assumptions in Step 6.5.
-
-## Guardrails around the model
-
-The model makes one call per pull request. Plain code runs before and after that call, and a
-human makes every decision.
-
-```
-PR opened ─► Action: skip? ─► service: diff OK? ─► model call ─► answer valid? ─► filter ─► one review comment ─► human
-```
-
-**Before the model call** (a refused PR costs nothing):
-
-- The Action skips draft PRs and PRs from forks, which get no workflow secrets.
-- It skips a PR whose changed files all match `ignored_paths` in `.gdpr-reviewer.yml`, and
-  a diff over 200,000 bytes.
-- The service needs a bearer token. It refuses an empty, oversized or unparseable diff.
-
-**The model call:**
-
-- Temperature 0. The prompt tells the model to stay silent when unsure: a false alarm on a
-  clean PR costs more than a missed issue.
-- The answer has to validate against a fixed schema (`Finding`: file, line, category, GDPR
-  article, explanation, suggested fix, confidence). An invalid answer is retried at most
-  twice. If it still fails, the service returns an error and nothing is posted.
-
-**After the model call:**
-
-- Findings under the config's confidence threshold are dropped.
-- A finding whose line is not in the diff is listed in the review body, not posted as an
-  inline comment on a made-up line.
-- The same risk on the same line content is posted once, and never again on a later push.
-- The service logs metadata only: never the diff, the finding text or the token.
-
-**The human:**
-
-- The reviewer only comments. It never requests changes, blocks a merge or edits code.
-- Every comment ends with "Automated check, not legal advice."
-- The planned learning step (Step 6.5) only opens PRs that change `.gdpr-reviewer.yml`, and a
-  human merges each one.
-
-**The benchmark** checks whether the answers are right, not only whether they are well
-formed. That covers recall, precision, false alarms on clean PRs, cost and latency, on 40
-hand-checked cases with a held-out test split that is never used for tuning. The rules are
-in [CLAUDE.md](CLAUDE.md) and [docs/adr/](docs/adr/).
-
-## Related work
-
-OpenAI's cookbook [SchemaFlow: Agentic Database Change Impact Analysis, SQL Generation, and
-Eval Guardrails](https://developers.openai.com/cookbook/examples/partners/schemaflow_design_guide/schemaflow_cookbook.md)
-follows the same pattern for database changes. The problem it starts from: in big companies,
-changing a database is slow and risky. A request like "add a loyalty tier column for
-customers" passes through many people: product, data engineers, database admins, analysts.
-Each handoff loses context. Someone forgets that a report depends on that table, or that the
-column needs a default value. Things break.
-
-SchemaFlow reviews a proposed change with structured output, runs code checks between steps,
-and leaves the decision to an engineer. This project differs in three ways:
-
-- **One call instead of a chain of agents.** A two-step version (detect, then verify each
-  finding: config `v2_1`, built with LangGraph) was built and measured, and it scored no
-  better than the single call. The single call stayed.
-- **Evals measure correctness.** SchemaFlow's checks test that each step's output is complete
-  and consistent. Here each case has a labelled answer: file, line, side and category. The
-  scorer counts hits, misses and false alarms against it, three runs per config.
-- **Any model.** Calls go through OpenRouter, and the model is set in `.env`. Each results
-  row is a config × model pair, so prompts and models are compared on the same cases.
-
-## This tool is itself a data transfer
-
-The reviewer sends the diffs it reviews to [OpenRouter](https://openrouter.ai) and from
-there to the upstream model provider. The GitHub Action's setup docs say what is sent and
-how to keep files out: [action/README.md](action/README.md). The same holds for the MCP
-server: [mcp_server/README.md](mcp_server/README.md).
-
-## Use it from Claude Code
-
-An MCP server gives Claude Code one tool, `review_staged`: it checks `git diff --cached`
-before you commit, and shows findings at confidence 0.5 or more (the field test showed most
-false alarms sit below that). Setup: [mcp_server/README.md](mcp_server/README.md).
-
-## This repo reviews its own pull requests
-
-Every PR here is reviewed by the GDPR PR Reviewer: a workflow starts the review service
-inside the job and runs the Action against it. Three paths are left out of that review, in
-[.gdpr-reviewer.yml](.gdpr-reviewer.yml):
-
-- `benchmark/cases/`: each case is a diff full of fake personal data, written so the
-  reviewer has something to find. Reviewing them would comment on every case.
-- `benchmark/results/`: the reviewer's own findings on those cases.
-- `tests/fixtures/`: test inputs of the same kind.
-
-Everything else is reviewed, tests included. Under the
-[policy](docs/personal-data-policy.md), clearly fake data in tests is not a finding, so
-test PRs also check that rule live.
+"Confident" means confidence 0.5 or more; one risk flagged at two lines counts twice. "Runs
+agree" is the share of PRs where every run made the same call at temperature 0. A flagged
+change may be a deliberate design choice: these are automated checks, not statements about
+the projects.
 
 ## Development
 
@@ -354,5 +196,6 @@ uv run python -m benchmark.readme   # the results table, from benchmark/results/
 uv run python -m benchmark.charts   # the charts in docs/charts/, from the same files
 ```
 
-To host the review service for other repos, deploy it to Cloud Run:
-[service/README.md](service/README.md) (Dockerfile, Secret Manager, one deploy command).
+Charts and tables are generated from the committed results files and checked by tests.
+Benchmark rules, decisions and terms: [CLAUDE.md](CLAUDE.md), [docs/adr/](docs/adr/),
+[GLOSSARY.md](GLOSSARY.md).

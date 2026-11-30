@@ -277,7 +277,7 @@ def verdict_bars(theme: Theme, field: Sequence[dict[str, Any]]) -> str:
     most = max((r["real"] + r["borderline"] + r["false_alarm"] for r in rows), default=1) or 1
     top, step, bar = 104, 46, 24
     svg = Svg(theme, top + step * len(rows) + 40)
-    svg.header(title, "Findings at confidence 0.5 or more, by hand-check verdict (drafts).")
+    svg.header(title, "Findings at confidence 0.5 or more, by hand-check verdict.")
     parts = [("real", "Real risk", theme.focus), ("borderline", "Borderline", theme.ref),
              ("false_alarm", "False alarm", theme.accent)]  # fmt: skip
     svg.legend(80, [(color, label) for _, label, color in parts])
@@ -480,7 +480,7 @@ def hero(theme: Theme, flash: dict[str, Any], bench_precision: float) -> str:
     svg.text(x, 48, "confident findings on 300 real PRs were real risks", size=16, weight=600)
     svg.text(x, 72, f"MiMo flash, the model the Action uses. Its benchmark precision: "
              f"{_pct(bench_precision)}.", color=theme.ink2)  # fmt: skip
-    svg.text(x, 94, "Hand-check verdicts are drafts.", size=12, color=theme.muted)
+    svg.text(x, 94, "Every finding checked by hand.", size=12, color=theme.muted)
     return svg.render(title)
 
 
@@ -522,7 +522,7 @@ def draw(data: dict[str, Any], theme: Theme) -> dict[str, str]:
         theme,
         title="Does benchmark precision hold on real PRs?",
         subtitle="Share of its findings that were right: benchmark test split vs 300 real PRs.",
-        legend=("Benchmark (16 synthetic cases)", "Real PRs (confidence 0.5+, draft verdicts)"),
+        legend=("Benchmark (16 synthetic cases)", "Real PRs (confidence 0.5+, hand-checked)"),
         rows=precision_rows, lo=0.0, hi=1.0, ticks=(0, 0.25, 0.5, 0.75, 1.0), fmt=_pct,
         note="Config v2. Real-PR share = real risks / all confident findings; "
              "borderline counts as not real.",
