@@ -844,10 +844,7 @@ def _run(args: argparse.Namespace) -> int:
 
     started = datetime.now(UTC)
     total, done = len(cases) * args.runs, 0
-    print(
-        f"{config.name} x {model} on field-{args.name}: "
-        f"{len(cases)} PRs x {args.runs} runs"
-    )
+    print(f"{config.name} x {model} on field-{args.name}: {len(cases)} PRs x {args.runs} runs")
 
     def progress(run_index: int, result: CaseResult) -> None:
         nonlocal done

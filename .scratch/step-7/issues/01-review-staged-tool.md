@@ -1,4 +1,4 @@
-﻿# 01: review_staged tool
+# 01: review_staged tool
 
 **What to build:** `mcp_server/` with one MCP tool, `review_staged`, as in the spec (The
 tool). Test-first: seams are the `LLM` adapter (fake in tests) and real `git` in a temp

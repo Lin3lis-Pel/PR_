@@ -1,4 +1,4 @@
-﻿"""Named reviewer configs. One module per version; a published config is never edited.
+"""Named reviewer configs. One module per version; a published config is never edited.
 
 A config is the prompt and the pipeline. The model is not part of it: it comes from .env,
 and every results file records which model and provider served the run.

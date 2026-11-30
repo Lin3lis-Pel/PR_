@@ -1,4 +1,4 @@
-﻿# Step 7: MCP server for Claude Code
+# Step 7: MCP server for Claude Code
 
 ## Goal
 
