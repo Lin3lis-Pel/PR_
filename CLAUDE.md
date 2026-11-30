@@ -13,8 +13,15 @@ LangGraph; then 5a: 50 harder cases; then v3 repo context; RAG dropped, see
 `.scratch/step-5/spec.md`) → 6 service + GitHub Action → 6.5 learning from PRs →
 7 MCP server → 8 Cloud Run → 9 README + dashboard.
 
-**Current step: 6 (service + GitHub Action), not started; begin with `/grill-me`.** Steps 0-5
-are done. The benchmark is final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev
+**Current step: 6.5 (learning from PRs), not started.** Steps 0-6 are done. Step 6 (spec and
+tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
+reviewed it, found nothing and wrote the job-summary line. A field test
+(`benchmark/fieldtest.py`, data in the gitignored `.fieldtest/`) ran v2 on 150 merged PRs each
+of Saleor and Fineract with flash, pro and `meta/muse-ember`. It found 1 clear real risk, 2
+borderline and several confident false alarms, mostly from flash. Flash was unstable across
+runs and posts findings at confidence 0.0-0.3 (v2's threshold is 0). Real PRs cost
+$0.0004-0.0017 each, not the benchmark's $0.0001. The hand check of each repo's `check.csv`
+is open. The benchmark is final at 40 reviewed cases (30 easy + 10 hard synthetic; 24 dev
 / 16 test). Best config: **v2** (v1 + "one finding per risk"). Final rows, 3 runs each, no
 false alarms on clean PRs in any of them: dev (24 cases) v1 x pro recall 93% / precision 94%,
 v2 x pro 97% / 97%, v2_1 x pro 93% / 93%; test (16 cases, run once on 2026-11-26) v1 x pro
@@ -187,7 +194,8 @@ GLOSSARY.md      domain terms (created when the first term is settled)
 ## Stack
 
 Python 3.12, uv, Pydantic v2, `openai` SDK (pointed at OpenRouter), python-dotenv, pytest,
-ruff, LangGraph (pipelines only). Planned: FastAPI (6), FastMCP (7), Langfuse (optional, 6). Deploy: GCP Cloud Run + Secret Manager.
+ruff, LangGraph (pipelines only), FastAPI + uvicorn (service). Planned: FastMCP (7), Langfuse
+(optional; left out of Step 6). Deploy: GCP Cloud Run + Secret Manager.
 
 ## Commands
 
@@ -199,6 +207,10 @@ uv run ruff check . ; uv run ruff format .
 uv run python -m benchmark.runner --config v1 --split dev --runs 3   # paid: model from .env
 uv run python -m benchmark.report benchmark/results/<file>.json     # score, all thresholds
 uv run python -m benchmark.report <file> --as-config v1_1  # score as a threshold-only variant
+uv run python -m benchmark.readme       # regenerate the README results table (a test checks it)
+uv run python -m benchmark.fieldtest collect --name saleor --repo .fieldtest/repos/saleor --url https://github.com/saleor/saleor
+uv run python -m benchmark.fieldtest run --name saleor --runs 3 --model <id> --provider <slug>   # paid
+uv run python -m benchmark.fieldtest report saleor fineract   # .fieldtest/report.md + check.csv
 ```
 
 Runner flags: `--model` / `--provider` (override `.env` for one run), `--max-cost 2.0` (stop
@@ -208,6 +220,16 @@ at this USD total), `--workers 4`, `--case <id>`
 
 CI (`.github/workflows/ci.yml`) runs `uv sync --locked`, ruff check, ruff format --check and
 pytest on every push to `main` and every PR. Commit `uv.lock` whenever dependencies change.
+`.github/workflows/gdpr-review.yml` reviews every same-repo PR with the reviewer itself: it
+starts the service on localhost (v2 x flash, repo secret `OPENROUTER_API_KEY`) and runs the
+local Action; `.gdpr-reviewer.yml` keeps the benchmark's fake data out of that review.
+
+```
+GDPR_REVIEWER_TOKEN=<random> uv run uvicorn service.app:app --reload   # the service, locally
+```
+
+The Action (`action/review_pr.py`) is stdlib-only: it runs on the runner's Python and can't
+import `reviewer/`. Its setup docs are `action/README.md`.
 
 The project is not an installed package (`[tool.uv] package = false`): the top-level folders
 run in place, and pytest adds the repo root to the path. Add a runtime dependency in the
@@ -216,7 +238,6 @@ step that first needs it, not before.
 Planned, not built yet:
 
 ```
-uv run uvicorn service.app:app --reload                              # Step 6
 uv run python -m mcp_server                                          # Step 7
 ```
 
