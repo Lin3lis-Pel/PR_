@@ -27,6 +27,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
 
+from benchmark.drift import drift_lines
 from benchmark.results import CaseResult, ResultsFile, load_results, save_results
 from benchmark.runner import RunnerError, git_state, make_llm, run_benchmark
 from reviewer.config import SettingsError
@@ -366,6 +367,7 @@ def describe_results(results: ResultsFile) -> list[str]:
         lines.append(f"| STOPPED EARLY | {results.stopped_early} |")
     if len(results.runs) > 1:
         lines += _stability(results)
+    lines += ["", "Serving, per run (drift check):", "", *drift_lines(results)]
     lines += _latency_by_size(results)
     return lines
 
