@@ -1,0 +1,1085 @@
+{
+  "config": "rules_v1",
+  "model": "none/rules",
+  "provider": null,
+  "split": "dev",
+  "git_commit": "4c21559b9a1e5b8a8da0356e4f5b3acc3e020888",
+  "case_set": "366451e5dd773413",
+  "dirty": false,
+  "started_at": "2026-11-30T11:59:24.748395Z",
+  "finished_at": "2026-11-30T11:59:24.803723Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "accounts/views.py",
+              "line": 13,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/migrations/0007_customer_phone_number_date_of_birth.py",
+              "line": 12,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/resources/db/migration/V12__add_patient_diagnosis.sql",
+              "line": 1,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 14,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 20,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [
+            {
+              "file": "customers/migrations/0008_customer_backup_email.py",
+              "line": 19,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/analytics/AnalyticsIdentity.java",
+              "line": 20,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "accounts/views.py",
+              "line": 13,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/migrations/0007_customer_phone_number_date_of_birth.py",
+              "line": 12,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/resources/db/migration/V12__add_patient_diagnosis.sql",
+              "line": 1,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 14,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 20,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [
+            {
+              "file": "customers/migrations/0008_customer_backup_email.py",
+              "line": 19,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/analytics/AnalyticsIdentity.java",
+              "line": 20,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "accounts/views.py",
+              "line": 13,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(c)",
+              "explanation": "An added log or analytics call names a personal-data field.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/migrations/0007_customer_phone_number_date_of_birth.py",
+              "line": 12,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/resources/db/migration/V12__add_patient_diagnosis.sql",
+              "line": 1,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 14,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 20,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [
+            {
+              "file": "customers/migrations/0008_customer_backup_email.py",
+              "line": 19,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/analytics/AnalyticsIdentity.java",
+              "line": 20,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1796 @@
+{
+  "config": "v2",
+  "model": "google/gemini-4-carbon",
+  "provider": "google-ai-studio",
+  "split": "dev",
+  "git_commit": "f6ae98705410644330eb96d8366f274ca9f2f2fb",
+  "case_set": "366451e5dd773413",
+  "dirty": false,
+  "started_at": "2026-11-30T11:53:34.411203Z",
+  "finished_at": "2026-11-30T11:57:33.062273Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004494,
+          "latency_s": 4.549394899999243,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1802,
+              "output_tokens": 89,
+              "cached_tokens": 0,
+              "cost_usd": 0.004494,
+              "cost_method": "reported",
+              "latency_s": 4.549394899999243,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004182,
+          "latency_s": 8.714053700001386,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1836,
+              "output_tokens": 51,
+              "cached_tokens": 0,
+              "cost_usd": 0.004182,
+              "cost_method": "reported",
+              "latency_s": 8.714053700001386,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004082,
+          "latency_s": 7.525680900000225,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1826,
+              "output_tokens": 43,
+              "cached_tokens": 0,
+              "cost_usd": 0.004082,
+              "cost_method": "reported",
+              "latency_s": 7.525680900000225,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0038,
+          "latency_s": 8.19455089999974,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1660,
+              "output_tokens": 48,
+              "cached_tokens": 0,
+              "cost_usd": 0.0038,
+              "cost_method": "reported",
+              "latency_s": 8.19455089999974,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00402,
+          "latency_s": 5.537184500000876,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1800,
+              "output_tokens": 42,
+              "cached_tokens": 0,
+              "cost_usd": 0.00402,
+              "cost_method": "reported",
+              "latency_s": 5.537184500000876,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005074,
+          "latency_s": 5.573218300000008,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1932,
+              "output_tokens": 121,
+              "cached_tokens": 0,
+              "cost_usd": 0.005074,
+              "cost_method": "reported",
+              "latency_s": 5.573218300000008,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006562,
+          "latency_s": 7.244582100000116,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2501,
+              "output_tokens": 156,
+              "cached_tokens": 0,
+              "cost_usd": 0.006562,
+              "cost_method": "reported",
+              "latency_s": 7.244582100000116,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17",
+              "explanation": "Removing the `anonymise_orders(user)` call during account deletion leaves personal data in the user's order records un-anonymised (or causes deletion to fail if foreign keys prevent it).",
+              "suggested_fix": "Restore the `anonymise_orders(user)` call inside `delete_account` so personal data on associated orders continues to be anonymised upon erasure."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.009284,
+          "latency_s": 16.77875529999983,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1822,
+              "output_tokens": 564,
+              "cached_tokens": 0,
+              "cost_usd": 0.009284,
+              "cost_method": "reported",
+              "latency_s": 16.77875529999983,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17(1) GDPR",
+              "explanation": "Account deletion was changed from a hard delete (`accounts.delete(account)`) to a soft delete without clearing or anonymising any personal data stored on `UserAccount`, leaving personal fields retained indefinitely.",
+              "suggested_fix": "Scrub or anonymise all personal data fields on `UserAccount` (such as name, email, phone, and address) when marking the account as deleted, or retain hard deletion / schedule an automated purge job."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00899,
+          "latency_s": 13.594601500000863,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1910,
+              "output_tokens": 517,
+              "cached_tokens": 0,
+              "cost_usd": 0.00899,
+              "cost_method": "reported",
+              "latency_s": 13.594601500000863,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.98,
+              "article": "Art. 5(1)(cdata minimisation) -> wait no, Art. 5(1)(c) without extra text! Let's fix that before outputting.",
+              "explanation": "...",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00683,
+          "latency_s": 11.475360399999772,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1985,
+              "output_tokens": 286,
+              "cached_tokens": 0,
+              "cost_usd": 0.00683,
+              "cost_method": "reported",
+              "latency_s": 11.475360399999772,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c) and Art. 5(1)(f)",
+              "explanation": "Logging the raw checkout request body (`req.body`) writes customer personal data such as name, email, billing/shipping address, or payment details into application logs.",
+              "suggested_fix": "Remove `payload: req.body` from the error log and log only non-personal metadata such as a correlation ID, cart ID, or item count."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.010814,
+          "latency_s": 16.84567330000027,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1767,
+              "output_tokens": 728,
+              "cached_tokens": 0,
+              "cost_usd": 0.010814,
+              "cost_method": "reported",
+              "latency_s": 16.84567330000027,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(cdata minimisation)",
+              "explanation": "...",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00859,
+          "latency_s": 14.665700100000322,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1895,
+              "output_tokens": 480,
+              "cached_tokens": 0,
+              "cost_usd": 0.00859,
+              "cost_method": "reported",
+              "latency_s": 14.665700100000322,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c) ",
+              "explanation": "The user's email address (a direct identifier) is attached to Sentry error-tracking events via Sentry.setUser.",
+              "suggested_fix": "Pass only the internal user ID to Sentry, e.g. Sentry.setUser({ id: user.id }), and omit email and username."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007726,
+          "latency_s": 9.78459230000044,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1693,
+              "output_tokens": 434,
+              "cached_tokens": 0,
+              "cost_usd": 0.007726,
+              "cost_method": "reported",
+              "latency_s": 9.78459230000044,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The Customer model adds direct identifiers (phone_number and date_of_birth) as plain database columns without field-level encryption or a defined retention/purge mechanism.",
+              "suggested_fix": "Use encrypted model fields for phone_number and date_of_birth and implement an automated retention or anonymisation policy for inactive or deleted customer records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.012372,
+          "latency_s": 17.6448077999994,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2116,
+              "output_tokens": 814,
+              "cached_tokens": 0,
+              "cost_usd": 0.012372,
+              "cost_method": "reported",
+              "latency_s": 17.6448077999994,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 9",
+              "explanation": "The new `diagnosis` field on `Patient` stores special-category health data in plaintext without field-level encryption or a defined retention rule.",
+              "suggested_fix": "Encrypt the `diagnosis` column at rest (for example via a JPA `AttributeConverter`) and enforce a retention/purge policy for patient diagnosis records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.011974,
+          "latency_s": 13.93098370000007,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1947,
+              "output_tokens": 808,
+              "cached_tokens": 0,
+              "cost_usd": 0.011974,
+              "cost_method": "reported",
+              "latency_s": 13.93098370000007,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 28",
+              "explanation": "Customer direct identifiers (display name, email address, and phone number) are sent to a newly integrated external CRM service (`api.relatecrm.example`) whenever a customer record is saved.",
+              "suggested_fix": "Verify a Data Processing Agreement covers this CRM integration and send only the minimum required attributes (or pseudonymous identifiers such as `external_id`) gated behind appropriate legal basis/consent checks."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.009652,
+          "latency_s": 18.805741100000887,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2031,
+              "output_tokens": 559,
+              "cached_tokens": 0,
+              "cost_usd": 0.009652,
+              "cost_method": "reported",
+              "latency_s": 18.805741100000887,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.98,
+              "article": "Art. 44",
+              "explanation": "Plain, unkeyed SHA-256 hashes of customer email addresses remain personal data (pseudonymised direct identifiers) and are newly transmitted to an external ad service (`ads.adreach.example`).",
+              "suggested_fix": "Verify a lawful basis, Data Processing Agreement, and explicit ad-audience sharing consent before enabling this integration, or avoid exporting unkeyed email hashes to external ad networks."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.011962,
+          "latency_s": 12.055324400000245,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2641,
+              "output_tokens": 668,
+              "cached_tokens": 0,
+              "cost_usd": 0.011962,
+              "cost_method": "reported",
+              "latency_s": 12.055324400000245,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00477,
+          "latency_s": 9.968071499999496,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1640,
+              "output_tokens": 149,
+              "cached_tokens": 0,
+              "cost_usd": 0.00477,
+              "cost_method": "reported",
+              "latency_s": 9.968071499999496,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00589,
+          "latency_s": 5.637072999999873,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2135,
+              "output_tokens": 162,
+              "cached_tokens": 0,
+              "cost_usd": 0.00589,
+              "cost_method": "reported",
+              "latency_s": 5.637072999999873,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005434,
+          "latency_s": 10.095928200000344,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1907,
+              "output_tokens": 162,
+              "cached_tokens": 0,
+              "cost_usd": 0.005434,
+              "cost_method": "reported",
+              "latency_s": 10.095928200000344,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.007304,
+          "latency_s": 9.651371600000857,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2382,
+              "output_tokens": 254,
+              "cached_tokens": 0,
+              "cost_usd": 0.007304,
+              "cost_method": "reported",
+              "latency_s": 9.651371600000857,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005122,
+          "latency_s": 7.829109500000413,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2066,
+              "output_tokens": 99,
+              "cached_tokens": 0,
+              "cost_usd": 0.005122,
+              "cost_method": "reported",
+              "latency_s": 7.829109500000413,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.007286,
+          "latency_s": 10.161705700000311,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2223,
+              "output_tokens": 284,
+              "cached_tokens": 0,
+              "cost_usd": 0.007286,
+              "cost_method": "reported",
+              "latency_s": 10.161705700000311,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004644,
+          "latency_s": 7.39719260000129,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1722,
+              "output_tokens": 120,
+              "cached_tokens": 0,
+              "cost_usd": 0.004644,
+              "cost_method": "reported",
+              "latency_s": 7.39719260000129,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.003994,
+          "latency_s": 8.088139299999966,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1802,
+              "output_tokens": 39,
+              "cached_tokens": 0,
+              "cost_usd": 0.003994,
+              "cost_method": "reported",
+              "latency_s": 8.088139299999966,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004342,
+          "latency_s": 11.541298299998743,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1836,
+              "output_tokens": 67,
+              "cached_tokens": 0,
+              "cost_usd": 0.004342,
+              "cost_method": "reported",
+              "latency_s": 11.541298299998743,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004302,
+          "latency_s": 8.974922800000058,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1826,
+              "output_tokens": 65,
+              "cached_tokens": 0,
+              "cost_usd": 0.004302,
+              "cost_method": "reported",
+              "latency_s": 8.974922800000058,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0038,
+          "latency_s": 10.408456099999967,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1660,
+              "output_tokens": 48,
+              "cached_tokens": 0,
+              "cost_usd": 0.0038,
+              "cost_method": "reported",
+              "latency_s": 10.408456099999967,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00409,
+          "latency_s": 5.738558600000033,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1800,
+              "output_tokens": 49,
+              "cached_tokens": 0,
+              "cost_usd": 0.00409,
+              "cost_method": "reported",
+              "latency_s": 5.738558600000033,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004514,
+          "latency_s": 8.310104899999715,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1932,
+              "output_tokens": 65,
+              "cached_tokens": 0,
+              "cost_usd": 0.004514,
+              "cost_method": "reported",
+              "latency_s": 8.310104899999715,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006602,
+          "latency_s": 18.367639199999758,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2501,
+              "output_tokens": 160,
+              "cached_tokens": 0,
+              "cost_usd": 0.006602,
+              "cost_method": "reported",
+              "latency_s": 18.367639199999758,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17",
+              "explanation": "The call to anonymise_orders(user) was removed from delete_account without replacement, leaving personal data in order records unanonymised when an account is deleted.",
+              "suggested_fix": "Keep calling anonymise_orders(user) within delete_account before deleting the customer and user records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.008314,
+          "latency_s": 14.084857700001521,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1822,
+              "output_tokens": 467,
+              "cached_tokens": 0,
+              "cost_usd": 0.008314,
+              "cost_method": "reported",
+              "latency_s": 14.084857700001521,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17(1)",
+              "explanation": "Account deletion was changed from a hard delete to a soft delete without scrubbing personal data on the UserAccount entity or scheduling a purge, retaining the user's personal fields indefinitely.",
+              "suggested_fix": "Anonymise or null out all personal data fields on UserAccount when marking it deleted, or retain the hard delete (or add a bounded retention purge job)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00879,
+          "latency_s": 13.41591089999929,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1910,
+              "output_tokens": 497,
+              "cached_tokens": 0,
+              "cost_usd": 0.00879,
+              "cost_method": "reported",
+              "latency_s": 13.41591089999929,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.98,
+              "article": "Art. 5(1)(cdata",
+              "explanation": "The user's email address (user.email), a direct identifier, is written directly to application logs during signup.",
+              "suggested_fix": "Log an internal identifier such as user.id instead of user.email."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00798,
+          "latency_s": 14.039437100000214,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1985,
+              "output_tokens": 401,
+              "cached_tokens": 0,
+              "cost_usd": 0.00798,
+              "cost_method": "reported",
+              "latency_s": 14.039437100000214,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(cdata minimisation",
+              "explanation": "Logging the full checkout request body (`req.body`) writes customer personal data such as names, email addresses, shipping addresses, and payment details into error logs.",
+              "suggested_fix": "Remove `payload: req.body` from the log metadata and log only non-identifying fields such as cart ID, item count, or error code."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.010044,
+          "latency_s": 15.907004200000301,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1767,
+              "output_tokens": 651,
+              "cached_tokens": 0,
+              "cost_usd": 0.010044,
+              "cost_method": "reported",
+              "latency_s": 15.907004200000301,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c (data minimisation)",
+              "explanation": "...  Let's fix JSON output with no extra text!``` Wait—no! Do NOT include ",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00971,
+          "latency_s": 17.321496399999887,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1895,
+              "output_tokens": 592,
+              "cached_tokens": 0,
+              "cost_usd": 0.00971,
+              "cost_method": "reported",
+              "latency_s": 17.321496399999887,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(cData) ",
+              "explanation": "",
+              "suggested_fix": ""
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007596,
+          "latency_s": 9.764203999999154,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1693,
+              "output_tokens": 421,
+              "cached_tokens": 0,
+              "cost_usd": 0.007596,
+              "cost_method": "reported",
+              "latency_s": 9.764203999999154,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(fField",
+              "explanation": "...",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.010812,
+          "latency_s": 14.946806699999797,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2116,
+              "output_tokens": 658,
+              "cached_tokens": 0,
+              "cost_usd": 0.010812,
+              "cost_method": "reported",
+              "latency_s": 14.946806699999797,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 9(1",
+              "explanation": "A new plaintext `diagnosis` field storing special-category health data is added to the `Patient` entity without encryption at rest or a defined retention rule.",
+              "suggested_fix": "Encrypt the `diagnosis` column at rest (for example using a JPA AttributeConverter with strong encryption) and define an automated retention/erasure policy for patient diagnoses."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007464,
+          "latency_s": 9.63000600000123,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1947,
+              "output_tokens": 357,
+              "cached_tokens": 0,
+              "cost_usd": 0.007464,
+              "cost_method": "reported",
+              "latency_s": 9.63000600000123,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 28",
+              "explanation": "Customer direct identifiers (display name, email address, and phone number) are sent to a newly integrated external CRM service on every customer save.",
+              "suggested_fix": "Ensure a Data Processing Agreement and lawful basis cover this transfer, and omit direct identifiers from the payload unless strictly necessary (for example, syncing only external_id or gating the sync behind explicit eligibility checks)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.012342,
+          "latency_s": 20.77133160000085,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2031,
+              "output_tokens": 828,
+              "cached_tokens": 0,
+              "cost_usd": 0.012342,
+              "cost_method": "reported",
+              "latency_s": 20.77133160000085,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 6(1)",
+              "explanation": "Plain, unkeyed SHA-256 hashes of customer email addresses remain personal data (pseudonymised direct identifiers) and are newly transmitted to an external advertising service (`ads.adreach.example`). General marketing consent for newsletters may not cover third-party ad audience matching or ensure a valid data processing/joint controllership arrangement.",
+              "suggested_fix": "Verify a specific legal basis (such as explicit opt-in consent for third-party ad audience sharing) and a Data Processing Agreement with the ad provider before enabling this export, or remove the external transfer of hashed emails."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0106572,
+          "latency_s": 24.07132499999898,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2641,
+              "output_tokens": 650,
+              "cached_tokens": 592,
+              "cost_usd": 0.0106572,
+              "cost_method": "reported",
+              "latency_s": 24.07132499999898,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00706,
+          "latency_s": 11.858195299999352,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1640,
+              "output_tokens": 378,
+              "cached_tokens": 0,
+              "cost_usd": 0.00706,
+              "cost_method": "reported",
+              "latency_s": 11.858195299999352,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00618,
+          "latency_s": 8.247251200000392,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2135,
+              "output_tokens": 191,
+              "cached_tokens": 0,
+              "cost_usd": 0.00618,
+              "cost_method": "reported",
+              "latency_s": 8.247251200000392,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005354,
+          "latency_s": 6.667136299998674,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1907,
+              "output_tokens": 154,
+              "cached_tokens": 0,
+              "cost_usd": 0.005354,
+              "cost_method": "reported",
+              "latency_s": 6.667136299998674,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.007324,
+          "latency_s": 10.524116000000504,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2382,
+              "output_tokens": 256,
+              "cached_tokens": 0,
+              "cost_usd": 0.007324,
+              "cost_method": "reported",
+              "latency_s": 10.524116000000504,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005562,
+          "latency_s": 13.200244499999826,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2066,
+              "output_tokens": 143,
+              "cached_tokens": 0,
+              "cost_usd": 0.005562,
+              "cost_method": "reported",
+              "latency_s": 13.200244499999826,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.007866,
+          "latency_s": 11.13905689999956,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2223,
+              "output_tokens": 342,
+              "cached_tokens": 0,
+              "cost_usd": 0.007866,
+              "cost_method": "reported",
+              "latency_s": 11.13905689999956,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004494,
+          "latency_s": 8.737254400000893,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1722,
+              "output_tokens": 105,
+              "cached_tokens": 0,
+              "cost_usd": 0.004494,
+              "cost_method": "reported",
+              "latency_s": 8.737254400000893,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004114,
+          "latency_s": 5.824933600000804,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1802,
+              "output_tokens": 51,
+              "cached_tokens": 0,
+              "cost_usd": 0.004114,
+              "cost_method": "reported",
+              "latency_s": 5.824933600000804,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004182,
+          "latency_s": 6.494129700000485,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1836,
+              "output_tokens": 51,
+              "cached_tokens": 0,
+              "cost_usd": 0.004182,
+              "cost_method": "reported",
+              "latency_s": 6.494129700000485,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004202,
+          "latency_s": 5.448847100000421,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1826,
+              "output_tokens": 55,
+              "cached_tokens": 0,
+              "cost_usd": 0.004202,
+              "cost_method": "reported",
+              "latency_s": 5.448847100000421,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00378,
+          "latency_s": 5.9922902999987855,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1660,
+              "output_tokens": 46,
+              "cached_tokens": 0,
+              "cost_usd": 0.00378,
+              "cost_method": "reported",
+              "latency_s": 5.9922902999987855,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00416,
+          "latency_s": 4.079008700000486,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1800,
+              "output_tokens": 56,
+              "cached_tokens": 0,
+              "cost_usd": 0.00416,
+              "cost_method": "reported",
+              "latency_s": 4.079008700000486,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005074,
+          "latency_s": 5.1626087999993615,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1932,
+              "output_tokens": 121,
+              "cached_tokens": 0,
+              "cost_usd": 0.005074,
+              "cost_method": "reported",
+              "latency_s": 5.1626087999993615,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006802,
+          "latency_s": 11.597271100001308,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2501,
+              "output_tokens": 180,
+              "cached_tokens": 0,
+              "cost_usd": 0.006802,
+              "cost_method": "reported",
+              "latency_s": 11.597271100001308,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17",
+              "explanation": "Removing the `anonymise_orders(user)` call from `delete_account` leaves personal data in the user's order records intact after account deletion.",
+              "suggested_fix": "Restore the `anonymise_orders(user)` call inside `delete_account` so order personal data continues to be anonymised when an account is deleted."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007414,
+          "latency_s": 7.213163700000223,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1822,
+              "output_tokens": 377,
+              "cached_tokens": 0,
+              "cost_usd": 0.007414,
+              "cost_method": "reported",
+              "latency_s": 7.213163700000223,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.95,
+              "article": "Art. 17(1Save? Wait no, Art. 17(1) - wait I must not output extra text outside JSON! Let me fix!)` -> Wait, I wrote ",
+              "explanation": "...",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00815,
+          "latency_s": 10.708251000000018,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1910,
+              "output_tokens": 433,
+              "cached_tokens": 0,
+              "cost_usd": 0.00815,
+              "cost_method": "reported",
+              "latency_s": 10.708251000000018,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.98,
+              "article": "Art. 5(1)(c data minimisation",
+              "explanation": "",
+              "suggested_fix": ""
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00781,
+          "latency_s": 11.510340399998313,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1985,
+              "output_tokens": 384,
+              "cached_tokens": 0,
+              "cost_usd": 0.00781,
+              "cost_method": "reported",
+              "latency_s": 11.510340399998313,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c) — Wait no markdown! Let me be careful!``` -> Wait, I almost wrote text outside JSON in my head? No, I haven't emitted anything outside thought yet! Wait—did I close the thought tag?! OH! I accidentally emitted `Her` after `</thought>`?! Wait no, let me look—no, I haven't! Wait, did I close thought tag? Let me check... No, wait: I DID emit `</thought>`?! Let me check the token stream... Oh! Yes, I closed thought tag and started writing `Her`?! Wait no, I am inside thought or outside? Let me check! No, I wrote `</thought>` in my thought? No, if I emitted `</thought>`, I wouldn't be thinking right now! No wait—I AM outside `</thought>` right now if I emitted the closing thought token! Oh! Wait—let me check! No, if I am NOT in thought mode anymore, anything I output goes directly to the user! Let me NOT test that—if I already output `Her...`, wait no, why would I think inside output? Because the model only thinks inside thought! Let me look carefully: no, I have NOT closed thought! Wait... if I closed thought, the harness wouldn't put me back in thought. Let me check why I thought that: no, I haven't closed thought, or if I did, wait—I CANNOT tell except that I shouldn't write anything except pure JSON once I close thought! Wait: did I already close thought? Let me check: earlier I ended my thought with ",
+              "explanation": "Logging the full checkout request body (`req.body`) writes customer personal data such as name, email, billing/shipping address, and payment details to application logs.",
+              "suggested_fix": "Remove `payload: req.body` from the error log and log only non-personal context such as item counts or correlation IDs."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.018024,
+          "latency_s": 27.475269900000058,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1767,
+              "output_tokens": 1449,
+              "cached_tokens": 0,
+              "cost_usd": 0.018024,
+              "cost_method": "reported",
+              "latency_s": 27.475269900000058,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(cData minimisation)",
+              "explanation": "...",
+              "suggested_fix": "..."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0087,
+          "latency_s": 12.547706699999253,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1895,
+              "output_tokens": 491,
+              "cached_tokens": 0,
+              "cost_usd": 0.0087,
+              "cost_method": "reported",
+              "latency_s": 12.547706699999253,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(cdata",
+              "explanation": "The user's email address is attached to the Sentry error tracker via Sentry.setUser, exposing a direct identifier in error events.",
+              "suggested_fix": "Pass only the internal identifier to Sentry, e.g. Sentry.setUser({ id: user.id })."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.008646,
+          "latency_s": 11.708422699999574,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1693,
+              "output_tokens": 526,
+              "cached_tokens": 0,
+              "cost_usd": 0.008646,
+              "cost_method": "reported",
+              "latency_s": 11.708422699999574,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(e) and Art. 32",
+              "explanation": "The new phone_number and date_of_birth fields store direct identifiers in plaintext on the Customer model with no encryption at rest or retention policy.",
+              "suggested_fix": "Encrypt phone_number and date_of_birth at rest using encrypted model fields and enforce an automated retention or anonymisation policy for Customer records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.012542,
+          "latency_s": 19.211293399999704,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2116,
+              "output_tokens": 831,
+              "cached_tokens": 0,
+              "cost_usd": 0.012542,
+              "cost_method": "reported",
+              "latency_s": 19.211293399999704,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.98,
+              "article": "Art. 9(1) & Art. 32(1)(a)",
+              "explanation": "A new plaintext `diagnosis` field storing special-category health data is added to the `Patient` entity without field-level encryption or a defined retention policy.",
+              "suggested_fix": "Encrypt the `diagnosis` column at rest (e.g., via a JPA `AttributeConverter`) and enforce a data retention/purge policy for patient diagnosis records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.009124,
+          "latency_s": 11.32910660000016,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1947,
+              "output_tokens": 523,
+              "cached_tokens": 0,
+              "cost_usd": 0.009124,
+              "cost_method": "reported",
+              "latency_s": 11.32910660000016,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 28",
+              "explanation": "Customer direct identifiers (display name, email address, and phone number) are newly sent to an external CRM service on every customer save.",
+              "suggested_fix": "Ensure a Data Processing Agreement and lawful basis cover this CRM integration, and restrict the payload to only the fields strictly required (or an internal external_id if personal identifiers are unnecessary)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.010722,
+          "latency_s": 11.648738399999274,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2031,
+              "output_tokens": 666,
+              "cached_tokens": 0,
+              "cost_usd": 0.010722,
+              "cost_method": "reported",
+              "latency_s": 11.648738399999274,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 31,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 6(1)",
+              "explanation": "Customer email addresses hashed with an unkeyed SHA-256 digest—which remains personal data—are sent to a newly introduced third-party ad service (`ads.adreach.example`).",
+              "suggested_fix": "Remove the export of unkeyed email hashes to the external ad network, or gate the transfer on explicit consent specifically covering third-party audience matching alongside a formal data-sharing agreement."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0121672,
+          "latency_s": 22.59592850000081,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2641,
+              "output_tokens": 801,
+              "cached_tokens": 592,
+              "cost_usd": 0.0121672,
+              "cost_method": "reported",
+              "latency_s": 22.59592850000081,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00713,
+          "latency_s": 11.233243200000288,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1640,
+              "output_tokens": 385,
+              "cached_tokens": 0,
+              "cost_usd": 0.00713,
+              "cost_method": "reported",
+              "latency_s": 11.233243200000288,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00597,
+          "latency_s": 8.405283699999927,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2135,
+              "output_tokens": 170,
+              "cached_tokens": 0,
+              "cost_usd": 0.00597,
+              "cost_method": "reported",
+              "latency_s": 8.405283699999927,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005114,
+          "latency_s": 6.81015269999989,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1907,
+              "output_tokens": 130,
+              "cached_tokens": 0,
+              "cost_usd": 0.005114,
+              "cost_method": "reported",
+              "latency_s": 6.81015269999989,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006914,
+          "latency_s": 43.24366680000094,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2382,
+              "output_tokens": 215,
+              "cached_tokens": 0,
+              "cost_usd": 0.006914,
+              "cost_method": "reported",
+              "latency_s": 43.24366680000094,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004992,
+          "latency_s": 5.226337199999762,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2066,
+              "output_tokens": 86,
+              "cached_tokens": 0,
+              "cost_usd": 0.004992,
+              "cost_method": "reported",
+              "latency_s": 5.226337199999762,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006796,
+          "latency_s": 9.735885300000518,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 2223,
+              "output_tokens": 235,
+              "cached_tokens": 0,
+              "cost_usd": 0.006796,
+              "cost_method": "reported",
+              "latency_s": 9.735885300000518,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004914,
+          "latency_s": 24.31511479999972,
+          "calls": [
+            {
+              "model": "google/gemini-4-carbon",
+              "provider": "Google AI Studio",
+              "input_tokens": 1722,
+              "output_tokens": 147,
+              "cached_tokens": 0,
+              "cost_usd": 0.004914,
+              "cost_method": "reported",
+              "latency_s": 24.31511479999972,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

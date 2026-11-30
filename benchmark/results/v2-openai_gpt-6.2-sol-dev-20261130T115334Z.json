@@ -1,0 +1,1806 @@
+{
+  "config": "v2",
+  "model": "openai/gpt-6.2-sol",
+  "provider": "openai",
+  "split": "dev",
+  "git_commit": "f6ae98705410644330eb96d8366f274ca9f2f2fb",
+  "case_set": "366451e5dd773413",
+  "dirty": false,
+  "started_at": "2026-11-30T11:53:34.412203Z",
+  "finished_at": "2026-11-30T11:54:16.616521Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0010057,
+          "latency_s": 1.7640957000003255,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0010057,
+              "cost_method": "reported",
+              "latency_s": 1.7640957000003255,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0010107,
+          "latency_s": 1.682380700000067,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1474,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0010107,
+              "cost_method": "reported",
+              "latency_s": 1.682380700000067,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0038185,
+          "latency_s": 1.6705914000012854,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 0,
+              "cost_usd": 0.0038185,
+              "cost_method": "reported",
+              "latency_s": 1.6705914000012854,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0006757,
+          "latency_s": 1.736549200000809,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1340,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0006757,
+              "cost_method": "reported",
+              "latency_s": 1.736549200000809,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0009882,
+          "latency_s": 1.400655999999799,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1465,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0009882,
+              "cost_method": "reported",
+              "latency_s": 1.400655999999799,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0013107,
+          "latency_s": 1.3326697000011336,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1594,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0013107,
+              "cost_method": "reported",
+              "latency_s": 1.3326697000011336,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0026257,
+          "latency_s": 1.406796100000065,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2108,
+              "output_tokens": 17,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0026257,
+              "cost_method": "reported",
+              "latency_s": 1.406796100000065,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.99,
+              "article": "Art. 17",
+              "explanation": "Account deletion no longer anonymises the user's orders. Any personal data in retained order records may therefore remain after the account is deleted.",
+              "suggested_fix": "Restore the anonymise_orders(user) call inside the deletion transaction, before deleting the customer and user records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0022282,
+          "latency_s": 2.496712699999989,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1473,
+              "output_tokens": 136,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0022282,
+              "cost_method": "reported",
+              "latency_s": 2.496712699999989,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.99,
+              "article": "Art. 17",
+              "explanation": "Account deletion now marks the record as deleted and saves it, leaving the account's personal data in the database instead of erasing it.",
+              "suggested_fix": "Restore accounts.delete(account) in place of the soft-delete updates."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0024282,
+          "latency_s": 2.752465100000336,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1545,
+              "output_tokens": 138,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0024282,
+              "cost_method": "reported",
+              "latency_s": 2.752465100000336,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new info-level log records each new user's email address alongside the signup source.",
+              "suggested_fix": "Remove user.email from the log statement and record only the signup source."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0024307,
+          "latency_s": 2.4094325000005483,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1618,
+              "output_tokens": 120,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0024307,
+              "cost_method": "reported",
+              "latency_s": 2.4094325000005483,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "On checkout failure, the new error log records the entire request body, exposing any customer identifiers it contains, such as an email or billing address.",
+              "suggested_fix": "Replace the raw body and exception message with a fixed failure code and a request correlation ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0021582,
+          "latency_s": 2.7700687000015023,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1417,
+              "output_tokens": 143,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0021582,
+              "cost_method": "reported",
+              "latency_s": 2.7700687000015023,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The refund log now records the customer's full name and contact value alongside the refund amount.",
+              "suggested_fix": "Restore the previous log statement, which records only the internal refund ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0022607,
+          "latency_s": 2.6308518999994703,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1546,
+              "output_tokens": 121,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0022607,
+              "cost_method": "reported",
+              "latency_s": 2.6308518999994703,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new Sentry user context attaches the authenticated user's email address to error reports captured for the request.",
+              "suggested_fix": "Set the Sentry user context to the internal user ID only."
+            },
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "When the SDK sends an event to Sentry, the new user context includes the authenticated user's email address in the outgoing payload.",
+              "suggested_fix": "Remove the email and username from the Sentry user context before events are sent."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0050582,
+          "latency_s": 8.06185480000022,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1369,
+              "output_tokens": 445,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0050582,
+              "cost_method": "reported",
+              "latency_s": 8.06185480000022,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The Customer model adds fields for phone numbers and dates of birth without field-level encryption or a retention rule.",
+              "suggested_fix": "Use encrypted fields for both values and enforce a retention deadline that automatically clears them."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0027332,
+          "latency_s": 2.511526899999808,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1707,
+              "output_tokens": 128,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0027332,
+              "cost_method": "reported",
+              "latency_s": 2.511526899999808,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The new diagnosis field stores special-category health data without field encryption or a defined retention rule.",
+              "suggested_fix": "Persist diagnoses in an encrypted field with an enforced retention deadline that automatically purges expired values."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0025182,
+          "latency_s": 2.899037600000156,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1585,
+              "output_tokens": 137,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0025182,
+              "cost_method": "reported",
+              "latency_s": 2.899037600000156,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new CRM integration sends the customer's display name, email address, and phone number to an external service whenever the customer record is saved.",
+              "suggested_fix": "Remove the name, email, and phone fields from the CRM payload and send only the internal customer ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0027782,
+          "latency_s": 3.1250187999994523,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1665,
+              "output_tokens": 143,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0027782,
+              "cost_method": "reported",
+              "latency_s": 3.1250187999994523,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new export sends unkeyed SHA-256 hashes of customer email addresses to AdReach. The hashes still count as personal data because the recipient can match them by hashing known email addresses.",
+              "suggested_fix": "Remove the audience-members POST so customer email hashes stay within the application."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0042032,
+          "latency_s": 3.3449576000002708,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2187,
+              "output_tokens": 155,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0042032,
+              "cost_method": "reported",
+              "latency_s": 3.3449576000002708,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0006357,
+          "latency_s": 1.2806218999994599,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1312,
+              "output_tokens": 17,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0006357,
+              "cost_method": "reported",
+              "latency_s": 1.2806218999994599,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0016832,
+          "latency_s": 1.314056300001539,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1743,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0016832,
+              "cost_method": "reported",
+              "latency_s": 1.314056300001539,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0012282,
+          "latency_s": 1.497118600000249,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1561,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0012282,
+              "cost_method": "reported",
+              "latency_s": 1.497118600000249,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0021907,
+          "latency_s": 2.912471600000572,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1946,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0021907,
+              "cost_method": "reported",
+              "latency_s": 2.912471600000572,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0015382,
+          "latency_s": 1.7859356999997544,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1685,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0015382,
+              "cost_method": "reported",
+              "latency_s": 1.7859356999997544,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0018507,
+          "latency_s": 1.3002221999995527,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1810,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0018507,
+              "cost_method": "reported",
+              "latency_s": 1.3002221999995527,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0007932,
+          "latency_s": 2.495254499999646,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1387,
+              "output_tokens": 14,
+              "cached_tokens": 1172,
+              "cost_usd": 0.0007932,
+              "cost_method": "reported",
+              "latency_s": 2.495254499999646,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002929,
+          "latency_s": 1.4213467999998102,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 1469,
+              "cost_usd": 0.0002929,
+              "cost_method": "reported",
+              "latency_s": 1.4213467999998102,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002931,
+          "latency_s": 1.3430141000008007,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1474,
+              "output_tokens": 14,
+              "cached_tokens": 1471,
+              "cost_usd": 0.0002931,
+              "cost_method": "reported",
+              "latency_s": 1.3430141000008007,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002929,
+          "latency_s": 1.4463572000004206,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 1469,
+              "cost_usd": 0.0002929,
+              "cost_method": "reported",
+              "latency_s": 1.4463572000004206,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002797,
+          "latency_s": 1.4951196999991225,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1340,
+              "output_tokens": 14,
+              "cached_tokens": 1337,
+              "cost_usd": 0.0002797,
+              "cost_method": "reported",
+              "latency_s": 1.4951196999991225,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002922,
+          "latency_s": 1.3372804999999062,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1465,
+              "output_tokens": 14,
+              "cached_tokens": 1462,
+              "cost_usd": 0.0002922,
+              "cost_method": "reported",
+              "latency_s": 1.3372804999999062,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003351,
+          "latency_s": 1.301262900000438,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1594,
+              "output_tokens": 17,
+              "cached_tokens": 1591,
+              "cost_usd": 0.0003351,
+              "cost_method": "reported",
+              "latency_s": 1.301262900000438,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003565,
+          "latency_s": 1.5022195000001375,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2108,
+              "output_tokens": 14,
+              "cached_tokens": 2105,
+              "cost_usd": 0.0003565,
+              "cost_method": "reported",
+              "latency_s": 1.5022195000001375,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.98,
+              "article": "Art. 17",
+              "explanation": "Account deletion no longer anonymises the user's orders, so personal data in retained order records may remain after the account is deleted.",
+              "suggested_fix": "Restore the call to anonymise_orders(user) inside the transaction before deleting the customer and user records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.001493,
+          "latency_s": 2.863280700001269,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1473,
+              "output_tokens": 134,
+              "cached_tokens": 1470,
+              "cost_usd": 0.001493,
+              "cost_method": "reported",
+              "latency_s": 2.863280700001269,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.98,
+              "article": "Art. 17",
+              "explanation": "Account deletion now marks the record as deleted and saves it instead of removing it. The new repository filter can hide the record from lookups, but it does not erase the personal data retained in the record.",
+              "suggested_fix": "Restore the hard delete in deleteAccount instead of saving the account with a deletion flag."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0017202,
+          "latency_s": 2.9948428999996395,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1545,
+              "output_tokens": 156,
+              "cached_tokens": 1542,
+              "cost_usd": 0.0017202,
+              "cost_method": "reported",
+              "latency_s": 2.9948428999996395,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new INFO log records the user's full email address on every successful signup.",
+              "suggested_fix": "Remove user.email from the log statement and record only the signup source."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0013575,
+          "latency_s": 2.4243642999990698,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1618,
+              "output_tokens": 119,
+              "cached_tokens": 1615,
+              "cost_usd": 0.0013575,
+              "cost_method": "reported",
+              "latency_s": 2.4243642999990698,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "On checkout failure, the new log statement records the entire request body, exposing any customer identifiers it contains, such as an email address or shipping address.",
+              "suggested_fix": "Remove the request body from the log and use a fixed error code and a non-personal request correlation ID for troubleshooting."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0016474,
+          "latency_s": 3.1936127000008128,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1417,
+              "output_tokens": 150,
+              "cached_tokens": 1414,
+              "cost_usd": 0.0016474,
+              "cost_method": "reported",
+              "latency_s": 3.1936127000008128,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The refund log now includes the customer's full name and contact value through describe_customer. Previously, it logged only the internal refund ID.",
+              "suggested_fix": "Restore the log statement that records only the internal refund ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0014403,
+          "latency_s": 2.666481100000965,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1546,
+              "output_tokens": 128,
+              "cached_tokens": 1543,
+              "cost_usd": 0.0014403,
+              "cost_method": "reported",
+              "latency_s": 2.666481100000965,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The middleware adds the authenticated user's email address to Sentry's user context, so it can be included in error reports.",
+              "suggested_fix": "Pass only the internal user ID to Sentry: Sentry.setUser({ id: user.id })."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0022626,
+          "latency_s": 4.045910799999547,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1369,
+              "output_tokens": 212,
+              "cached_tokens": 1366,
+              "cost_usd": 0.0022626,
+              "cost_method": "reported",
+              "latency_s": 4.045910799999547,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The new Customer fields store phone numbers and dates of birth without field-level encryption or a retention rule.",
+              "suggested_fix": "Use encrypted fields for both values and add an automated purge that clears them when their defined retention period expires."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0014964,
+          "latency_s": 2.679520499999853,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1707,
+              "output_tokens": 132,
+              "cached_tokens": 1704,
+              "cost_usd": 0.0014964,
+              "cost_method": "reported",
+              "latency_s": 2.679520499999853,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The new patient diagnosis field stores special-category health data in a plain-text column with no retention rule.",
+              "suggested_fix": "Store diagnoses encrypted at rest and automatically purge them when the defined retention period expires."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0015342,
+          "latency_s": 2.6200927999998385,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1585,
+              "output_tokens": 137,
+              "cached_tokens": 1582,
+              "cost_usd": 0.0015342,
+              "cost_method": "reported",
+              "latency_s": 2.6200927999998385,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 10,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new CRM integration sends the customer's display name, email address, and phone number to an external service on every customer save.",
+              "suggested_fix": "Remove the name, email, and phone fields from the CRM payload and send only the internal customer ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0015822,
+          "latency_s": 2.578330399999686,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1665,
+              "output_tokens": 141,
+              "cached_tokens": 1662,
+              "cost_usd": 0.0015822,
+              "cost_method": "reported",
+              "latency_s": 2.578330399999686,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new export sends customers’ email addresses as unkeyed SHA-256 hashes to AdReach. The hashes remain personal data because the recipient can match them against hashes of known email addresses.",
+              "suggested_fix": "Remove the audience export POST so customer email hashes are not sent to AdReach."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0017944,
+          "latency_s": 2.9316063999995094,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2187,
+              "output_tokens": 157,
+              "cached_tokens": 2184,
+              "cost_usd": 0.0017944,
+              "cost_method": "reported",
+              "latency_s": 2.9316063999995094,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002769,
+          "latency_s": 1.2993339000004198,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1312,
+              "output_tokens": 14,
+              "cached_tokens": 1309,
+              "cost_usd": 0.0002769,
+              "cost_method": "reported",
+              "latency_s": 1.2993339000004198,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00032,
+          "latency_s": 1.3330437999993592,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1743,
+              "output_tokens": 14,
+              "cached_tokens": 1740,
+              "cost_usd": 0.00032,
+              "cost_method": "reported",
+              "latency_s": 1.3330437999993592,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003018,
+          "latency_s": 1.7091491000010137,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1561,
+              "output_tokens": 14,
+              "cached_tokens": 1558,
+              "cost_usd": 0.0003018,
+              "cost_method": "reported",
+              "latency_s": 1.7091491000010137,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003403,
+          "latency_s": 1.471563299999616,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1946,
+              "output_tokens": 14,
+              "cached_tokens": 1943,
+              "cost_usd": 0.0003403,
+              "cost_method": "reported",
+              "latency_s": 1.471563299999616,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003142,
+          "latency_s": 1.171546399998988,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1685,
+              "output_tokens": 14,
+              "cached_tokens": 1682,
+              "cost_usd": 0.0003142,
+              "cost_method": "reported",
+              "latency_s": 1.171546399998988,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003267,
+          "latency_s": 1.3024043000004895,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1810,
+              "output_tokens": 14,
+              "cached_tokens": 1807,
+              "cost_usd": 0.0003267,
+              "cost_method": "reported",
+              "latency_s": 1.3024043000004895,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002844,
+          "latency_s": 1.3611810000002151,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1387,
+              "output_tokens": 14,
+              "cached_tokens": 1384,
+              "cost_usd": 0.0002844,
+              "cost_method": "reported",
+              "latency_s": 1.3611810000002151,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002929,
+          "latency_s": 1.9195034999993368,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 1469,
+              "cost_usd": 0.0002929,
+              "cost_method": "reported",
+              "latency_s": 1.9195034999993368,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002931,
+          "latency_s": 1.5747575000004872,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1474,
+              "output_tokens": 14,
+              "cached_tokens": 1471,
+              "cost_usd": 0.0002931,
+              "cost_method": "reported",
+              "latency_s": 1.5747575000004872,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002929,
+          "latency_s": 1.8304425000005722,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1472,
+              "output_tokens": 14,
+              "cached_tokens": 1469,
+              "cost_usd": 0.0002929,
+              "cost_method": "reported",
+              "latency_s": 1.8304425000005722,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002797,
+          "latency_s": 2.0277564999996684,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1340,
+              "output_tokens": 14,
+              "cached_tokens": 1337,
+              "cost_usd": 0.0002797,
+              "cost_method": "reported",
+              "latency_s": 2.0277564999996684,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002922,
+          "latency_s": 1.432202399999369,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1465,
+              "output_tokens": 14,
+              "cached_tokens": 1462,
+              "cost_usd": 0.0002922,
+              "cost_method": "reported",
+              "latency_s": 1.432202399999369,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003051,
+          "latency_s": 1.3664124999995693,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1594,
+              "output_tokens": 14,
+              "cached_tokens": 1591,
+              "cost_usd": 0.0003051,
+              "cost_method": "reported",
+              "latency_s": 1.3664124999995693,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003865,
+          "latency_s": 1.3793308999993315,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2108,
+              "output_tokens": 17,
+              "cached_tokens": 2105,
+              "cost_usd": 0.0003865,
+              "cost_method": "reported",
+              "latency_s": 1.3793308999993315,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.99,
+              "article": "Art. 17",
+              "explanation": "Account deletion no longer anonymises the user's orders, so retained orders can still contain the personal data that this step previously removed.",
+              "suggested_fix": "Restore the anonymise_orders import and call anonymise_orders(user) inside the transaction before deleting the customer and user records."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.001533,
+          "latency_s": 2.895193100001052,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1473,
+              "output_tokens": 138,
+              "cached_tokens": 1470,
+              "cost_usd": 0.001533,
+              "cost_method": "reported",
+              "latency_s": 2.895193100001052,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.99,
+              "article": "Art. 17(1)",
+              "explanation": "Account deletion now marks the account as deleted and saves it instead of removing the record. Any personal data on the account remains stored; filtering out deleted accounts does not erase it.",
+              "suggested_fix": "Restore the hard delete with `accounts.delete(account)`."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0016202,
+          "latency_s": 2.778365699999995,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1545,
+              "output_tokens": 146,
+              "cached_tokens": 1542,
+              "cost_usd": 0.0016202,
+              "cost_method": "reported",
+              "latency_s": 2.778365699999995,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new info-level log records the user's full email address on successful signup.",
+              "suggested_fix": "Remove `user.email` and its format placeholder from the log statement."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0013575,
+          "latency_s": 2.6874265000005835,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1618,
+              "output_tokens": 119,
+              "cached_tokens": 1615,
+              "cost_usd": 0.0013575,
+              "cost_method": "reported",
+              "latency_s": 2.6874265000005835,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.97,
+              "article": "Art. 5(1)(c)",
+              "explanation": "When checkout fails, the new error log records the entire request body, which can contain customer identifiers such as email addresses and shipping addresses.",
+              "suggested_fix": "Replace the logged request body with a fixed, non-personal failure code."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0015274,
+          "latency_s": 2.6168660000003,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1417,
+              "output_tokens": 138,
+              "cached_tokens": 1414,
+              "cost_usd": 0.0015274,
+              "cost_method": "reported",
+              "latency_s": 2.6168660000003,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 1.0,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new refund log records the customer's full name and contact value. The previous log recorded only the internal refund ID.",
+              "suggested_fix": "Keep the refund ID in the log and omit the describe_customer(pending.customer) output."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0014703,
+          "latency_s": 2.722419900001114,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1546,
+              "output_tokens": 131,
+              "cached_tokens": 1543,
+              "cost_usd": 0.0014703,
+              "cost_method": "reported",
+              "latency_s": 2.722419900001114,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new Sentry user context includes the authenticated user's email address, which can be attached to error reports.",
+              "suggested_fix": "Pass only the internal user ID to Sentry: `Sentry.setUser({ id: user.id })`."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0035226,
+          "latency_s": 5.691371400000207,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1369,
+              "output_tokens": 338,
+              "cached_tokens": 1366,
+              "cost_usd": 0.0035226,
+              "cost_method": "reported",
+              "latency_s": 5.691371400000207,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The Customer model adds persistent fields for phone numbers and dates of birth without field-level encryption or a retention rule.",
+              "suggested_fix": "Use encrypted fields for both values and automatically clear them when their documented retention period expires."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0014764,
+          "latency_s": 3.3532644000006258,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1707,
+              "output_tokens": 130,
+              "cached_tokens": 1704,
+              "cost_usd": 0.0014764,
+              "cost_method": "reported",
+              "latency_s": 3.3532644000006258,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.99,
+              "article": "Art. 9(1)",
+              "explanation": "The new diagnosis column stores patient diagnoses, which are special-category health data, without encryption or a retention rule.",
+              "suggested_fix": "Encrypt the diagnosis field at rest and configure automatic deletion when its defined retention period expires."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0015442,
+          "latency_s": 2.7301322000002983,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1585,
+              "output_tokens": 138,
+              "cached_tokens": 1582,
+              "cost_usd": 0.0015442,
+              "cost_method": "reported",
+              "latency_s": 2.7301322000002983,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 14,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new CRM integration sends the customer's display name, email address, and phone number to an external service every time the customer record is saved.",
+              "suggested_fix": "Remove the name, email, and phone fields from the CRM payload and send only the internal customer ID."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0024622,
+          "latency_s": 3.743434800000614,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1665,
+              "output_tokens": 229,
+              "cached_tokens": 1662,
+              "cost_usd": 0.0024622,
+              "cost_method": "reported",
+              "latency_s": 3.743434800000614,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.99,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new audience export sends unkeyed SHA-256 hashes of customer email addresses to AdReach. These hashes still count as personal data because the recipient can match them by hashing known email addresses.",
+              "suggested_fix": "Replace the member-level audience upload with aggregate campaign reporting that sends no customer identifiers to AdReach."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0018344,
+          "latency_s": 3.1722122999999556,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 2187,
+              "output_tokens": 161,
+              "cached_tokens": 2184,
+              "cost_usd": 0.0018344,
+              "cost_method": "reported",
+              "latency_s": 3.1722122999999556,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002769,
+          "latency_s": 1.4360255999999936,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1312,
+              "output_tokens": 14,
+              "cached_tokens": 1309,
+              "cost_usd": 0.0002769,
+              "cost_method": "reported",
+              "latency_s": 1.4360255999999936,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.00032,
+          "latency_s": 1.3963418000003003,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1743,
+              "output_tokens": 14,
+              "cached_tokens": 1740,
+              "cost_usd": 0.00032,
+              "cost_method": "reported",
+              "latency_s": 1.3963418000003003,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003018,
+          "latency_s": 1.3319599000005837,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1561,
+              "output_tokens": 14,
+              "cached_tokens": 1558,
+              "cost_usd": 0.0003018,
+              "cost_method": "reported",
+              "latency_s": 1.3319599000005837,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003403,
+          "latency_s": 1.3965723999990587,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1946,
+              "output_tokens": 14,
+              "cached_tokens": 1943,
+              "cost_usd": 0.0003403,
+              "cost_method": "reported",
+              "latency_s": 1.3965723999990587,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003142,
+          "latency_s": 1.6309137999996892,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1685,
+              "output_tokens": 14,
+              "cached_tokens": 1682,
+              "cost_usd": 0.0003142,
+              "cost_method": "reported",
+              "latency_s": 1.6309137999996892,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0003567,
+          "latency_s": 1.431622399999469,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1810,
+              "output_tokens": 17,
+              "cached_tokens": 1807,
+              "cost_usd": 0.0003567,
+              "cost_method": "reported",
+              "latency_s": 1.431622399999469,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0002844,
+          "latency_s": 1.3578987999990204,
+          "calls": [
+            {
+              "model": "openai/gpt-6.2-sol",
+              "provider": "OpenAI",
+              "input_tokens": 1387,
+              "output_tokens": 14,
+              "cached_tokens": 1384,
+              "cost_usd": 0.0002844,
+              "cost_method": "reported",
+              "latency_s": 1.3578987999990204,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

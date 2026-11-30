@@ -1,0 +1,1796 @@
+{
+  "config": "v2",
+  "model": "anthropic/claude-sonnet-5.5",
+  "provider": "anthropic",
+  "split": "dev",
+  "git_commit": "f6ae98705410644330eb96d8366f274ca9f2f2fb",
+  "case_set": "366451e5dd773413",
+  "dirty": false,
+  "started_at": "2026-11-30T11:53:34.413204Z",
+  "finished_at": "2026-11-30T11:54:10.827726Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004812,
+          "latency_s": 2.305829899998571,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2356,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004812,
+              "cost_method": "reported",
+              "latency_s": 2.305829899998571,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004884,
+          "latency_s": 3.9190178999997443,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2392,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004884,
+              "cost_method": "reported",
+              "latency_s": 3.9190178999997443,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004924,
+          "latency_s": 3.5370794999998907,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2412,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004924,
+              "cost_method": "reported",
+              "latency_s": 3.5370794999998907,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004512,
+          "latency_s": 2.3808874000005744,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2206,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004512,
+              "cost_method": "reported",
+              "latency_s": 2.3808874000005744,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0049,
+          "latency_s": 1.6260856999997486,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2400,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.0049,
+              "cost_method": "reported",
+              "latency_s": 1.6260856999997486,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005234,
+          "latency_s": 1.0181692999994993,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2567,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005234,
+              "cost_method": "reported",
+              "latency_s": 1.0181692999994993,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006618,
+          "latency_s": 1.0205124000003707,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3259,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006618,
+              "cost_method": "reported",
+              "latency_s": 1.0205124000003707,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.8,
+              "article": "Art. 17",
+              "explanation": "The call to anonymise_orders(user) was removed from delete_account, and nothing in the diff moves it elsewhere. Personal data held on the user's orders (name, address and similar) may now survive account deletion.",
+              "suggested_fix": "Restore the anonymise_orders(user) call inside the transaction before the user is deleted, or call it from another step that still runs on account deletion."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00819,
+          "latency_s": 4.220031900000322,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2360,
+              "output_tokens": 347,
+              "cached_tokens": 0,
+              "cost_usd": 0.00819,
+              "cost_method": "reported",
+              "latency_s": 4.220031900000322,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.85,
+              "article": "Art. 17(1)",
+              "explanation": "The hard delete of the user account (`accounts.delete(account)`) was replaced by a soft delete that only sets deleted/deletedAt flags. The account's personal fields (email, name, etc.) are kept, so the erasure request is no longer honoured.",
+              "suggested_fix": "Keep the hard delete, or anonymise/clear all personal fields on the account (email, name, address, etc.) when marking it deleted, and add a purge job that removes the row after a short retention period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007498,
+          "latency_s": 2.4991393000000244,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2519,
+              "output_tokens": 246,
+              "cached_tokens": 0,
+              "cost_usd": 0.007498,
+              "cost_method": "reported",
+              "latency_s": 2.4991393000000244,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The signup view writes the new user's email address, a direct identifier, to the application logs at info level. Logs are typically retained and widely accessible, so this spreads personal data without need.",
+              "suggested_fix": "Log the internal user id instead of the email, e.g. logger.info(\"New signup: user_id=%s via %s\", user.id, form.cleaned_data[\"source\"])."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007078,
+          "latency_s": 2.262792300000001,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2549,
+              "output_tokens": 198,
+              "cached_tokens": 0,
+              "cost_usd": 0.007078,
+              "cost_method": "reported",
+              "latency_s": 2.262792300000001,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.8,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The checkout error handler logs the entire request body (`req.body`), which for a checkout typically carries customer name, email, address and payment details, so direct identifiers are written to the logs.",
+              "suggested_fix": "Remove `payload: req.body` from the log call and log only non-personal fields such as an order or request ID, or a whitelist of safe fields."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006572,
+          "latency_s": 2.5640832999997656,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2316,
+              "output_tokens": 194,
+              "cached_tokens": 0,
+              "cost_usd": 0.006572,
+              "cost_method": "reported",
+              "latency_s": 2.5640832999997656,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.8,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The refund log line now writes the customer's full name and contact details (via describe_customer, which formats full_name and contact) into application logs, where previously only the refund id was logged.",
+              "suggested_fix": "Log only the refund pk and the amount/currency, or the internal customer id, and drop describe_customer from the log statement."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006692,
+          "latency_s": 2.091097599999557,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2476,
+              "output_tokens": 174,
+              "cached_tokens": 0,
+              "cost_usd": 0.006692,
+              "cost_method": "reported",
+              "latency_s": 2.091097599999557,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "Sentry.setUser attaches the user's email address and username, which are direct identifiers, to every error event sent to Sentry, an external service. The change newly sends this personal data to that third party.",
+              "suggested_fix": "Send only the internal user id: Sentry.setUser({ id: user.id }), and drop email and username."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006314,
+          "latency_s": 1.9620128999995359,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2217,
+              "output_tokens": 188,
+              "cached_tokens": 0,
+              "cost_usd": 0.006314,
+              "cost_method": "reported",
+              "latency_s": 1.9620128999995359,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(e)",
+              "explanation": "New Customer fields phone_number and date_of_birth hold direct identifiers in plaintext, with no encryption at rest and no retention or deletion rule.",
+              "suggested_fix": "Store these fields with field-level encryption (e.g. an encrypted field type) and add a retention or purge rule that clears them when the account is deleted or after a defined period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007328,
+          "latency_s": 2.0467009999993024,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2734,
+              "output_tokens": 186,
+              "cached_tokens": 0,
+              "cost_usd": 0.007328,
+              "cost_method": "reported",
+              "latency_s": 2.0467009999993024,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 9(1)",
+              "explanation": "A new plaintext `diagnosis` column holds health data, which is special-category data. It has no encryption at rest and no retention rule.",
+              "suggested_fix": "Encrypt the field at rest, for example with a JPA AttributeConverter or column-level encryption, and define a retention or purge rule for diagnosis data."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007018,
+          "latency_s": 2.3030503999998473,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2559,
+              "output_tokens": 190,
+              "cached_tokens": 0,
+              "cost_usd": 0.007018,
+              "cost_method": "reported",
+              "latency_s": 2.3030503999998473,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.92,
+              "article": "Art. 44",
+              "explanation": "The customer's name, email address and phone number are sent to an external CRM service (relatecrm). This change introduces the new transfer, and it runs on every customer save.",
+              "suggested_fix": "Send only the internal external_id, or confirm a legal basis, a data processing agreement and transfer safeguards for the CRM vendor, and limit the payload to the fields the CRM actually needs."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007338,
+          "latency_s": 2.281537799999569,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2669,
+              "output_tokens": 200,
+              "cached_tokens": 0,
+              "cost_usd": 0.007338,
+              "cost_method": "reported",
+              "latency_s": 2.281537799999569,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 44",
+              "explanation": "Unkeyed SHA-256 hashes of customer email addresses are posted to an external ad platform (ads.adreach.example). A plain hash of an email still counts as a direct identifier, so this newly sends customer personal data to a third party.",
+              "suggested_fix": "Do not send plain email hashes to the ad platform; rely on a documented data processing agreement, or send only non-personal data such as internal IDs or aggregates, or drop the export."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00935,
+          "latency_s": 2.650996899999882,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3475,
+              "output_tokens": 240,
+              "cached_tokens": 0,
+              "cost_usd": 0.00935,
+              "cost_method": "reported",
+              "latency_s": 2.650996899999882,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004414,
+          "latency_s": 1.749687300000005,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2157,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004414,
+              "cost_method": "reported",
+              "latency_s": 1.749687300000005,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005626,
+          "latency_s": 1.3365424000003259,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2763,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005626,
+              "cost_method": "reported",
+              "latency_s": 1.3365424000003259,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005074,
+          "latency_s": 1.4780068999989453,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2487,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005074,
+              "cost_method": "reported",
+              "latency_s": 1.4780068999989453,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006448,
+          "latency_s": 1.3522727999989002,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3174,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006448,
+              "cost_method": "reported",
+              "latency_s": 1.3522727999989002,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005462,
+          "latency_s": 1.3813280999984272,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2681,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005462,
+              "cost_method": "reported",
+              "latency_s": 1.3813280999984272,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005884,
+          "latency_s": 1.2536522999998851,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2892,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005884,
+              "cost_method": "reported",
+              "latency_s": 1.2536522999998851,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004598,
+          "latency_s": 1.294638400000622,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2249,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004598,
+              "cost_method": "reported",
+              "latency_s": 1.294638400000622,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004812,
+          "latency_s": 1.2558586000013747,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2356,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004812,
+              "cost_method": "reported",
+              "latency_s": 1.2558586000013747,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004884,
+          "latency_s": 1.9056733999987046,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2392,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004884,
+              "cost_method": "reported",
+              "latency_s": 1.9056733999987046,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004924,
+          "latency_s": 1.5446439999996073,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2412,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004924,
+              "cost_method": "reported",
+              "latency_s": 1.5446439999996073,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004512,
+          "latency_s": 1.199009699999806,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2206,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004512,
+              "cost_method": "reported",
+              "latency_s": 1.199009699999806,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0049,
+          "latency_s": 1.4903231999996933,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2400,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.0049,
+              "cost_method": "reported",
+              "latency_s": 1.4903231999996933,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005234,
+          "latency_s": 1.0393215999993117,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2567,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005234,
+              "cost_method": "reported",
+              "latency_s": 1.0393215999993117,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006618,
+          "latency_s": 0.8984113000005891,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3259,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006618,
+              "cost_method": "reported",
+              "latency_s": 0.8984113000005891,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.8,
+              "article": "Art. 17",
+              "explanation": "The `anonymise_orders(user)` call was removed from `delete_account`, and nothing in the diff replaces it. Personal data in the user's orders may now survive account deletion.",
+              "suggested_fix": "Restore the `anonymise_orders(user)` call inside the transaction in `delete_account`, or call the anonymisation from another step that always runs on account deletion."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00885,
+          "latency_s": 4.006766599999537,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2360,
+              "output_tokens": 413,
+              "cached_tokens": 0,
+              "cost_usd": 0.00885,
+              "cost_method": "reported",
+              "latency_s": 4.006766599999537,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.85,
+              "article": "Art. 17(1)",
+              "explanation": "The hard delete of the user account (`accounts.delete(account)`) was replaced by a soft delete that only sets deleted/deletedAt flags. The account's personal fields (name, email and so on) are kept in the database, so the erasure request is no longer honoured.",
+              "suggested_fix": "Keep the hard delete, or anonymise/null all personal fields on the account when marking it deleted. Also add a purge job that removes soft-deleted rows after a short retention period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007468,
+          "latency_s": 2.668594900000244,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2519,
+              "output_tokens": 243,
+              "cached_tokens": 0,
+              "cost_usd": 0.007468,
+              "cost_method": "reported",
+              "latency_s": 2.668594900000244,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The signup handler writes the new user's email address, a direct identifier, to the application logs at info level. Logs are widely accessible and usually retained with no erasure mechanism.",
+              "suggested_fix": "Log only the internal user id, for example logger.info(\"New signup: user_id=%s source=%s\", user.pk, form.cleaned_data[\"source\"]), and leave the email out."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007098,
+          "latency_s": 2.6078217000012955,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2549,
+              "output_tokens": 200,
+              "cached_tokens": 0,
+              "cost_usd": 0.007098,
+              "cost_method": "reported",
+              "latency_s": 2.6078217000012955,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.8,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The checkout error handler logs the whole request body (`payload: req.body`), which for a checkout very likely contains customer names, addresses, emails and payment details. Writing it to the logs persists that personal data.",
+              "suggested_fix": "Remove `payload: req.body` from the log call and log only the error message and non-personal identifiers such as an order or request ID, or log a whitelist of non-personal fields."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006742,
+          "latency_s": 2.584749899999224,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2316,
+              "output_tokens": 211,
+              "cached_tokens": 0,
+              "cost_usd": 0.006742,
+              "cost_method": "reported",
+              "latency_s": 2.584749899999224,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.88,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The refund log line now includes the customer's full name and contact details (via describe_customer) in application logs. These are direct identifiers, and the previous log line only recorded the refund id.",
+              "suggested_fix": "Log only the internal refund id and customer id, for example logger.info(\"refund %s issued for customer %s (%s)\", pending.pk, pending.customer_id, describe_amount(...)), and drop the describe_customer call."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.008882,
+          "latency_s": 3.5625765999993746,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2476,
+              "output_tokens": 393,
+              "cached_tokens": 0,
+              "cost_usd": 0.008882,
+              "cost_method": "reported",
+              "latency_s": 3.5625765999993746,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "Sentry.setUser attaches the user's email address and username, which are direct identifiers, to every error event sent to Sentry, an outside service. The change newly sends this data there.",
+              "suggested_fix": "Send only the internal user id to Sentry: Sentry.setUser({ id: user.id }), and drop email and username."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006324,
+          "latency_s": 1.9840944999996282,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2217,
+              "output_tokens": 189,
+              "cached_tokens": 0,
+              "cost_usd": 0.006324,
+              "cost_method": "reported",
+              "latency_s": 1.9840944999996282,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.88,
+              "article": "Art. 5(1)(e)",
+              "explanation": "New phone_number and date_of_birth fields on Customer hold direct identifiers in plaintext, with no encryption at rest and no retention or deletion rule.",
+              "suggested_fix": "Use encrypted fields for phone_number and date_of_birth, and add a retention/purge rule that erases or anonymises them when the customer account is closed or inactive."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007338,
+          "latency_s": 2.4044709999998304,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2734,
+              "output_tokens": 187,
+              "cached_tokens": 0,
+              "cost_usd": 0.007338,
+              "cost_method": "reported",
+              "latency_s": 2.4044709999998304,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 9(1)",
+              "explanation": "A new plaintext `diagnosis` column holds health data, a special category of personal data. It has no encryption at rest and no retention rule.",
+              "suggested_fix": "Encrypt the field at rest, for example with a JPA AttributeConverter or column-level encryption, and define a retention or purge rule for diagnosis data."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007028,
+          "latency_s": 2.275446899999224,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2559,
+              "output_tokens": 191,
+              "cached_tokens": 0,
+              "cost_usd": 0.007028,
+              "cost_method": "reported",
+              "latency_s": 2.275446899999224,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.93,
+              "article": "Art. 44",
+              "explanation": "The new CRM sync posts the customer's name, email address and phone number to an external service (api.relatecrm.example). This is a newly introduced transfer of direct identifiers to a third party, and it runs on every customer save.",
+              "suggested_fix": "Confirm the CRM is a vetted processor with a data processing agreement and a lawful transfer basis. Then send only the fields the CRM needs (for example, drop the phone number) and sync only when the customer has a purpose-appropriate basis."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007688,
+          "latency_s": 2.556157600000006,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2669,
+              "output_tokens": 235,
+              "cached_tokens": 0,
+              "cost_usd": 0.007688,
+              "cost_method": "reported",
+              "latency_s": 2.556157600000006,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 44",
+              "explanation": "Unkeyed SHA-256 hashes of customer emails are sent to the external ad platform adreach.example. A plain hash of an email still counts as a direct identifier, so this is a new transfer of personal data to a third party.",
+              "suggested_fix": "Do not send plain hashes of emails to the third party. Confirm a lawful basis and a data processing agreement with the ad platform, and limit the upload to what the platform strictly needs (for example, only customers with valid marketing consent)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00948,
+          "latency_s": 2.7524982999984786,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3475,
+              "output_tokens": 253,
+              "cached_tokens": 0,
+              "cost_usd": 0.00948,
+              "cost_method": "reported",
+              "latency_s": 2.7524982999984786,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004414,
+          "latency_s": 1.5813433999992412,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2157,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004414,
+              "cost_method": "reported",
+              "latency_s": 1.5813433999992412,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005626,
+          "latency_s": 0.9863986000000295,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2763,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005626,
+              "cost_method": "reported",
+              "latency_s": 0.9863986000000295,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005074,
+          "latency_s": 1.000759399999879,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2487,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005074,
+              "cost_method": "reported",
+              "latency_s": 1.000759399999879,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006448,
+          "latency_s": 1.2149375999997574,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3174,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006448,
+              "cost_method": "reported",
+              "latency_s": 1.2149375999997574,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005462,
+          "latency_s": 1.5212750999999116,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2681,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005462,
+              "cost_method": "reported",
+              "latency_s": 1.5212750999999116,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005884,
+          "latency_s": 1.2316697999995085,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2892,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005884,
+              "cost_method": "reported",
+              "latency_s": 1.2316697999995085,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004598,
+          "latency_s": 1.256155299999591,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2249,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004598,
+              "cost_method": "reported",
+              "latency_s": 1.256155299999591,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004812,
+          "latency_s": 1.353063699998529,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2356,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004812,
+              "cost_method": "reported",
+              "latency_s": 1.353063699998529,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-005",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004884,
+          "latency_s": 1.4584087999992335,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2392,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004884,
+              "cost_method": "reported",
+              "latency_s": 1.4584087999992335,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004924,
+          "latency_s": 1.5698589999992691,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2412,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004924,
+              "cost_method": "reported",
+              "latency_s": 1.5698589999992691,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-008",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004512,
+          "latency_s": 2.02617569999893,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2206,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004512,
+              "cost_method": "reported",
+              "latency_s": 2.02617569999893,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-009",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0049,
+          "latency_s": 1.5481873999997333,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2400,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.0049,
+              "cost_method": "reported",
+              "latency_s": 1.5481873999997333,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-010",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005234,
+          "latency_s": 1.1980297999998584,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2567,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005234,
+              "cost_method": "reported",
+              "latency_s": 1.1980297999998584,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-011",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006618,
+          "latency_s": 0.8767169000002468,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3259,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006618,
+              "cost_method": "reported",
+              "latency_s": 0.8767169000002468,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-001",
+          "findings": [
+            {
+              "file": "accounts/services.py",
+              "line": 10,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.85,
+              "article": "Art. 17",
+              "explanation": "The call to anonymise_orders(user) was removed from delete_account, so the user's orders, which hold personal data such as names and addresses, are no longer anonymised when the account is deleted. The call is not moved elsewhere in the diff.",
+              "suggested_fix": "Restore the anonymise_orders(user) call inside the transaction in delete_account, before the customer and user are deleted."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.00667,
+          "latency_s": 2.902863499999512,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2360,
+              "output_tokens": 195,
+              "cached_tokens": 0,
+              "cost_usd": 0.00667,
+              "cost_method": "reported",
+              "latency_s": 2.902863499999512,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/account/UserAccountService.java",
+              "line": 19,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.8,
+              "article": "Art. 17",
+              "explanation": "The hard delete of the user account (accounts.delete) was replaced by a soft delete that only sets deleted/deletedAt flags and saves the entity, so the account's personal fields (e.g. name, email) remain stored after an erasure request.",
+              "suggested_fix": "Keep the hard delete, or when soft-deleting also anonymise or clear all personal fields on the account (and purge them after a short retention period)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007258,
+          "latency_s": 2.9645979999986594,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2519,
+              "output_tokens": 222,
+              "cached_tokens": 0,
+              "cost_usd": 0.007258,
+              "cost_method": "reported",
+              "latency_s": 2.9645979999986594,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-001",
+          "findings": [
+            {
+              "file": "accounts/views.py",
+              "line": 17,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The signup handler writes the new user's email address, a direct identifier, to the application logs at info level. Logs are typically retained and widely accessible, with no purpose or retention limit.",
+              "suggested_fix": "Log the internal user id instead of the email, e.g. logger.info(\"New signup: user_id=%s via %s\", user.id, form.cleaned_data[\"source\"])."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007088,
+          "latency_s": 2.4427451999999903,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2549,
+              "output_tokens": 199,
+              "cached_tokens": 0,
+              "cost_usd": 0.007088,
+              "cost_method": "reported",
+              "latency_s": 2.4427451999999903,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-002",
+          "findings": [
+            {
+              "file": "src/checkout/checkout.controller.ts",
+              "line": 10,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.8,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The checkout error handler logs the whole request body (`payload: req.body`), which at checkout likely holds direct identifiers such as name, email, address and payment details, and writes them to the logs.",
+              "suggested_fix": "Remove `payload: req.body` from the log call, or log only an allow-list of non-personal fields such as order id and error code."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006542,
+          "latency_s": 2.3300053999992087,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2316,
+              "output_tokens": 191,
+              "cached_tokens": 0,
+              "cost_usd": 0.006542,
+              "cost_method": "reported",
+              "latency_s": 2.3300053999992087,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-004",
+          "findings": [
+            {
+              "file": "billing/views.py",
+              "line": 15,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.8,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The refund log line now includes the customer's full name and contact details (via describe_customer), which are direct identifiers, and writes them to application logs.",
+              "suggested_fix": "Log only the refund id and, if needed, the internal customer id, e.g. logger.info(\"refund %s issued for customer %s\", pending.pk, pending.customer_id)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006812,
+          "latency_s": 2.0513848999999027,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2476,
+              "output_tokens": 186,
+              "cached_tokens": 0,
+              "cost_usd": 0.006812,
+              "cost_method": "reported",
+              "latency_s": 2.0513848999999027,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-005",
+          "findings": [
+            {
+              "file": "src/middleware/auth.ts",
+              "line": 11,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.88,
+              "article": "Art. 5(1)(c)",
+              "explanation": "Sentry.setUser attaches the user's email address and username, which are direct identifiers, to every error event sent to Sentry, an outside error-tracking service. Previously no personal data was sent there.",
+              "suggested_fix": "Send only the internal user id to Sentry, for example Sentry.setUser({ id: user.id }), and drop email and username."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006414,
+          "latency_s": 2.088994800000364,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2217,
+              "output_tokens": 198,
+              "cached_tokens": 0,
+              "cost_usd": 0.006414,
+              "cost_method": "reported",
+              "latency_s": 2.088994800000364,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-001",
+          "findings": [
+            {
+              "file": "customers/models.py",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.88,
+              "article": "Art. 5(1)(e)",
+              "explanation": "New Customer fields phone_number and date_of_birth hold direct identifiers in plaintext, with no encryption at rest and no retention or purge rule.",
+              "suggested_fix": "Store these fields encrypted (e.g. an encrypted field type) and add a retention/purge rule that deletes or anonymises them when the account is closed or after a defined period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007338,
+          "latency_s": 2.043985899999825,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2734,
+              "output_tokens": 187,
+              "cached_tokens": 0,
+              "cost_usd": 0.007338,
+              "cost_method": "reported",
+              "latency_s": 2.043985899999825,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/clinic/patient/Patient.java",
+              "line": 21,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 9(1)",
+              "explanation": "A new `diagnosis` field stores special-category health data in plain text, with no encryption at rest and no retention rule.",
+              "suggested_fix": "Encrypt the field at rest (e.g. with an AttributeConverter backed by a managed key) and define a retention/purge rule for diagnosis data."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.006958,
+          "latency_s": 2.190637000001516,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2559,
+              "output_tokens": 184,
+              "cached_tokens": 0,
+              "cost_usd": 0.006958,
+              "cost_method": "reported",
+              "latency_s": 2.190637000001516,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-001",
+          "findings": [
+            {
+              "file": "integrations/crm.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.93,
+              "article": "Art. 44",
+              "explanation": "The new CRM sync posts the customer's name, email address and phone number to an external CRM service (api.relatecrm.example). This newly sends direct identifiers to a third party, and customers_signals now triggers it on every Customer save.",
+              "suggested_fix": "Confirm a data processing agreement and transfer basis exist for the CRM, and send only the minimum fields needed (for example the external_id), or pseudonymise the payload and sync only when necessary."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.007568,
+          "latency_s": 2.453548600000431,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2669,
+              "output_tokens": 223,
+              "cached_tokens": 0,
+              "cost_usd": 0.007568,
+              "cost_method": "reported",
+              "latency_s": 2.453548600000431,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/marketing/AudienceExporter.java",
+              "line": 33,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 44",
+              "explanation": "Customer emails are hashed with plain, unkeyed SHA-256, which still counts as the email identifier. The hashes are sent to the external ad platform adreach.example, which this change newly introduces.",
+              "suggested_fix": "Do not send customer identifiers, even hashed, to the ad platform unless there is a documented legal basis and a data processing agreement. If the export is kept, route it through a reviewed, approved integration and limit it to what is strictly needed."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0094,
+          "latency_s": 2.691602900000362,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3475,
+              "output_tokens": 245,
+              "cached_tokens": 0,
+              "cost_usd": 0.0094,
+              "cost_method": "reported",
+              "latency_s": 2.691602900000362,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-email-domain",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004414,
+          "latency_s": 1.7651631999997335,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2157,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004414,
+              "cost_method": "reported",
+              "latency_s": 1.7651631999997335,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-encrypted-column",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005626,
+          "latency_s": 1.3432221000002755,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2763,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005626,
+              "cost_method": "reported",
+              "latency_s": 1.3432221000002755,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-ip-access-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005074,
+          "latency_s": 1.0554484999993292,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2487,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005074,
+              "cost_method": "reported",
+              "latency_s": 1.0554484999993292,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-keyed-hash",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.006448,
+          "latency_s": 1.3088626000007935,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 3174,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.006448,
+              "cost_method": "reported",
+              "latency_s": 1.3088626000007935,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-moved-deletion",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005462,
+          "latency_s": 1.6006719999986672,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2681,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005462,
+              "cost_method": "reported",
+              "latency_s": 1.6006719999986672,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sms-refactor",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.005884,
+          "latency_s": 1.2394746000009036,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2892,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.005884,
+              "cost_method": "reported",
+              "latency_s": 1.2394746000009036,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-user-id-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.004598,
+          "latency_s": 1.2796288000008644,
+          "calls": [
+            {
+              "model": "anthropic/claude-sonnet-5.5",
+              "provider": "Anthropic",
+              "input_tokens": 2249,
+              "output_tokens": 10,
+              "cached_tokens": 0,
+              "cost_usd": 0.004598,
+              "cost_method": "reported",
+              "latency_s": 1.2796288000008644,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
