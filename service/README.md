@@ -44,10 +44,11 @@ and Ctrl+Z, Enter on Windows, or Ctrl+D elsewhere). Nothing writes it to a file.
 gcloud secrets create openrouter-api-key --data-file=-
 ```
 
-The bearer token is random; keep the printed value for step 4.
+The bearer token is random and goes straight into Secret Manager. It is never printed or
+saved to a file; step 4 reads it from there.
 
 ```powershell
-$token = python -c "import secrets; print(secrets.token_hex(32))"; $token | gcloud secrets create gdpr-reviewer-token --data-file=-; $token
+python -c "import secrets; print(secrets.token_hex(32))" | gcloud secrets create gdpr-reviewer-token --data-file=-
 ```
 
 ```powershell
@@ -79,8 +80,19 @@ It answers with the config and model names and no secrets.
 
 ## 4. Point the Action at it
 
-In each repo that should be reviewed, add two repository secrets: `GDPR_REVIEWER_URL` (the
-service URL) and `GDPR_REVIEWER_TOKEN` (the token from step 2). Then the workflow step is:
+In each repo that should be reviewed, add two repository secrets, read straight from Google
+Cloud so the token never shows on screen (run these in that repo's folder, with the
+[GitHub CLI](https://cli.github.com)):
+
+```powershell
+gh secret set GDPR_REVIEWER_URL --body (gcloud run services describe gdpr-reviewer --region europe-west1 --format "value(status.url)")
+```
+
+```powershell
+gh secret set GDPR_REVIEWER_TOKEN --body (gcloud secrets versions access latest --secret gdpr-reviewer-token)
+```
+
+Then the workflow step is:
 
 ```yaml
 - uses: Lin3lis-Pel/PR_/action@main
