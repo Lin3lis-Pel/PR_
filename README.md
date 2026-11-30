@@ -15,7 +15,7 @@ built from those false alarms then removed every false alarm on 150 PRs from a t
 project it had never seen, and caught that project's one real risk in every run.
 
 It runs as a [GitHub Action](action/README.md) and as an [MCP tool for Claude
-Code](mcp_server/README.md). The best measured config is `v2_2` with MiMo flash.
+Code](mcp_server/README.md). The best measured config is `v2_2` with MiMo flash; both run `v2_2` by default.
 
 ## Results
 

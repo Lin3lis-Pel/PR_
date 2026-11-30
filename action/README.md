@@ -35,7 +35,7 @@ Two ways to send less:
      [ADR 0006](../docs/adr/0006-bearer-token-and-the-cost-ceiling.md)).
    - `GDPR_REVIEWER_TOKEN`: a long random token callers must send. The service won't start
      without one.
-   - Optional: `GDPR_REVIEWER_CONFIG` (default `v2`), `GDPR_REVIEWER_MODEL` and
+   - Optional: `GDPR_REVIEWER_CONFIG` (default `v2_2`), `GDPR_REVIEWER_MODEL` and
      `GDPR_REVIEWER_PROVIDER` (the model and its pinned provider),
      `GDPR_REVIEWER_MAX_DIFF_BYTES` (default 200,000).
 2. **Add two repo secrets** in the repo you want reviewed: the service's URL, and the same

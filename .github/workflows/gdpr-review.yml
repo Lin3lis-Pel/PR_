@@ -68,7 +68,7 @@ jobs:
         if: steps.secret.outputs.ready == 'true'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GDPR_REVIEWER_CONFIG: v2
+          GDPR_REVIEWER_CONFIG: v2_2
           GDPR_REVIEWER_MODEL: xiaomi/mimo-v2.6-flash
           GDPR_REVIEWER_PROVIDER: xiaomi
         run: |

@@ -1,5 +1,5 @@
 """The MCP server: one tool, review_staged, over stdio. The model, provider and key come from
-this repo's .env (reviewer/config.py); the config from GDPR_REVIEWER_CONFIG (default v2).
+this repo's .env (reviewer/config.py); the config from GDPR_REVIEWER_CONFIG (default v2_2).
 
 Run: uv run python -m mcp_server. Nothing but MCP messages may go to stdout.
 """
@@ -24,7 +24,7 @@ from reviewer.llm import LLM, OpenRouterLLM
 
 CONFIG_VAR = "GDPR_REVIEWER_CONFIG"
 MAX_DIFF_VAR = "GDPR_REVIEWER_MAX_DIFF_BYTES"
-DEFAULT_CONFIG = "v2"
+DEFAULT_CONFIG = "v2_2"
 
 __all__ = ["ToolError", "get_config", "get_llm", "review_staged_tool", "server"]
 
