@@ -6,8 +6,9 @@ instead of about 30, hit no prompt cache and cost 5-10x more, and it raised ever
 false alarm flash raised. Runs 1 and 2, and later runs, raised none of them.
 
 So each run gets a fingerprint, and a run whose median answer length is DRIFT_FACTOR times
-shorter or longer than the median of the other runs is flagged. The cache rate and cost are
-shown as context only: the first run of a batch starts with a cold cache, which is normal.
+shorter or longer than the typical run's (the median over all runs) is flagged. The cache
+rate and cost are shown as context only: the first run of a batch starts with a cold cache,
+which is normal.
 """
 
 from collections.abc import Sequence
@@ -47,16 +48,19 @@ def fingerprints(results: ResultsFile) -> list[Fingerprint]:
 
 
 def drifted_runs(prints: Sequence[Fingerprint]) -> list[int]:
-    """0-based indexes of runs whose median answer length is far from the other runs'."""
+    """0-based indexes of runs whose median answer length is far from the typical run's.
+
+    The typical run is the median over all runs, so one drifted run cannot drag the
+    reference and get a normal run flagged."""
     if len(prints) < MIN_RUNS:
+        return []
+    typical = median(fp.output_tokens_median for fp in prints)
+    if typical <= 0:
         return []
     flagged = []
     for fp in prints:
-        others = median(o.output_tokens_median for o in prints if o.run != fp.run)
         mine = fp.output_tokens_median
-        if others <= 0 or mine <= 0:
-            continue
-        if max(mine / others, others / mine) >= DRIFT_FACTOR:
+        if mine <= 0 or max(mine / typical, typical / mine) >= DRIFT_FACTOR:
             flagged.append(fp.run)
     return flagged
 

@@ -50,6 +50,12 @@ def test_a_run_with_much_shorter_answers_is_flagged() -> None:
     assert drifted_runs(fingerprints(results)) == [2]
 
 
+def test_one_drifted_run_does_not_get_a_normal_run_flagged() -> None:
+    # The Fineract field run: 47, 34 and 7 median output tokens. Only run 3 drifted.
+    results = _file(_run(47, 7680), _run(34, 5568), _run(7, 0, cost=0.01))
+    assert drifted_runs(fingerprints(results)) == [2]
+
+
 def test_a_cold_cache_alone_is_not_drift() -> None:
     results = _file(_run(77, 900, cost=0.01), _run(106, 5700), _run(66, 5700))
     assert drifted_runs(fingerprints(results)) == []
