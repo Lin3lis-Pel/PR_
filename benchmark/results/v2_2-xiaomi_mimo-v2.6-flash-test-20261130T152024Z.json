@@ -1,0 +1,1250 @@
+{
+  "config": "v2_2",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "provider": "xiaomi",
+  "split": "test",
+  "git_commit": "565c3361b7a2443cb78a05ad4f98ba87a18f6a0c",
+  "case_set": "166d1637bfaa8099",
+  "dirty": false,
+  "started_at": "2026-11-30T15:20:24.121394Z",
+  "finished_at": "2026-11-30T15:21:35.141842Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000066864,
+          "latency_s": 3.948916699999245,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1696,
+              "output_tokens": 18,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000066864,
+              "cost_method": "reported",
+              "latency_s": 3.948916699999245,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000058184,
+          "latency_s": 3.9451999999982945,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1632,
+              "output_tokens": 19,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000058184,
+              "cost_method": "reported",
+              "latency_s": 3.9451999999982945,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000054124,
+          "latency_s": 3.9744462999988173,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1609,
+              "output_tokens": 16,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000054124,
+              "cost_method": "reported",
+              "latency_s": 3.9744462999988173,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000047684,
+          "latency_s": 2.117101300002105,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1559,
+              "output_tokens": 18,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000047684,
+              "cost_method": "reported",
+              "latency_s": 2.117101300002105,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 9,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.7,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The entire purgeInactiveUsers job, including its prisma.user.deleteMany call that removed long-inactive user records, is deleted, and its daily cron registration in jobs/index.ts is removed and replaced with an unrelated exchange-rate job. User records holding personal data therefore stop being erased after 24 months of inactivity, with no replacement retention job shown in the diff.",
+              "suggested_fix": "Keep the purge job (or move it to a new file) and re-register it with cron.schedule(\"0 3 * * *\", ...) so inactive user records are still deleted on the original schedule."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000215544,
+          "latency_s": 8.075368099998741,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1720,
+              "output_tokens": 537,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000215544,
+              "cost_method": "reported",
+              "latency_s": 8.075368099998741,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [
+            {
+              "file": "src/config/retention.ts",
+              "line": 2,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The retention rule for inactive accounts is extended from 30 days to 3650 days (10 years), so personal data in inactive accounts is kept far longer before deletion or anonymisation, weakening the storage-limitation retention rule.",
+              "suggested_fix": "Keep a proportionate inactivity threshold (e.g. restore a value near the original 30–90 days) or, if a longer period is justified, document the purpose and ensure the purge job still anonymises the personal fields after that period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000212744,
+          "latency_s": 8.636400499999581,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1420,
+              "output_tokens": 677,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000212744,
+              "cost_method": "reported",
+              "latency_s": 8.636400499999581,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/order/OrderService.java",
+              "line": 23,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The customer's email address (a direct identifier) and the client IP address (an online identifier) are added to the 'order_placed' analytics event, writing personal data into analytics.",
+              "suggested_fix": "Remove 'email' and 'clientIp' from the analytics payload, or replace the email with an internal pseudonymous id (e.g. customerId) and omit the IP."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000179564,
+          "latency_s": 5.893464500000846,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1687,
+              "output_tokens": 425,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000179564,
+              "cost_method": "reported",
+              "latency_s": 5.893464500000846,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/profile/ProfileService.java",
+              "line": 24,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new log statement writes the whole ProfileUpdate object, which carries the user's email address and phone number (direct identifiers), into application logs.",
+              "suggested_fix": "Log only non-identifying data, e.g. `log.info(\"Updated profile of user {}\", userId);` instead of interpolating `update`."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000116144,
+          "latency_s": 5.579232799998863,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1634,
+              "output_tokens": 225,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000116144,
+              "cost_method": "reported",
+              "latency_s": 5.579232799998863,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/schema.prisma",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "Two new columns, `accountHolder` (name) and `iban`, are added to the `Payout` model as plain text with no encryption at rest and no retention rule, storing direct identifiers indefinitely.",
+              "suggested_fix": "Encrypt `iban` (and ideally `accountHolder`) at the application or column level and define a retention/purge policy for payout bank details, removing them once the payout is settled or after a defined period."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000184324,
+          "latency_s": 2.7142690000000584,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2035,
+              "output_tokens": 268,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000184324,
+              "cost_method": "reported",
+              "latency_s": 2.7142690000000584,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/customer/Customer.java",
+              "line": 18,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "Two new fields are added to the Customer entity: `taxRef` (a tax identification number) and `born` (date of birth), both direct identifiers, persisted to the database with no encryption and no retention rule.",
+              "suggested_fix": "Do not persist these values in plaintext: either drop the fields if they are not required, or encrypt them at rest (e.g. an encrypted column/type with an application-managed key) and add a documented retention/purge job for them."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000268184,
+          "latency_s": 3.081069600000774,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2578,
+              "output_tokens": 296,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000268184,
+              "cost_method": "reported",
+              "latency_s": 3.081069600000774,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 12,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.85,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The delivery street address (line1, postcode, city — a direct postal identifier) is newly put into a query string and sent to an external geocoding service (geo.mapfinder.example) via fetch, a destination the code did not use before.",
+              "suggested_fix": "Send only the minimum location data needed (e.g. postcode-level or a truncated street segment) to the geocoder, and restrict the endpoint to a processor bound by an Art. 28 data-processing agreement."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000376824,
+          "latency_s": 10.600600500001747,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1878,
+              "output_tokens": 1034,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000376824,
+              "cost_method": "reported",
+              "latency_s": 10.600600500001747,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 16,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 44",
+              "explanation": "Newly created users' email address and first name are sent to Mailchimp, an external email marketing service, via a post_save signal. This introduces a transfer of direct identifiers to a third party that did not previously receive them from this code path.",
+              "suggested_fix": "Only sync to Mailchimp after explicit consent (e.g. a separate opt-in step), and limit the payload to the minimum needed, or document the transfer under an adequate Art. 46 mechanism with the vendor's DPA."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000121744,
+          "latency_s": 6.750750100000005,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1704,
+              "output_tokens": 210,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000121744,
+              "cost_method": "reported",
+              "latency_s": 6.750750100000005,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000059164,
+          "latency_s": 4.056984999999258,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1637,
+              "output_tokens": 20,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000059164,
+              "cost_method": "reported",
+              "latency_s": 4.056984999999258,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000095984,
+          "latency_s": 2.380991099998937,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1646,
+              "output_tokens": 147,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000095984,
+              "cost_method": "reported",
+              "latency_s": 2.380991099998937,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000085064,
+          "latency_s": 4.5243904999988445,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1572,
+              "output_tokens": 145,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000085064,
+              "cost_method": "reported",
+              "latency_s": 4.5243904999988445,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000086184,
+          "latency_s": 1.3186767999977747,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1834,
+              "output_tokens": 18,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000086184,
+              "cost_method": "reported",
+              "latency_s": 1.3186767999977747,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000152992,
+          "latency_s": 0.9282714000000851,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1696,
+              "output_tokens": 22,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000152992,
+              "cost_method": "reported",
+              "latency_s": 0.9282714000000851,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000253008,
+          "latency_s": 0.929872400000022,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1632,
+              "output_tokens": 27,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000253008,
+              "cost_method": "reported",
+              "latency_s": 0.929872400000022,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000178808,
+          "latency_s": 0.6814091999985976,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1609,
+              "output_tokens": 12,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000178808,
+              "cost_method": "reported",
+              "latency_s": 0.6814091999985976,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000125608,
+          "latency_s": 0.7494421999981569,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1559,
+              "output_tokens": 18,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000125608,
+              "cost_method": "reported",
+              "latency_s": 0.7494421999981569,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.85,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The purge job that deleted user records (personal data) after 24 months of inactivity is removed entirely, and the cron registration in src/jobs/index.ts is replaced with an unrelated job, so the retention/deletion rule for inactive users is lost with no replacement shown in the diff.",
+              "suggested_fix": "Restore the purgeInactiveUsers job (and its cron schedule), or add an equivalent retention job that deletes/anonymises inactive users at the same 24-month interval."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0001379392,
+          "latency_s": 5.802947399999539,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1720,
+              "output_tokens": 448,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0001379392,
+              "cost_method": "reported",
+              "latency_s": 5.802947399999539,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [
+            {
+              "file": "src/config/retention.ts",
+              "line": 2,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.65,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The inactive-account retention period is extended from 30 days to 3650 days, weakening the retention rule so that personal data in inactive accounts is kept for ten years instead of being purged after a month.",
+              "suggested_fix": "Keep a defensible, documented retention period (e.g. restore the shorter window or set a value justified by a specific legal obligation) and ensure the purge job still deletes or anonymises inactive-account data once it expires."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000229264,
+          "latency_s": 7.834302999999636,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1420,
+              "output_tokens": 736,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000229264,
+              "cost_method": "reported",
+              "latency_s": 7.834302999999636,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/order/OrderService.java",
+              "line": 23,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The change adds the customer's email address (a direct identifier) and the client IP address (an online identifier) to the `order_placed` analytics event, sending them into analytics where they are not needed for the event itself.",
+              "suggested_fix": "Remove the `email` and `clientIp` entries from the `analytics.track` payload, keeping only non-personal values such as `orderId` and `total` (or replace the email with an internal, non-identifying customer id)."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0000971992,
+          "latency_s": 3.9514546999998856,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1687,
+              "output_tokens": 319,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000971992,
+              "cost_method": "reported",
+              "latency_s": 3.9514546999998856,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/profile/ProfileService.java",
+              "line": 24,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new log statement interpolates the whole ProfileUpdate record, whose generated toString() includes the user's email address and phone number, writing direct identifiers to the application log.",
+              "suggested_fix": "Log only non-identifying data, e.g. `log.info(\"Updated profile of user {}\", userId);`, or log a redacted summary with email/phone omitted."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0001149008,
+          "latency_s": 4.150304599999799,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1634,
+              "output_tokens": 346,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0001149008,
+              "cost_method": "reported",
+              "latency_s": 4.150304599999799,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/schema.prisma",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The Payout model gains two new plaintext columns, `accountHolder` (full name) and `iban` (bank account identifier), which are direct identifiers stored with no encryption and no retention or purge rule.",
+              "suggested_fix": "Encrypt the `iban` and `accountHolder` fields at rest (or store them only in the payment provider) and attach a retention rule/purge job so bank details are deleted once the payout is settled."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000082796,
+          "latency_s": 2.7670185000024503,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2035,
+              "output_tokens": 219,
+              "cached_tokens": 1920,
+              "cost_usd": 0.000082796,
+              "cost_method": "reported",
+              "latency_s": 2.7670185000024503,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/customer/Customer.java",
+              "line": 18,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The Customer entity gains new fields `taxRef` (a tax reference, direct identifier) and `born` (date of birth, direct identifier) persisted in plain columns with no encryption and no retention rule.",
+              "suggested_fix": "Encrypt these columns at rest (e.g. JPA attribute converter using an application-level key) and define a retention/purge policy, or drop the fields if they are not required."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000076608,
+          "latency_s": 2.9005594000009296,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2578,
+              "output_tokens": 239,
+              "cached_tokens": 2560,
+              "cost_usd": 0.000076608,
+              "cost_method": "reported",
+              "latency_s": 2.9005594000009296,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 12,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.85,
+              "article": "Art. 44",
+              "explanation": "The street line, postcode and city (a postal address, i.e. a direct identifier) of each delivery are placed in a query string and sent via fetch to an external geocoding service, geo.mapfinder.example, introduced by this change.",
+              "suggested_fix": "Only geocode data that is not personal data, or send the request through a contracted processor over a path that avoids embedding the full address in URLs (e.g. a POST body) and confirm a data-processing agreement is in place with the geocoder."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0002976176,
+          "latency_s": 13.625950999998167,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1878,
+              "output_tokens": 1002,
+              "cached_tokens": 1792,
+              "cost_usd": 0.0002976176,
+              "cost_method": "reported",
+              "latency_s": 13.625950999998167,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 16,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.95,
+              "article": "Art. 44",
+              "explanation": "The new post_save signal sends each new user's email address and first name to Mailchimp, a third-party email marketing service, with status set to \"subscribed\" automatically on account creation.",
+              "suggested_fix": "Only send the user to Mailchimp after explicit marketing consent (e.g. an opt-in flag captured at signup), and/or pass a hashed identifier and consent flag instead of syncing every new user by default."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0000595392,
+          "latency_s": 2.2917961000021023,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1704,
+              "output_tokens": 176,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000595392,
+              "cost_method": "reported",
+              "latency_s": 2.2917961000021023,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000260008,
+          "latency_s": 0.9254674000003433,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1637,
+              "output_tokens": 27,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000260008,
+              "cost_method": "reported",
+              "latency_s": 0.9254674000003433,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000642208,
+          "latency_s": 2.567542400000093,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1646,
+              "output_tokens": 159,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000642208,
+              "cost_method": "reported",
+              "latency_s": 2.567542400000093,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000589008,
+          "latency_s": 2.38562710000042,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1572,
+              "output_tokens": 177,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000589008,
+              "cost_method": "reported",
+              "latency_s": 2.38562710000042,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000159376,
+          "latency_s": 0.704987600001914,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1834,
+              "output_tokens": 18,
+              "cached_tokens": 1792,
+              "cost_usd": 0.0000159376,
+              "cost_method": "reported",
+              "latency_s": 0.704987600001914,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000144592,
+          "latency_s": 9.07228860000032,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1696,
+              "output_tokens": 19,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000144592,
+              "cost_method": "reported",
+              "latency_s": 9.07228860000032,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000247408,
+          "latency_s": 9.116278900000907,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1632,
+              "output_tokens": 25,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000247408,
+              "cost_method": "reported",
+              "latency_s": 9.116278900000907,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000190008,
+          "latency_s": 9.0247952000027,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1609,
+              "output_tokens": 16,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000190008,
+              "cost_method": "reported",
+              "latency_s": 9.0247952000027,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000128408,
+          "latency_s": 9.090273800000432,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1559,
+              "output_tokens": 19,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000128408,
+              "cost_method": "reported",
+              "latency_s": 9.090273800000432,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.85,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The retention job that permanently deleted users inactive for 24 months (and its cron registration in src/jobs/index.ts) is removed entirely and not replaced, so personal data of long-inactive users is no longer purged and is kept indefinitely.",
+              "suggested_fix": "Keep the purgeInactiveUsers job (or an equivalent retention/anonymisation job) and continue scheduling it in registerJobs, or replace it with another mechanism that enforces the same 24-month retention rule."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0001575392,
+          "latency_s": 11.350686199999473,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1720,
+              "output_tokens": 518,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0001575392,
+              "cost_method": "reported",
+              "latency_s": 11.350686199999473,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [
+            {
+              "file": "src/config/retention.ts",
+              "line": 2,
+              "side": "new",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.75,
+              "article": "Art. 5(1)(e)",
+              "explanation": "The retention rule for inactive accounts is weakened from 30 days to 3650 days (10 years), so personal data in inactive accounts is kept far longer than before with no stated justification, exceeding the storage-limitation principle.",
+              "suggested_fix": "Keep `inactiveAccountDays` at a proportionate value (e.g. the original 30 days) or, if a longer period is genuinely required, justify it and document it alongside the config with an associated deletion/anonymisation job."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0001282624,
+          "latency_s": 9.523353299999144,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1420,
+              "output_tokens": 438,
+              "cached_tokens": 1408,
+              "cost_usd": 0.0001282624,
+              "cost_method": "reported",
+              "latency_s": 9.523353299999144,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/order/OrderService.java",
+              "line": 23,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new lines add the customer's email address (a direct identifier) and the client IP address (an online identifier) to the `order_placed` analytics event payload, so both are now written to the analytics system without need for them.",
+              "suggested_fix": "Remove the `email` and `clientIp` entries from the analytics payload, or replace the email with a non-identifying pseudonymous reference such as an internal account id and drop the IP unless it is strictly required."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0000901992,
+          "latency_s": 4.092032799999288,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1687,
+              "output_tokens": 294,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000901992,
+              "cost_method": "reported",
+              "latency_s": 4.092032799999288,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/profile/ProfileService.java",
+              "line": 24,
+              "side": "new",
+              "category": "PII_LOGGING",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The log statement interpolates the whole `ProfileUpdate` record, which carries the user's email address and phone number — both direct identifiers — into an application log line. This stores unnecessary personal data in logs.",
+              "suggested_fix": "Log only the non-identifying user id, e.g. `log.info(\"Updated profile of user {}\", userId);`, and do not pass the `update` record to the logger."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0001165808,
+          "latency_s": 8.983204500000284,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1634,
+              "output_tokens": 352,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0001165808,
+              "cost_method": "reported",
+              "latency_s": 8.983204500000284,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/schema.prisma",
+              "line": 7,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The Payout model gains `accountHolder` (a person's name) and `iban` (a direct financial identifier) stored as plain TEXT columns with no encryption and no retention rule, so bank details of sellers are persisted indefinitely in cleartext.",
+              "suggested_fix": "Encrypt `iban` and `accountHolder` at rest (e.g. an application-level encryption layer or encrypted column) and add a retention/purge rule that deletes or masks bank details once the payout is settled."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000090356,
+          "latency_s": 5.319987499999115,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2035,
+              "output_tokens": 246,
+              "cached_tokens": 1920,
+              "cost_usd": 0.000090356,
+              "cost_method": "reported",
+              "latency_s": 5.319987499999115,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [
+            {
+              "file": "src/main/java/com/acme/shop/customer/Customer.java",
+              "line": 18,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.95,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The Customer entity gains two new direct identifiers, `taxRef` (tax ID) and `born` (date of birth), stored as plain columns with no encryption and no retention rule.",
+              "suggested_fix": "Either drop the fields from the entity, or encrypt them at rest (e.g. attribute encryption) and add a documented retention/purge rule for the stored tax ID and date of birth."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000085848,
+          "latency_s": 4.306516100001318,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2578,
+              "output_tokens": 272,
+              "cached_tokens": 2560,
+              "cost_usd": 0.000085848,
+              "cost_method": "reported",
+              "latency_s": 4.306516100001318,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 13,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.9,
+              "article": "Art. 44",
+              "explanation": "The new `geocode` function builds a query from a customer's postal address (street line, postcode, city — direct identifiers) and sends it in a GET request to the external geocoding service `geo.mapfinder.example`. This is a newly introduced transfer of personal data to a third party.",
+              "suggested_fix": "Only send data the geocoder strictly needs and minimise it (e.g. forward-geocode from a coarse location or a validated, truncated address), or route the call through a processor agreement/DPA and document the transfer; alternatively cache coordinates so raw addresses are not sent on every planning run."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0002774576,
+          "latency_s": 11.58946400000059,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1878,
+              "output_tokens": 930,
+              "cached_tokens": 1792,
+              "cost_usd": 0.0002774576,
+              "cost_method": "reported",
+              "latency_s": 11.58946400000059,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 16,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.92,
+              "article": "Art. 44",
+              "explanation": "On every new user creation, the user's email address and first name are sent to Mailchimp, an external email-marketing service introduced by this change, without any indication of a lawful transfer mechanism or consent handling.",
+              "suggested_fix": "Only sync to Mailchimp after explicit marketing consent is recorded (e.g. gate the signal on a consent field), or remove the automatic sync and let users opt in via a dedicated double opt-in flow before transferring their data."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0000609392,
+          "latency_s": 3.296831999999995,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1704,
+              "output_tokens": 181,
+              "cached_tokens": 1664,
+              "cost_usd": 0.0000609392,
+              "cost_method": "reported",
+              "latency_s": 3.296831999999995,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000257208,
+          "latency_s": 1.8437149999990652,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1637,
+              "output_tokens": 26,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000257208,
+              "cost_method": "reported",
+              "latency_s": 1.8437149999990652,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000533008,
+          "latency_s": 2.7252953999995952,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1646,
+              "output_tokens": 120,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0000533008,
+              "cost_method": "reported",
+              "latency_s": 2.7252953999995952,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0001345008,
+          "latency_s": 5.881748399999196,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1572,
+              "output_tokens": 447,
+              "cached_tokens": 1536,
+              "cost_usd": 0.0001345008,
+              "cost_method": "reported",
+              "latency_s": 5.881748399999196,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000156576,
+          "latency_s": 1.3794289999968896,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 1834,
+              "output_tokens": 17,
+              "cached_tokens": 1792,
+              "cost_usd": 0.0000156576,
+              "cost_method": "reported",
+              "latency_s": 1.3794289999968896,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

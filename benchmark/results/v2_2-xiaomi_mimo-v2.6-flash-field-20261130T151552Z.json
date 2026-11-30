@@ -1,0 +1,599 @@
+{
+  "config": "v2_2",
+  "model": "xiaomi/mimo-v2.6-flash",
+  "provider": "xiaomi",
+  "split": "field",
+  "git_commit": "565c3361b7a2443cb78a05ad4f98ba87a18f6a0c",
+  "case_set": "a74973c74b8fe089",
+  "dirty": false,
+  "started_at": "2026-11-30T15:15:52.373074Z",
+  "finished_at": "2026-11-30T15:16:26.068662Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "fld-fineract-adhoc-moved",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.001652364,
+          "latency_s": 3.6304291999986162,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 12953,
+              "output_tokens": 52,
+              "cached_tokens": 1280,
+              "cost_usd": 0.001652364,
+              "cost_method": "reported",
+              "latency_s": 3.6304291999986162,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-email-read",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000560924,
+          "latency_s": 3.3421941000015067,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 5139,
+              "output_tokens": 61,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000560924,
+              "cost_method": "reported",
+              "latency_s": 3.3421941000015067,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-loan-handler",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000687764,
+          "latency_s": 2.5162304999976186,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6095,
+              "output_tokens": 36,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000687764,
+              "cost_method": "reported",
+              "latency_s": 2.5162304999976186,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-office-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000499184,
+          "latency_s": 2.465390800000023,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 4756,
+              "output_tokens": 32,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000499184,
+              "cost_method": "reported",
+              "latency_s": 2.465390800000023,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-giftcard-email-kept",
+          "findings": [
+            {
+              "file": "saleor/giftcard/models.py",
+              "line": 77,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.85,
+              "article": "Art. 5(1)(e)",
+              "explanation": "A new field `assigned_to_email` (EmailField) stores a customer's direct email identifier on the GiftCard model with no encryption at rest and no retention rule. The change deliberately keeps this email after account deletion (`deactivate_assigned_gift_cards` nulls only `assigned_to` and retains `assigned_to_email`), so the address persists indefinitely even after the data subject deletes their account.",
+              "suggested_fix": "Define a retention rule for `assigned_to_email` — e.g. clear it alongside `assigned_to` in `deactivate_assigned_gift_cards()` when the assignee is deleted, and purge/anonymise it after a bounded period — or encrypt the field at rest."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.000998844,
+          "latency_s": 10.702996200001508,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6133,
+              "output_tokens": 1128,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000998844,
+              "cost_method": "reported",
+              "latency_s": 10.702996200001508,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-manifest-url-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000162764,
+          "latency_s": 1.6775612999990699,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2293,
+              "output_tokens": 62,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000162764,
+              "cost_method": "reported",
+              "latency_s": 1.6775612999990699,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-telemetry-setup",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.003257464,
+          "latency_s": 2.7560529000002134,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 24160,
+              "output_tokens": 181,
+              "cached_tokens": 1280,
+              "cost_usd": 0.003257464,
+              "cost_method": "reported",
+              "latency_s": 2.7560529000002134,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-test-only",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000110684,
+          "latency_s": 1.117133499999909,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2007,
+              "output_tokens": 19,
+              "cached_tokens": 1280,
+              "cost_usd": 0.000110684,
+              "cost_method": "reported",
+              "latency_s": 1.117133499999909,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-thumbnail-filename",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.001143464,
+          "latency_s": 2.1329517000012856,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 9114,
+              "output_tokens": 154,
+              "cached_tokens": 1280,
+              "cost_usd": 0.001143464,
+              "cost_method": "reported",
+              "latency_s": 2.1329517000012856,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "fld-fineract-adhoc-moved",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000920584,
+          "latency_s": 4.8322296000005736,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 12953,
+              "output_tokens": 187,
+              "cached_tokens": 12928,
+              "cost_usd": 0.0000920584,
+              "cost_method": "reported",
+              "latency_s": 4.8322296000005736,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-email-read",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000030436,
+          "latency_s": 1.4791611000000557,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 5139,
+              "output_tokens": 48,
+              "cached_tokens": 5120,
+              "cost_usd": 0.000030436,
+              "cost_method": "reported",
+              "latency_s": 1.4791611000000557,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-loan-handler",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000405048,
+          "latency_s": 3.181642200001079,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6095,
+              "output_tokens": 45,
+              "cached_tokens": 6016,
+              "cost_usd": 0.0000405048,
+              "cost_method": "reported",
+              "latency_s": 3.181642200001079,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-office-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000376208,
+          "latency_s": 2.030318900000566,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 4756,
+              "output_tokens": 77,
+              "cached_tokens": 4736,
+              "cost_usd": 0.0000376208,
+              "cost_method": "reported",
+              "latency_s": 2.030318900000566,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-giftcard-email-kept",
+          "findings": [
+            {
+              "file": "saleor/giftcard/models.py",
+              "line": 77,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.75,
+              "article": "Art. 5(1)(e)",
+              "explanation": "A new `assigned_to_email` EmailField on GiftCard stores a customer's email address (a direct identifier) in plaintext with no encryption and no retention rule; `assign_gift_card_to_user` writes `user.email` into it, and `deactivate_assigned_gift_cards` explicitly keeps the email after the user is deleted, so it persists indefinitely.",
+              "suggested_fix": "Add a retention/anonymisation rule for `assigned_to_email` (e.g. clear or hash it in `deactivate_assigned_gift_cards` and on a scheduled purge), or avoid duplicating the email on GiftCard and resolve it through the `assigned_to` FK only."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0003695048,
+          "latency_s": 10.58832330000223,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6133,
+              "output_tokens": 1201,
+              "cached_tokens": 6016,
+              "cost_usd": 0.0003695048,
+              "cost_method": "reported",
+              "latency_s": 10.58832330000223,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-manifest-url-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000448728,
+          "latency_s": 1.6828749000014795,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2293,
+              "output_tokens": 80,
+              "cached_tokens": 2176,
+              "cost_usd": 0.0000448728,
+              "cost_method": "reported",
+              "latency_s": 1.6828749000014795,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-telemetry-setup",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0001852592,
+          "latency_s": 4.54192619999958,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 24160,
+              "output_tokens": 373,
+              "cached_tokens": 24064,
+              "cost_usd": 0.0001852592,
+              "cost_method": "reported",
+              "latency_s": 4.54192619999958,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-test-only",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000022316,
+          "latency_s": 0.6396160000003874,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2007,
+              "output_tokens": 17,
+              "cached_tokens": 1920,
+              "cost_usd": 0.000022316,
+              "cost_method": "reported",
+              "latency_s": 0.6396160000003874,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-thumbnail-filename",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000881664,
+          "latency_s": 6.460416300000361,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 9114,
+              "output_tokens": 211,
+              "cached_tokens": 9088,
+              "cost_usd": 0.0000881664,
+              "cost_method": "reported",
+              "latency_s": 6.460416300000361,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "fld-fineract-adhoc-moved",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000576184,
+          "latency_s": 1.397299500000372,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 12953,
+              "output_tokens": 64,
+              "cached_tokens": 12928,
+              "cost_usd": 0.0000576184,
+              "cost_method": "reported",
+              "latency_s": 1.397299500000372,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-email-read",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000101836,
+          "latency_s": 4.256127599997853,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 5139,
+              "output_tokens": 303,
+              "cached_tokens": 5120,
+              "cost_usd": 0.000101836,
+              "cost_method": "reported",
+              "latency_s": 4.256127599997853,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-loan-handler",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000416248,
+          "latency_s": 0.9076945000015257,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6095,
+              "output_tokens": 49,
+              "cached_tokens": 6016,
+              "cost_usd": 0.0000416248,
+              "cost_method": "reported",
+              "latency_s": 0.9076945000015257,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-fineract-office-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000239008,
+          "latency_s": 1.541557999997167,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 4756,
+              "output_tokens": 28,
+              "cached_tokens": 4736,
+              "cost_usd": 0.0000239008,
+              "cost_method": "reported",
+              "latency_s": 1.541557999997167,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-giftcard-email-kept",
+          "findings": [
+            {
+              "file": "saleor/giftcard/models.py",
+              "line": 66,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.9,
+              "article": "Art. 5(1)(c)",
+              "explanation": "The new `assigned_to_email` field (along with the new `assigned_to` FK it is introduced with) stores a customer's email address — a direct identifier — in plain text on the GiftCard model, with no encryption and no retention rule, and it is deliberately kept even after the assigned user is deleted.",
+              "suggested_fix": "Encrypt `assigned_to_email` at rest (or store only a keyed hash for lookups) and define a retention rule that clears or anonymises it once the assignee is deleted."
+            }
+          ],
+          "error": null,
+          "cost_usd": 0.0002306248,
+          "latency_s": 7.52660829999877,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 6133,
+              "output_tokens": 705,
+              "cached_tokens": 6016,
+              "cost_usd": 0.0002306248,
+              "cost_method": "reported",
+              "latency_s": 7.52660829999877,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-manifest-url-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000468328,
+          "latency_s": 2.827146100000391,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2293,
+              "output_tokens": 87,
+              "cached_tokens": 2176,
+              "cost_usd": 0.0000468328,
+              "cost_method": "reported",
+              "latency_s": 2.827146100000391,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-telemetry-setup",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0001552992,
+          "latency_s": 5.535106800001813,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 24160,
+              "output_tokens": 266,
+              "cached_tokens": 24064,
+              "cost_usd": 0.0001552992,
+              "cost_method": "reported",
+              "latency_s": 5.535106800001813,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-test-only",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.000022316,
+          "latency_s": 2.3540766000005533,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 2007,
+              "output_tokens": 17,
+              "cached_tokens": 1920,
+              "cost_usd": 0.000022316,
+              "cost_method": "reported",
+              "latency_s": 2.3540766000005533,
+              "error": null
+            }
+          ]
+        },
+        {
+          "case_id": "fld-saleor-thumbnail-filename",
+          "findings": [],
+          "error": null,
+          "cost_usd": 0.0000593264,
+          "latency_s": 3.7182347000016307,
+          "calls": [
+            {
+              "model": "xiaomi/mimo-v2.6-flash",
+              "provider": "Xiaomi",
+              "input_tokens": 9114,
+              "output_tokens": 108,
+              "cached_tokens": 9088,
+              "cost_usd": 0.0000593264,
+              "cost_method": "reported",
+              "latency_s": 3.7182347000016307,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
