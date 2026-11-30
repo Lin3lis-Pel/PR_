@@ -649,6 +649,7 @@ def verdict_class(mark: Mark) -> str:
 @dataclass(frozen=True)
 class ScaleRow:
     repo: str
+    config: str
     model: str
     runs: int
     prs: int
@@ -715,6 +716,7 @@ def scale_row(
         agree = pct(sum(len(v) == 1 for v in flags.values()))
     return ScaleRow(
         repo=name,
+        config=res.config,
         model=short_model(res.model),
         runs=len(res.runs),
         prs=n,
@@ -730,16 +732,16 @@ def scale_row(
 
 def scale_table(rows: Sequence[ScaleRow]) -> list[str]:
     lines = [
-        "| Repo | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a comment at "
-        f"confidence {SHOWN_CONFIDENCE}+ | Confident risks: real / borderline / false alarm "
-        "| Runs agree | Errors | Cost per review | Latency p50 / p95 |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Repo | Config | Model | Runs | PRs | Reviews | PRs with any comment | PRs with a "
+        f"comment at confidence {SHOWN_CONFIDENCE}+ | Confident risks: real / borderline / "
+        "false alarm | Runs agree | Errors | Cost per review | Latency p50 / p95 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in rows:
         v = r.verdicts
         unchecked = f" / {v['unchecked']} unchecked" if v["unchecked"] else ""
         lines.append(
-            f"| {r.repo} | {r.model} | {r.runs} | {r.prs} | {r.reviews} "
+            f"| {r.repo} | {r.config} | {r.model} | {r.runs} | {r.prs} | {r.reviews} "
             f"| {_span(r.commented, '.1f', '%')} | {_span(r.confident, '.1f', '%')} "
             f"| {v['real']} / {v['borderline']} / {v['false alarm']}{unchecked} "
             f"| {_fmt(r.agree, '.0f', '%')} | {r.errors} "
@@ -749,7 +751,8 @@ def scale_table(rows: Sequence[ScaleRow]) -> list[str]:
     prs = sum({r.repo: r.prs for r in rows}.values())
     reviews = sum(r.reviews for r in rows)
     lines.append(
-        f"| **Total** | {len({r.model for r in rows})} models | | **{prs}** "
+        f"| **Total** | {len({r.config for r in rows})} configs | "
+        f"{len({r.model for r in rows})} models | | **{prs}** "
         f"| **{reviews:,}** | | | | "
         f"| **{sum(r.errors for r in rows)}** "
         f"| ${sum(r.cost for r in rows):.2f} in all | |"
