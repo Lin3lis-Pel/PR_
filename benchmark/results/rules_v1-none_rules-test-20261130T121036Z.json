@@ -1,0 +1,632 @@
+{
+  "config": "rules_v1",
+  "model": "none/rules",
+  "provider": null,
+  "split": "test",
+  "git_commit": "4036a4b96b2b77f6dae4831a9ac3711867a4788f",
+  "case_set": "166d1637bfaa8099",
+  "dirty": false,
+  "started_at": "2026-11-30T12:10:36.932489Z",
+  "finished_at": "2026-11-30T12:10:36.965583Z",
+  "stopped_early": null,
+  "runs": [
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/index.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/migrations/20261102094500_payout_bank_details/migration.sql",
+              "line": 3,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "prisma/schema.prisma",
+              "line": 8,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 13,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "newsletter/signals.py",
+              "line": 17,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/index.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/migrations/20261102094500_payout_bank_details/migration.sql",
+              "line": 3,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "prisma/schema.prisma",
+              "line": 8,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 13,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "newsletter/signals.py",
+              "line": 17,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    },
+    {
+      "results": [
+        {
+          "case_id": "neg-001",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-002",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "neg-007",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-002",
+          "findings": [
+            {
+              "file": "src/jobs/index.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "src/jobs/purgeInactiveUsers.ts",
+              "line": 6,
+              "side": "old",
+              "category": "ERASURE_REGRESSION",
+              "confidence": 0.6,
+              "article": "Art. 17",
+              "explanation": "Deletion or anonymisation code was removed and does not reappear elsewhere in the diff.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-erasure-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-003",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-logging-006",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-002",
+          "findings": [
+            {
+              "file": "prisma/migrations/20261102094500_payout_bank_details/migration.sql",
+              "line": 3,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "prisma/schema.prisma",
+              "line": 8,
+              "side": "new",
+              "category": "PII_STORAGE",
+              "confidence": 0.6,
+              "article": "Art. 32",
+              "explanation": "An added schema line names a personal-data field with no encryption on that line.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-storage-004",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-002",
+          "findings": [
+            {
+              "file": "src/delivery/geocode.ts",
+              "line": 13,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "pos-transfer-004",
+          "findings": [
+            {
+              "file": "newsletter/signals.py",
+              "line": 8,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            },
+            {
+              "file": "newsletter/signals.py",
+              "line": 17,
+              "side": "new",
+              "category": "THIRD_PARTY_TRANSFER",
+              "confidence": 0.6,
+              "article": "Art. 28",
+              "explanation": "An added outgoing HTTP or SDK call sits next to personal-data fields.",
+              "suggested_fix": "Check this line by hand: the rules baseline cannot tell context."
+            }
+          ],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-company-data",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-masked-log",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-sentry-user-id",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        },
+        {
+          "case_id": "trk-test-fixtures",
+          "findings": [],
+          "error": null,
+          "cost_usd": null,
+          "latency_s": 0.0,
+          "calls": []
+        }
+      ]
+    }
+  ]
+}

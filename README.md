@@ -80,10 +80,11 @@ frontier models apart.
 </picture>
 
 A rules-only baseline ([reviewer/rules.py](reviewer/rules.py): keywords and patterns, no
-model, $0) finds most dev risks but is right much less often, and on real code it flags
-about one PR in eight. Its dev numbers are optimistic: the rules were tuned once while
-looking at the dev misses, and they have not been run on the test split. Its findings on
-real PRs are not hand-checked; the chart uses only how often it comments.
+model, $0) was tuned once while looking at the dev misses. On the held-out test split it
+finds half the risks and misses three of the four hard ones. On real code it flags about
+one PR in eight. The LLM
+finds them all on test and stays quiet on real code. Its findings on real PRs are not
+hand-checked; the chart uses only how often it comments.
 
 ## What it does
 
@@ -167,6 +168,7 @@ when runs differ. `n` is the denominator.
 | dev | v2 | gpt-6.2-sol | 3 | 100% (n=10) | 97% (91-100%, n=11/10) | 0% (n=14) | 0% (n=24) | $0.00130 | 1.7 s |
 | dev | v2 | mimo-v2.6-pro | 3 | 97% (90-100%, n=10) | 97% (90-100%, n=10) | 0% (n=14) | 0% (n=24) | $0.00029 | 3.7 s |
 | dev | v2_1 | mimo-v2.6-pro | 3 | 93% (90-100%, n=10) | 93% (90-100%, n=10) | 0% (n=14) | 0% (n=24) | $0.00040 | 5.6 s |
+| test | rules_v1 | rules | 3 | 50% (n=8) | 80% (n=5) | 0% (n=8) | 0% (n=16) | $0.00000 | 0.0 s |
 | test | v1 | mimo-v2.6-pro | 3 | 96% (88-100%, n=8) | 79% (78-80%, n=9/10) | 0% (n=8) | 0% (n=16) | $0.00048 | 3.2 s |
 | test | v2 | mimo-v2.6-flash | 3 | 96% (88-100%, n=8) | 100% (n=8/7) | 0% (n=8) | 0% (n=16) | $0.00013 | 2.5 s |
 | test | v2 | mimo-v2.6-pro | 3 | 100% (n=8) | 89% (n=9) | 0% (n=8) | 0% (n=16) | $0.00047 | 3.8 s |

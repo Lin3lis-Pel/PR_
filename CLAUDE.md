@@ -26,7 +26,9 @@ rows were added for `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol` and
 `google/gemini-4-carbon` (all 90-100%, so dev cannot rank them; MiMo pro is 4-25x cheaper);
 and a rules-only baseline `rules_v1` (`reviewer/rules.py`, pipeline `rules`, no model call)
 scores 90% / 69% on dev after one round of tuning on dev, and comments on 11-14% of real PRs.
-Its 134 real-PR findings are not hand-checked, and its test row has not been run. **On hold** until there are more cases: v3 repo context (data map per case; spec
+Its test row (run on the user's request, 2026-11-30): 50% recall / 80% precision, 25% on
+hard cases, so the dev tuning did not generalise. Its 134 real-PR findings are not
+hand-checked. **On hold** until there are more cases: v3 repo context (data map per case; spec
 in `.scratch/v3/`) and 6.5 learning from PRs. Steps 0-6 are done. Step 6 (spec and
 tickets: `.scratch/step-6/`) ended with PR #1, the first real self-review run: v2 x flash
 reviewed it, found nothing and wrote the job-summary line. A field test

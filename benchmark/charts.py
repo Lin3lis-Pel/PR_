@@ -430,12 +430,21 @@ def model_panels(theme: Theme, bench: Sequence[dict[str, Any]]) -> str | None:
 
 def rules_vs_llm(theme: Theme, bench: Sequence[dict[str, Any]],
                  field: Sequence[dict[str, Any]]) -> str | None:  # fmt: skip
-    rules = _find(bench, split="dev", config="rules_v1")
-    llm = _find(bench, split="dev", config=BEST, model=DEFAULT_MODEL)
+    # The held-out split when both have a row there: the rules were tuned on dev.
+    split = "test" if _find(bench, split="test", config="rules_v1") else "dev"
+    rules = _find(bench, split=split, config="rules_v1")
+    llm = _find(bench, split=split, config=BEST, model=DEFAULT_MODEL)
+    rules_dev = _find(bench, split="dev", config="rules_v1")
     rules_field = _find(field, model="rules")
     llm_field = _find(field, model=DEFAULT_MODEL)
-    if not (rules and llm and rules_field and llm_field):
+    if not (rules and llm and rules_dev and rules_field and llm_field):
         return None
+    where = "held-out test split" if split == "test" else "dev split, where the rules were tuned"
+    tuned = (
+        f" On dev, where they were tuned, the rules found {_pct(rules_dev['recall']['mean'])}."
+        if split == "test"
+        else ""
+    )
 
     def row(label: str, a: float, b: float) -> tuple[str, float, float, str, str]:
         def fmt(v: float) -> str:  # one decimal for small rates, so 0.7% does not read as 1%
@@ -446,8 +455,8 @@ def rules_vs_llm(theme: Theme, bench: Sequence[dict[str, Any]],
     return dumbbell(
         theme,
         title="Do you need an LLM at all?",
-        subtitle="A rules-only baseline (keywords and patterns, no model) against v2 x MiMo pro.",
-        legend=("Rules baseline (tuned on dev)", "LLM: v2 x MiMo pro"),
+        subtitle=f"Rules only (keywords, patterns, no model) vs v2 x MiMo pro.{tuned}",
+        legend=("Rules baseline", "LLM: v2 x MiMo pro"),
         rows=[
             row("Recall", rules["recall"]["mean"], llm["recall"]["mean"]),
             row("Precision", rules["precision"]["mean"], llm["precision"]["mean"]),
@@ -456,8 +465,8 @@ def rules_vs_llm(theme: Theme, bench: Sequence[dict[str, Any]],
                 llm_field["confident_pct"] / 100),
         ],
         lo=0.0, hi=1.0, ticks=(0, 0.25, 0.5, 0.75, 1.0), fmt=_pct,
-        note="First three rows: dev split. Last row: 300 real merged PRs. "
-        "Higher is better for the first two, lower for the last two.",
+        note=f"First three rows: {where}. Last row: 300 real merged PRs. "
+        "Higher is better for the first two rows.",
     )  # fmt: skip
 
 

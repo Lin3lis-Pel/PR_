@@ -173,6 +173,30 @@
     },
     {
       "split": "test",
+      "config": "rules_v1",
+      "model": "rules",
+      "runs": 3,
+      "recall": {
+        "mean": 0.5,
+        "low": 0.5,
+        "high": 0.5,
+        "n": [
+          8
+        ]
+      },
+      "precision": {
+        "mean": 0.8000000000000002,
+        "low": 0.8,
+        "high": 0.8,
+        "n": [
+          5
+        ]
+      },
+      "clean_flagged": 0.0,
+      "cost_per_pr": null
+    },
+    {
+      "split": "test",
       "config": "v1",
       "model": "mimo-v2.6-pro",
       "runs": 3,
